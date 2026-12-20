@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>脆皮捏捏夾娃娃機｜盲盒圖鑑×8款ASMR升級版</title>
+  <title>脆皮捏捏夾娃娃機｜盲盒圖鑑×9款ASMR升級版</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <style>
     /* ======================================================
@@ -469,7 +469,56 @@
     .slime-slider-card input[type="range"]:disabled {
       cursor: not-allowed;
     }
-
+    .slime-topping-card {
+      grid-column: 1 / -1;
+      background: #F4FCE3;
+      border: 1.5px solid #94D82D;
+      border-radius: 12px;
+      padding: 7px 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 800;
+      color: #2B8A3E;
+    }
+    .slime-topping-card.is-disabled {
+      opacity: 0.55;
+    }
+    .slime-topping-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .slime-topping-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
+    }
+    .btn-secondary.slime-topping-btn {
+      padding: 6px 4px;
+      font-size: 11px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      color: #343A40;
+      border: 1.5px solid #CED4DA;
+      box-shadow: none;
+    }
+    .btn-secondary.slime-topping-btn.active {
+      background: linear-gradient(135deg, #38D9A9 0%, #0CA678 100%) !important;
+      color: #FFFFFF !important;
+      border-color: #087F5B !important;
+      box-shadow: 0 2px 8px rgba(12, 166, 120, 0.32) !important;
+      transform: translateY(-1px);
+    }
+    .btn-secondary.slime-topping-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    #slime-flatten-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
 
     body.mode-mobile .toast-banner {
       top: 48px;
@@ -742,6 +791,30 @@
 
     .color-dot-btn.active { transform: scale(1.18); border-color: #2B2D42; }
 
+    .keycap-switch-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+      grid-column: 1 / -1;
+    }
+
+    .btn-secondary.keycap-switch-btn {
+      padding: 6px 4px;
+      font-size: 11px;
+      border-radius: 10px;
+      background: #FFFFFF;
+      color: #343A40;
+      border: 1.5px solid #CED4DA;
+    }
+
+    .btn-secondary.keycap-switch-btn.active {
+      background: linear-gradient(135deg, #748FFC 0%, #4C6EF5 100%) !important;
+      color: #FFFFFF !important;
+      border-color: #364FC7 !important;
+      box-shadow: 0 2px 8px rgba(76, 110, 245, 0.34) !important;
+    }
+
+
     /* ======================================================
      * CSS 05. 開盲盒揭曉視窗 & 圖鑑 Modal
      * ====================================================== */
@@ -940,15 +1013,15 @@
 <body class="mode-desktop">
 
 <div class="app-shell">
-  <!-- HTML 01. 3D 夾娃娃機／8款捏捏互動舞台 -->
+  <!-- HTML 01. 3D 夾娃娃機／9款捏捏互動舞台 -->
   <section class="stage-card">
     <div class="stage-hud">
       <div class="camera-tag" id="camera-label">🎥 機台總覽視角</div>
       <button class="encyclopedia-btn" id="open-enc-btn" onclick="openEncyclopedia()">
-        📖 圖鑑 <span class="enc-badge" id="hud-enc-count">0/8</span>
+        📖 圖鑑 <span class="enc-badge" id="hud-enc-count">0/9</span>
       </button>
     </div>
-    <div class="toast-banner" id="toast-banner">歡迎來到脆皮捏捏盲盒機！投幣夾盲盒湊齊 8 款圖鑑吧！</div>
+    <div class="toast-banner" id="toast-banner">歡迎來到脆皮捏捏盲盒機！投幣夾盲盒湊齊 9 款圖鑑吧！</div>
     <div id="canvas-container"></div>
     <div class="stage-key-pill" id="stage-key-pill">⌨️ 目前按下：未按鍵</div>
   </section>
@@ -957,7 +1030,7 @@
   <aside class="control-sidebar">
     <div class="sidebar-brand">
       <h1>🎁 脆皮捏捏盲盒夾娃娃機</h1>
-      <p>8 款神秘盲盒｜ASMR 音效 × 收集圖鑑</p>
+      <p>9 款神秘盲盒｜ASMR 音效 × 收集圖鑑</p>
     </div>
 
     <div class="device-bar">
@@ -989,7 +1062,7 @@
           🪙 投幣夾盲盒
         </button>
         <button class="btn-secondary" onclick="openEncyclopedia()">
-          📖 查看已收集圖鑑（<span id="sidebar-enc-count">0/8</span>）
+          📖 查看已收集圖鑑（<span id="sidebar-enc-count">0/9</span>）
         </button>
       </div>
 
@@ -1029,7 +1102,7 @@
             <div class="joystick-readout" id="joystick-readout">待命</div>
           </div>
 
-          <button class="grab-btn" id="grab-btn-mobile" onclick="triggerGrab()">
+          <button class="grab-btn" id="grab-btn-mobile" onclick="triggerGrab()" onpointerdown="setGrabButtonVisual(true)" onpointerup="setGrabButtonVisual(false)" onpointerleave="setGrabButtonVisual(false)" onpointercancel="setGrabButtonVisual(false)">
             <span>下爪</span>
             <span style="font-size:11px;font-weight:700;">GRAB</span>
           </button>
@@ -1040,7 +1113,7 @@
         </div>
       </div>
 
-      <!-- 階段 3：8 款捏捏專屬紓壓互動 -->
+      <!-- 階段 3：9 款捏捏專屬紓壓互動 -->
       <div class="squish-controls" id="squish-controls">
         <div class="toy-title-card">
           <div class="toy-title-icon" id="squish-icon">🍫</div>
@@ -1078,7 +1151,7 @@
     <div class="reveal-box-stage" id="reveal-icon">🎁</div>
     <h2 class="reveal-title" id="reveal-name">恭喜獲得！</h2>
     <p class="reveal-desc" id="reveal-desc">介紹文字</p>
-    <div class="reveal-progress" id="reveal-progress">圖鑑收集進度：1 / 8</div>
+    <div class="reveal-progress" id="reveal-progress">圖鑑收集進度：1 / 9</div>
     <button class="btn-primary" style="width:100%;justify-content:center;" onclick="confirmRevealAndPlay()">
       🎮 開始玩！
     </button>
@@ -1092,7 +1165,7 @@
 <div class="modal-backdrop" id="encyclopedia-modal">
   <div class="modal-card">
     <div class="modal-header">
-      <h2>📖 捏捏收集圖鑑 <span class="enc-badge" id="modal-enc-count">0/8</span></h2>
+      <h2>📖 捏捏收集圖鑑 <span class="enc-badge" id="modal-enc-count">0/9</span></h2>
       <button class="modal-close-btn" onclick="closeEncyclopedia()" aria-label="關閉圖鑑">×</button>
     </div>
     <div class="modal-body">
@@ -1103,7 +1176,7 @@
 
 <script>
 /* ============================================================
- * JS 01. 8 款全新捏捏設定檔與圖鑑持久化
+ * JS 01. 9 款全新捏捏設定檔與圖鑑持久化
  * ============================================================ */
 const SQUISH_CATALOG = [
   {
@@ -1130,18 +1203,18 @@ const SQUISH_CATALOG = [
     icon: '🥤',
     boxColor: 0x229CFF,
     ribbonColor: 0xFFFFFF,
-    subtitle: '玻璃瓶身 → 倒出天藍色氣泡史萊姆',
-    desc: '經典藍色玻璃瓶身，開盒伴隨冰塊撞擊玻璃杯、風鈴與氣泡聲！倒出後成為天藍色氣泡史萊姆，戳一下發出清脆「啵！」聲。'
+    subtitle: '玻璃瓶身 → 倒出天藍色慢流動療癒史萊姆',
+    desc: '經典藍色玻璃瓶身，開盒伴隨冰塊撞擊玻璃杯、風鈴與氣泡聲！倒出後成為 72×72 高透亮冰透蘇打史萊姆，戳出孔洞穩定留痕並緩慢流動回彈。'
   },
   {
     id: 'coca_cola',
     name: '可口可樂',
-    icon: 'Cola',
+    icon: '🍾',
     emojiIcon: '🍾',
     boxColor: 0xE62222,
     ribbonColor: 0xFFFFFF,
-    subtitle: '曲線玻璃瓶 → 倒出焦糖色氣泡史萊姆',
-    desc: '經典紅色曲線玻璃瓶，開盒伴隨冰塊撞擊玻璃杯與氣泡聲！倒出後變成焦糖色氣泡史萊姆，戳了會發出嘴唇分開般的「啵！」聲。'
+    subtitle: '曲線玻璃瓶 → 倒出焦糖色慢流動療癒史萊姆',
+    desc: '經典紅色曲線玻璃瓶，開盒伴隨冰塊撞擊玻璃杯與氣泡聲！倒出後變成 72×72 高透亮焦糖可樂史萊姆，戳出孔洞穩定留痕並緩慢流動回彈。'
   },
   {
     id: 'butter_crisp',
@@ -1178,14 +1251,20 @@ const SQUISH_CATALOG = [
     ribbonColor: 0xFFFFFF,
     subtitle: '四顆撞色鍵帽｜清脆高鍵盤聲 × 高音調脆皮碎裂',
     desc: '四顆並列撞色立體鍵帽（預設左上紅、右上藍、左下藍、右下紅），可自選撞色與貓狗／耶誕圖案，自由切換側邊與俯視視角！按下發出傳統 1.2 公分高鍵帽清脆聲與依顏色變化的高音調脆皮蠟殼碎裂聲。'
+  },
+  {
+    id: 'fortune_cookie',
+    name: '幸運餅乾',
+    icon: '🥠',
+    boxColor: 0xD8832C,
+    ribbonColor: 0xFFF3BF,
+    subtitle: '清脆咔嚓裂開 → 金黃碎屑彈跳 → 抽出祝福紙條',
+    desc: '溫潤烘焙金黃色澤的立體幸運餅乾，輕點即可蓄力晃動後「咔嚓」一聲掰成兩半，伴隨金黃碎屑彈跳與紙張滑出聲，揭曉白色幸運紙條「~祝你有美好的一天~」！'
   }
 ];
 
-// 確保可口可樂使用正確 emoji
-SQUISH_CATALOG[3].icon = '🍾';
-
 const STORAGE_KEY = 'squish_claw_encyclopedia_v2';
-let collectionData = {}; // { [id]: count }
+let collectionData = {};
 
 function loadCollection() {
   try {
@@ -1208,7 +1287,7 @@ function unlockToy(toyId) {
   const prev = collectionData[toyId] || 0;
   collectionData[toyId] = prev + 1;
   saveCollection();
-  return prev === 0; // 回傳是否為新品
+  return prev === 0;
 }
 
 function getUnlockedCount() {
@@ -1289,7 +1368,6 @@ const SoundFX = {
       if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
     } catch (e) {}
   },
-  // 早期古早味夾娃娃機電子背景音樂（循環播放）
   startBGM() {
     this.init();
     if (!this.ctx || this.bgmTimer) return;
@@ -1311,22 +1389,31 @@ const SoundFX = {
       if (freq > 0) {
         const osc = this.ctx.createOscillator();
         const g = this.ctx.createGain();
+        const speakerHp = this.ctx.createBiquadFilter();
+        speakerHp.type = 'highpass';
+        speakerHp.frequency.setValueAtTime(340, now);
+        const speakerLp = this.ctx.createBiquadFilter();
+        speakerLp.type = 'lowpass';
+        speakerLp.frequency.setValueAtTime(3200, now);
         osc.type = 'square';
         osc.frequency.setValueAtTime(freq, now);
         g.gain.setValueAtTime(0.032, now);
         g.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
-        osc.connect(g); g.connect(this.ctx.destination);
+        osc.connect(g); g.connect(speakerHp); speakerHp.connect(speakerLp); speakerLp.connect(this.ctx.destination);
         osc.start(now); osc.stop(now + 0.17);
       }
       const bFreq = bass[this.bgmStep % bass.length];
       if (bFreq > 0) {
         const bOsc = this.ctx.createOscillator();
         const bg = this.ctx.createGain();
+        const bHp = this.ctx.createBiquadFilter();
+        bHp.type = 'highpass';
+        bHp.frequency.setValueAtTime(220, now);
         bOsc.type = 'triangle';
         bOsc.frequency.setValueAtTime(bFreq, now);
         bg.gain.setValueAtTime(0.045, now);
         bg.gain.exponentialRampToValueAtTime(0.001, now + 0.19);
-        bOsc.connect(bg); bg.connect(this.ctx.destination);
+        bOsc.connect(bg); bg.connect(bHp); bHp.connect(this.ctx.destination);
         bOsc.start(now); bOsc.stop(now + 0.2);
       }
       this.bgmStep++;
@@ -1381,6 +1468,89 @@ const SoundFX = {
     osc.connect(gain); gain.connect(this.ctx.destination);
     osc.start(now); osc.stop(now + 0.36);
   },
+  playClawDrop(duration = 0.75) {
+    this.init();
+    if (!this.ctx) return;
+    const now = this.ctx.currentTime;
+    const dur = Math.max(0.05, duration);
+    const osc = this.ctx.createOscillator();
+    const gain = this.ctx.createGain();
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(920, now);
+    osc.frequency.exponentialRampToValueAtTime(165, now + dur);
+    gain.gain.setValueAtTime(0.001, now);
+    gain.gain.linearRampToValueAtTime(0.085, now + 0.02);
+    gain.gain.setValueAtTime(0.075, now + Math.max(0.03, dur - 0.06));
+    gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+    osc.connect(gain);
+    gain.connect(this.ctx.destination);
+    osc.start(now);
+    osc.stop(now + dur + 0.01);
+  },
+  playClawBottomImpact() {
+    this.init();
+    if (!this.ctx) return;
+    const now = this.ctx.currentTime;
+    const dur = 0.68;
+
+    const osc = this.ctx.createOscillator();
+    const lfo = this.ctx.createOscillator();
+    const lfoGain = this.ctx.createGain();
+    const oscLp = this.ctx.createBiquadFilter();
+    const oscGain = this.ctx.createGain();
+
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(420, now);
+    osc.frequency.exponentialRampToValueAtTime(105, now + 0.22);
+    osc.frequency.exponentialRampToValueAtTime(52, now + dur);
+
+    lfo.type = 'sine';
+    lfo.frequency.setValueAtTime(16, now);
+    lfoGain.gain.setValueAtTime(14, now);
+    lfoGain.gain.exponentialRampToValueAtTime(3, now + dur);
+    lfo.connect(lfoGain);
+    lfoGain.connect(osc.frequency);
+
+    oscLp.type = 'lowpass';
+    oscLp.frequency.setValueAtTime(780, now);
+    oscLp.frequency.exponentialRampToValueAtTime(220, now + dur);
+
+    oscGain.gain.setValueAtTime(0.001, now);
+    oscGain.gain.linearRampToValueAtTime(0.018, now + 0.015);
+    oscGain.gain.exponentialRampToValueAtTime(0.0008, now + dur);
+
+    osc.connect(oscLp);
+    oscLp.connect(oscGain);
+    oscGain.connect(this.ctx.destination);
+
+    const bufSize = Math.floor(this.ctx.sampleRate * dur);
+    const noiseBuf = this.ctx.createBuffer(1, bufSize, this.ctx.sampleRate);
+    const data = noiseBuf.getChannelData(0);
+    for (let i = 0; i < bufSize; i++) {
+      data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / bufSize, 1.8);
+    }
+    const noiseSrc = this.ctx.createBufferSource();
+    noiseSrc.buffer = noiseBuf;
+    const noiseLp = this.ctx.createBiquadFilter();
+    noiseLp.type = 'lowpass';
+    noiseLp.frequency.setValueAtTime(620, now);
+    noiseLp.frequency.exponentialRampToValueAtTime(210, now + dur);
+    const noiseGain = this.ctx.createGain();
+    noiseGain.gain.setValueAtTime(0.001, now);
+    noiseGain.gain.linearRampToValueAtTime(0.012, now + 0.02);
+    noiseGain.gain.exponentialRampToValueAtTime(0.0005, now + dur);
+
+    noiseSrc.connect(noiseLp);
+    noiseLp.connect(noiseGain);
+    noiseGain.connect(this.ctx.destination);
+
+    osc.start(now);
+    lfo.start(now);
+    noiseSrc.start(now);
+    osc.stop(now + dur + 0.02);
+    lfo.stop(now + dur + 0.02);
+    noiseSrc.stop(now + dur + 0.02);
+  },
   playLandBounce() {
     this.init();
     if (!this.ctx) return;
@@ -1424,7 +1594,98 @@ const SoundFX = {
       osc.start(now); osc.stop(now + 0.35);
     });
   },
-  // 1a. 巧克力脆皮：薄巧克力外殼被捏碎（乾脆、薄脆、多段細裂）
+  playFortuneCrackAndPaper() {
+    this.init();
+    if (!this.ctx) return;
+    const now = this.ctx.currentTime;
+
+    const makeNoiseBuffer = (duration) => {
+      const len = Math.floor(this.ctx.sampleRate * duration);
+      const buf = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
+      const data = buf.getChannelData(0);
+      for (let i = 0; i < len; i++) {
+        data[i] = Math.random() * 2 - 1;
+      }
+      return buf;
+    };
+
+    // (A) 兩段式清脆「咔嚓」碎裂聲
+    const triggerSnap = (offset, dur, freq, q, vol) => {
+      const src = this.ctx.createBufferSource();
+      src.buffer = makeNoiseBuffer(dur);
+      const bp = this.ctx.createBiquadFilter();
+      bp.type = 'bandpass';
+      bp.frequency.setValueAtTime(freq, now + offset);
+      bp.Q.setValueAtTime(q, now + offset);
+      const g = this.ctx.createGain();
+      g.gain.setValueAtTime(vol, now + offset);
+      g.gain.exponentialRampToValueAtTime(0.001, now + offset + dur);
+      src.connect(bp);
+      bp.connect(g);
+      g.connect(this.ctx.destination);
+      src.start(now + offset);
+    };
+
+    triggerSnap(0.00, 0.055, 2400, 2.0, 0.72);
+    triggerSnap(0.032, 0.075, 3600, 2.4, 0.58);
+    triggerSnap(0.075, 0.045, 1900, 1.8, 0.35);
+
+    // (B) 餅殼斷裂短促木質共鳴
+    const osc = this.ctx.createOscillator();
+    const oscG = this.ctx.createGain();
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(480, now);
+    osc.frequency.exponentialRampToValueAtTime(115, now + 0.075);
+    oscG.gain.setValueAtTime(0.28, now);
+    oscG.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+    osc.connect(oscG);
+    oscG.connect(this.ctx.destination);
+    osc.start(now);
+    osc.stop(now + 0.09);
+
+    // (C) 輕柔紙張抽出「沙沙」摩擦音效
+    const paperStart = now + 0.14;
+    const paperDur = 0.38;
+    const paperSrc = this.ctx.createBufferSource();
+    paperSrc.buffer = makeNoiseBuffer(paperDur);
+
+    const paperHp = this.ctx.createBiquadFilter();
+    paperHp.type = 'highpass';
+    paperHp.frequency.setValueAtTime(1600, paperStart);
+
+    const paperLp = this.ctx.createBiquadFilter();
+    paperLp.type = 'lowpass';
+    paperLp.frequency.setValueAtTime(4200, paperStart);
+    paperLp.frequency.linearRampToValueAtTime(2800, paperStart + paperDur);
+
+    const paperG = this.ctx.createGain();
+    paperG.gain.setValueAtTime(0.001, paperStart);
+    paperG.gain.linearRampToValueAtTime(0.14, paperStart + 0.08);
+    paperG.gain.linearRampToValueAtTime(0.09, paperStart + 0.25);
+    paperG.gain.exponentialRampToValueAtTime(0.001, paperStart + paperDur);
+
+    paperSrc.connect(paperHp);
+    paperHp.connect(paperLp);
+    paperLp.connect(paperG);
+    paperG.connect(this.ctx.destination);
+    paperSrc.start(paperStart);
+
+    // (D) 溫暖的叮噹祝福尾音
+    [659.25, 880.0, 1046.5].forEach((freq, i) => {
+      const ch = this.ctx.createOscillator();
+      const chG = this.ctx.createGain();
+      ch.type = 'sine';
+      const t = now + 0.24 + i * 0.085;
+      ch.frequency.setValueAtTime(freq, t);
+      chG.gain.setValueAtTime(0.001, t);
+      chG.gain.linearRampToValueAtTime(0.06, t + 0.03);
+      chG.gain.exponentialRampToValueAtTime(0.0001, t + 1.25);
+      ch.connect(chG);
+      chG.connect(this.ctx.destination);
+      ch.start(t);
+      ch.stop(t + 1.3);
+    });
+  },
   playChocoShellCrack(isDrop = false) {
     this.init();
     if (!this.ctx) return;
@@ -1464,7 +1725,6 @@ const SoundFX = {
       }
     }
   },
-  // 1b. 巧克力脆皮剝落後：類似捏史萊姆（濕潤黏彈＋微小氣泡啵聲）
   playSlimeSquish() {
     this.init();
     if (!this.ctx) return;
@@ -1507,7 +1767,6 @@ const SoundFX = {
       osc.start(t); osc.stop(t + 0.068);
     });
   },
-  // 2a. 蜜糖奶油吐司：厚糖殼被壓裂
   playIceCrack(isDrop = false) {
     this.init();
     if (!this.ctx) return;
@@ -1544,7 +1803,6 @@ const SoundFX = {
     thud.connect(tg); tg.connect(this.ctx.destination);
     thud.start(now); thud.stop(now + 0.13);
   },
-  // 2b. 蜜糖奶油吐司剝落後：軟回彈、鬆軟空氣感
   playSoftToastSquish() {
     this.init();
     if (!this.ctx) return;
@@ -1583,7 +1841,6 @@ const SoundFX = {
     body.connect(bg); bg.connect(this.ctx.destination);
     body.start(now); body.stop(now + 0.29);
   },
-  // 5a. 奶油脆皮捏捏：蠟層／石灰塊
   playWaxChalkCrack(isDrop = false) {
     this.init();
     if (!this.ctx) return;
@@ -1632,7 +1889,6 @@ const SoundFX = {
       nsrc.start(t);
     });
   },
-  // 5b. 奶油脆皮剝落後：吐司回彈
   playToastReboundSquish() {
     this.init();
     if (!this.ctx) return;
@@ -1671,7 +1927,6 @@ const SoundFX = {
     osc.connect(og); og.connect(this.ctx.destination);
     osc.start(now); osc.stop(now + 0.24);
   },
-  // 6a. 糖葫蘆外殼
   playSugarIceCrack(isDrop = false) {
     this.init();
     if (!this.ctx) return;
@@ -1708,7 +1963,6 @@ const SoundFX = {
     thud.connect(tg); tg.connect(this.ctx.destination);
     thud.start(now); thud.stop(now + 0.08);
   },
-  // 6b. 糖葫蘆黏土揉捏
   playClayKnead() {
     this.init();
     if (!this.ctx) return;
@@ -1750,7 +2004,6 @@ const SoundFX = {
   playGlassTap() { this.playSugarIceCrack(false); },
   playSugarShatter() { this.playSugarIceCrack(true); },
   playFoamKnead() { this.playToastReboundSquish(); },
-  // 3 & 4. 冰塊撞玻璃＋氣泡嘶嘶聲
   playDrinkOpen(withChime = false) {
     this.init();
     if (!this.ctx) return;
@@ -1797,7 +2050,7 @@ const SoundFX = {
     src.connect(hp); hp.connect(ng); ng.connect(this.ctx.destination);
     src.start(now);
   },
-  // === 假水史萊姆 4 層即時合成引擎（全域 ~2800Hz Lowpass 濾波）===
+  // === 假水史萊姆 4 層即時合成引擎（清透不悶＋微脆「波」聲平衡版） ===
   slimeBus: null,
   slimeRubSource: null,
   slimeRubFilter: null,
@@ -1811,8 +2064,8 @@ const SoundFX = {
     if (!this.slimeBus) {
       const lp = this.ctx.createBiquadFilter();
       lp.type = 'lowpass';
-      lp.frequency.setValueAtTime(2800, this.ctx.currentTime);
-      lp.Q.value = 0.7;
+      lp.frequency.setValueAtTime(1950, this.ctx.currentTime);
+      lp.Q.value = 0.75;
       lp.connect(this.ctx.destination);
       this.slimeBus = lp;
     }
@@ -1839,60 +2092,53 @@ const SoundFX = {
     this.slimePinkBuffer = buf;
     return buf;
   },
-  // 第 1 層：觸壓瞬間（水膜吞吐「咕啾／波」）
   playSlimeTouch() {
     const bus = this.getSlimeBus();
     if (!bus || !this.ctx) return;
     const now = this.ctx.currentTime;
-    const dur = 0.08 + Math.random() * 0.04; // 80-120ms
+    const dur = 0.10;
 
-    // sine 振盪器：180Hz -> 420Hz -> 150Hz
     const osc = this.ctx.createOscillator();
     const og = this.ctx.createGain();
     osc.type = 'sine';
-    osc.frequency.setValueAtTime(180, now);
-    osc.frequency.exponentialRampToValueAtTime(420, now + dur * 0.42);
-    osc.frequency.exponentialRampToValueAtTime(150, now + dur);
+    osc.frequency.setValueAtTime(155 + Math.random() * 14, now);
+    osc.frequency.exponentialRampToValueAtTime(64, now + dur);
     og.gain.setValueAtTime(0.001, now);
-    og.gain.linearRampToValueAtTime(0.30, now + 0.010); // Attack 10ms
-    og.gain.exponentialRampToValueAtTime(0.001, now + 0.120); // Decay 110ms
+    og.gain.linearRampToValueAtTime(0.28, now + 0.015);
+    og.gain.exponentialRampToValueAtTime(0.001, now + dur + 0.02);
     osc.connect(og); og.connect(bus);
-    osc.start(now); osc.stop(now + 0.125);
+    osc.start(now); osc.stop(now + dur + 0.028);
 
-    // 疊加極短 bandpass 白噪音
-    const nDur = 0.055;
-    const nLen = Math.floor(this.ctx.sampleRate * nDur);
-    const nBuf = this.ctx.createBuffer(1, nLen, this.ctx.sampleRate);
-    const nd = nBuf.getChannelData(0);
-    for (let i = 0; i < nLen; i++) nd[i] = (Math.random() * 2 - 1) * (1 - i / nLen);
+    const nDur = 0.11;
     const nSrc = this.ctx.createBufferSource();
-    nSrc.buffer = nBuf;
+    nSrc.buffer = this.getPinkNoiseBuffer();
     const bp = this.ctx.createBiquadFilter();
     bp.type = 'bandpass';
-    bp.frequency.setValueAtTime(520, now);
-    bp.frequency.exponentialRampToValueAtTime(1100, now + nDur);
-    bp.Q.value = 3.8;
+    bp.frequency.setValueAtTime(680, now);
+    bp.frequency.exponentialRampToValueAtTime(1240, now + 0.04);
+    bp.frequency.exponentialRampToValueAtTime(620, now + nDur);
+    bp.Q.value = 3.2;
     const ng = this.ctx.createGain();
-    ng.gain.setValueAtTime(0.11, now);
-    ng.gain.exponentialRampToValueAtTime(0.001, now + nDur);
+    ng.gain.setValueAtTime(0.001, now);
+    ng.gain.linearRampToValueAtTime(0.18, now + 0.016);
+    ng.gain.exponentialRampToValueAtTime(0.001, now + nDur + 0.012);
     nSrc.connect(bp); bp.connect(ng); ng.connect(bus);
-    nSrc.start(now);
+    nSrc.start(now, Math.random() * 0.8, nDur + 0.02);
   },
-  // 第 2 層：深壓氣泡音（包氣破泡「啵／噗滋」）
   playSlimeMicroBubble() {
     const bus = this.getSlimeBus();
     if (!bus || !this.ctx) return;
     const now = this.ctx.currentTime;
-    const startF = 250 + Math.random() * 200; // 250-450Hz
-    const endF = 700 + Math.random() * 400;   // 700-1100Hz
-    const dur = 0.025 + Math.random() * 0.025; // 25-50ms
+    const startF = 360 + Math.random() * 90;
+    const endF = 880 + Math.random() * 220;
+    const dur = 0.024 + Math.random() * 0.012;
     const osc = this.ctx.createOscillator();
     const g = this.ctx.createGain();
     osc.type = 'sine';
     osc.frequency.setValueAtTime(startF, now);
     osc.frequency.exponentialRampToValueAtTime(endF, now + dur);
     g.gain.setValueAtTime(0.001, now);
-    g.gain.linearRampToValueAtTime(0.14 + Math.random() * 0.08, now + 0.005);
+    g.gain.linearRampToValueAtTime(0.04 + Math.random() * 0.02, now + 0.004);
     g.gain.exponentialRampToValueAtTime(0.001, now + dur + 0.006);
     osc.connect(g); g.connect(bus);
     osc.start(now); osc.stop(now + dur + 0.01);
@@ -1903,14 +2149,13 @@ const SoundFX = {
     const scheduleNext = () => {
       if (!this.slimeHolding) return;
       this.playSlimeMicroBubble();
-      const delay = 40 + Math.random() * 140; // 40-180ms 隨機間隔
+      const delay = 55 + Math.random() * 145;
       this.slimeBubbleTimer = setTimeout(scheduleNext, delay);
     };
     clearTimeout(this.slimeBubbleTimer);
-    this.slimeBubbleTimer = setTimeout(scheduleNext, 45);
+    this.slimeBubbleTimer = setTimeout(scheduleNext, 260);
     this.startSlimeRub();
   },
-  // 第 3 層：滑動與推擠（粉紅噪音 + 高 Q 值 bandpass 700Hz-2000Hz）
   startSlimeRub() {
     const bus = this.getSlimeBus();
     if (!bus || !this.ctx) return;
@@ -1921,8 +2166,8 @@ const SoundFX = {
 
     const bp = this.ctx.createBiquadFilter();
     bp.type = 'bandpass';
-    bp.frequency.setValueAtTime(900, this.ctx.currentTime);
-    bp.Q.value = 5.0; // Q = 4~6
+    bp.frequency.setValueAtTime(1020, this.ctx.currentTime);
+    bp.Q.value = 4.2;
 
     const g = this.ctx.createGain();
     g.gain.setValueAtTime(0.0001, this.ctx.currentTime);
@@ -1937,11 +2182,11 @@ const SoundFX = {
     if (!this.ctx || !this.slimeRubFilter || !this.slimeRubGain) return;
     const now = this.ctx.currentTime;
     const norm = Math.max(0, Math.min(1, speedPxPerSec / 900));
-    const targetFreq = 700 + norm * 1300; // 700Hz - 2000Hz
-    const targetGain = norm > 0.02 ? (0.04 + norm * 0.24) : 0.0001;
-    this.slimeRubFilter.frequency.setTargetAtTime(targetFreq, now, 0.03);
-    this.slimeRubFilter.Q.setTargetAtTime(4.2 + norm * 1.6, now, 0.05);
-    this.slimeRubGain.gain.setTargetAtTime(targetGain, now, 0.035);
+    const targetFreq = 760 + norm * 1340;
+    const targetGain = norm > 0.02 ? (0.045 + norm * 0.21) : 0.0001;
+    this.slimeRubFilter.frequency.setTargetAtTime(targetFreq, now, 0.028);
+    this.slimeRubFilter.Q.setTargetAtTime(3.8 + norm * 1.4, now, 0.045);
+    this.slimeRubGain.gain.setTargetAtTime(targetGain, now, 0.032);
   },
   stopSlimeHoldLoops() {
     this.slimeHolding = false;
@@ -1959,90 +2204,201 @@ const SoundFX = {
       setTimeout(() => { try { src.stop(); src.disconnect(); } catch (e) {} }, 120);
     }
   },
-  // 第 4 層：抬手抽離（回彈收尾「波！」）
   playSlimeRelease() {
     const bus = this.getSlimeBus();
     if (!bus || !this.ctx) return;
     const now = this.ctx.currentTime;
-    const dur = 0.04 + Math.random() * 0.02; // 40-60ms
-    const osc = this.ctx.createOscillator();
+    const dur = 0.065;
+    const nSrc = this.ctx.createBufferSource();
+    nSrc.buffer = this.getPinkNoiseBuffer();
+    const bp = this.ctx.createBiquadFilter();
+    bp.type = 'bandpass';
+    bp.frequency.setValueAtTime(620, now);
+    bp.frequency.exponentialRampToValueAtTime(340, now + dur);
+    bp.Q.value = 2.4;
     const g = this.ctx.createGain();
-    osc.type = 'sine';
-    osc.frequency.setValueAtTime(280, now);
-    osc.frequency.exponentialRampToValueAtTime(680, now + dur);
     g.gain.setValueAtTime(0.001, now);
-    g.gain.linearRampToValueAtTime(0.24, now + 0.006);
-    g.gain.exponentialRampToValueAtTime(0.001, now + dur + 0.014);
-    osc.connect(g); g.connect(bus);
-    osc.start(now); osc.stop(now + dur + 0.02);
+    g.gain.linearRampToValueAtTime(0.12, now + 0.01);
+    g.gain.exponentialRampToValueAtTime(0.001, now + dur + 0.012);
+    nSrc.connect(bp); bp.connect(g); g.connect(bus);
+    nSrc.start(now, Math.random() * 0.8, dur + 0.02);
   },
   playSlimePop() {
-    this.init();
-    if (!this.ctx) return;
+    const bus = this.getSlimeBus();
+    if (!bus || !this.ctx) return;
     const now = this.ctx.currentTime;
-    const osc = this.ctx.createOscillator();
-    const g = this.ctx.createGain();
-    osc.type = 'sine';
-    const base = 340 + Math.random() * 140;
-    osc.frequency.setValueAtTime(base, now);
-    osc.frequency.exponentialRampToValueAtTime(base * 2.8, now + 0.045);
-    osc.frequency.exponentialRampToValueAtTime(base * 0.7, now + 0.09);
-    g.gain.setValueAtTime(0.001, now);
-    g.gain.linearRampToValueAtTime(0.32, now + 0.012);
-    g.gain.exponentialRampToValueAtTime(0.001, now + 0.095);
-    osc.connect(g); g.connect(this.getSlimeBus() || this.ctx.destination);
-    osc.start(now); osc.stop(now + 0.1);
+    const burstCount = 1;
+    for (let i = 0; i < burstCount; i++) {
+      const t = now;
+      const dur = 0.030 + Math.random() * 0.010;
+      const osc = this.ctx.createOscillator();
+      const g = this.ctx.createGain();
+      osc.type = 'sine';
+      const startF = 320 + Math.random() * 80;
+      const endF = 780 + Math.random() * 180;
+      osc.frequency.setValueAtTime(startF, t);
+      osc.frequency.exponentialRampToValueAtTime(endF, t + dur);
+      g.gain.setValueAtTime(0.001, t);
+      g.gain.linearRampToValueAtTime(0.08, t + 0.005);
+      g.gain.exponentialRampToValueAtTime(0.001, t + dur + 0.008);
+      osc.connect(g); g.connect(bus);
+      osc.start(t); osc.stop(t + dur + 0.012);
+    }
+
+    const nDur = 0.038;
+    const nSrc = this.ctx.createBufferSource();
+    nSrc.buffer = this.getPinkNoiseBuffer();
+    const bp = this.ctx.createBiquadFilter();
+    bp.type = 'bandpass';
+    bp.frequency.setValueAtTime(840 + Math.random() * 180, now);
+    bp.Q.value = 2.1;
+    const ng = this.ctx.createGain();
+    ng.gain.setValueAtTime(0.001, now);
+    ng.gain.linearRampToValueAtTime(0.035, now + 0.004);
+    ng.gain.exponentialRampToValueAtTime(0.001, now + nDur);
+    nSrc.connect(bp); bp.connect(ng); ng.connect(bus);
+    nSrc.start(now, Math.random() * 0.8, nDur + 0.015);
   },
   playSlimePoke() {
-    this.init();
-    if (!this.ctx) return;
+    const bus = this.getSlimeBus();
+    if (!bus || !this.ctx) return;
     const now = this.ctx.currentTime;
+    const dur = 0.095;
     const osc = this.ctx.createOscillator();
     const g = this.ctx.createGain();
     osc.type = 'sine';
-    const base = 175 + Math.random() * 55;
-    osc.frequency.setValueAtTime(base * 1.35, now);
-    osc.frequency.exponentialRampToValueAtTime(base * 0.52, now + 0.09);
+    osc.frequency.setValueAtTime(165 + Math.random() * 18, now);
+    osc.frequency.exponentialRampToValueAtTime(68, now + dur);
     g.gain.setValueAtTime(0.001, now);
-    g.gain.linearRampToValueAtTime(0.28, now + 0.012);
-    g.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
-    osc.connect(g); g.connect(this.ctx.destination);
-    osc.start(now); osc.stop(now + 0.12);
+    g.gain.linearRampToValueAtTime(0.26, now + 0.014);
+    g.gain.exponentialRampToValueAtTime(0.001, now + dur + 0.016);
+    osc.connect(g); g.connect(bus);
+    osc.start(now); osc.stop(now + dur + 0.024);
+
+    const nSrc = this.ctx.createBufferSource();
+    nSrc.buffer = this.getPinkNoiseBuffer();
+    const bp = this.ctx.createBiquadFilter();
+    bp.type = 'bandpass';
+    bp.frequency.setValueAtTime(880, now);
+    bp.frequency.exponentialRampToValueAtTime(1580, now + 0.045);
+    bp.Q.value = 3.6;
+    const ng = this.ctx.createGain();
+    ng.gain.setValueAtTime(0.001, now);
+    ng.gain.linearRampToValueAtTime(0.17, now + 0.014);
+    ng.gain.exponentialRampToValueAtTime(0.001, now + dur);
+    nSrc.connect(bp); bp.connect(ng); ng.connect(bus);
+    nSrc.start(now, Math.random() * 0.8, dur + 0.02);
   },
   playSlimePress() {
-    this.init();
-    if (!this.ctx) return;
+    const bus = this.getSlimeBus();
+    if (!bus || !this.ctx) return;
     const now = this.ctx.currentTime;
     const osc = this.ctx.createOscillator();
     const g = this.ctx.createGain();
     osc.type = 'triangle';
-    const base = 95 + Math.random() * 35;
+    const base = 115 + Math.random() * 28;
     osc.frequency.setValueAtTime(base * 1.15, now);
-    osc.frequency.exponentialRampToValueAtTime(base * 0.6, now + 0.14);
+    osc.frequency.exponentialRampToValueAtTime(base * 0.6, now + 0.13);
     const lp = this.ctx.createBiquadFilter();
     lp.type = 'lowpass';
-    lp.frequency.setValueAtTime(520, now);
+    lp.frequency.setValueAtTime(1100, now);
     g.gain.setValueAtTime(0.001, now);
-    g.gain.linearRampToValueAtTime(0.22, now + 0.025);
-    g.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
-    osc.connect(lp); lp.connect(g); g.connect(this.ctx.destination);
-    osc.start(now); osc.stop(now + 0.17);
+    g.gain.linearRampToValueAtTime(0.19, now + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+    osc.connect(lp); lp.connect(g); g.connect(bus);
+    osc.start(now); osc.stop(now + 0.16);
+
+    const nDur = 0.12;
+    const nSrc = this.ctx.createBufferSource();
+    nSrc.buffer = this.getPinkNoiseBuffer();
+    const bp = this.ctx.createBiquadFilter();
+    bp.type = 'bandpass';
+    bp.frequency.setValueAtTime(780, now);
+    bp.Q.value = 2.2;
+    const ng = this.ctx.createGain();
+    ng.gain.setValueAtTime(0.001, now);
+    ng.gain.linearRampToValueAtTime(0.09, now + 0.018);
+    ng.gain.exponentialRampToValueAtTime(0.001, now + nDur);
+    nSrc.connect(bp); bp.connect(ng); ng.connect(bus);
+    nSrc.start(now, Math.random() * 0.8, nDur + 0.02);
   },
   playSlimePull() {
-    this.init();
-    if (!this.ctx) return;
+    const bus = this.getSlimeBus();
+    if (!bus || !this.ctx) return;
     const now = this.ctx.currentTime;
     const osc = this.ctx.createOscillator();
     const g = this.ctx.createGain();
     osc.type = 'sine';
-    const base = 150 + Math.random() * 50;
+    const base = 170 + Math.random() * 40;
     osc.frequency.setValueAtTime(base, now);
-    osc.frequency.exponentialRampToValueAtTime(base * 2.15, now + 0.14);
+    osc.frequency.exponentialRampToValueAtTime(base * 2.0, now + 0.13);
     g.gain.setValueAtTime(0.001, now);
-    g.gain.linearRampToValueAtTime(0.18, now + 0.02);
-    g.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
-    osc.connect(g); g.connect(this.ctx.destination);
-    osc.start(now); osc.stop(now + 0.17);
+    g.gain.linearRampToValueAtTime(0.14, now + 0.018);
+    g.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+    osc.connect(g); g.connect(bus);
+    osc.start(now); osc.stop(now + 0.16);
+
+    const nDur = 0.12;
+    const nSrc = this.ctx.createBufferSource();
+    nSrc.buffer = this.getPinkNoiseBuffer();
+    const bp = this.ctx.createBiquadFilter();
+    bp.type = 'bandpass';
+    bp.frequency.setValueAtTime(850, now);
+    bp.frequency.exponentialRampToValueAtTime(1450, now + nDur);
+    bp.Q.value = 2.6;
+    const ng = this.ctx.createGain();
+    ng.gain.setValueAtTime(0.001, now);
+    ng.gain.linearRampToValueAtTime(0.08, now + 0.018);
+    ng.gain.exponentialRampToValueAtTime(0.001, now + nDur);
+    nSrc.connect(bp); bp.connect(ng); ng.connect(bus);
+    nSrc.start(now, Math.random() * 0.8, nDur + 0.02);
+  },
+  playSlimeFlatten() {
+    const bus = this.getSlimeBus();
+    if (!bus || !this.ctx) return;
+    const now = this.ctx.currentTime;
+    const dur = 0.62;
+    const nSrc = this.ctx.createBufferSource();
+    nSrc.buffer = this.getPinkNoiseBuffer();
+    const lp = this.ctx.createBiquadFilter();
+    lp.type = 'bandpass';
+    lp.frequency.setValueAtTime(1200, now);
+    lp.frequency.exponentialRampToValueAtTime(340, now + dur);
+    lp.Q.value = 1.6;
+    const g = this.ctx.createGain();
+    g.gain.setValueAtTime(0.001, now);
+    g.gain.linearRampToValueAtTime(0.16, now + 0.12);
+    g.gain.exponentialRampToValueAtTime(0.001, now + dur);
+    nSrc.connect(lp); lp.connect(g); g.connect(bus);
+    nSrc.start(now, Math.random() * 0.5, dur + 0.05);
+
+    const osc = this.ctx.createOscillator();
+    const og = this.ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(420, now);
+    osc.frequency.exponentialRampToValueAtTime(210, now + dur);
+    og.gain.setValueAtTime(0.001, now);
+    og.gain.linearRampToValueAtTime(0.045, now + 0.08);
+    og.gain.exponentialRampToValueAtTime(0.001, now + dur);
+    osc.connect(og); og.connect(bus);
+    osc.start(now); osc.stop(now + dur + 0.02);
+  },
+  playSlimeIceClink() {
+    if (!this.ctx || !this.enabled) return;
+    const now = this.ctx.currentTime;
+    const freqs = [2450 + Math.random() * 650, 3920 + Math.random() * 820];
+    freqs.forEach((f, idx) => {
+      const osc = this.ctx.createOscillator();
+      const g = this.ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(f, now);
+      osc.frequency.exponentialRampToValueAtTime(f * 0.96, now + 0.11);
+      g.gain.setValueAtTime(0.0005, now);
+      g.gain.linearRampToValueAtTime(idx === 0 ? 0.055 : 0.026, now + 0.004);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + (idx === 0 ? 0.12 : 0.08));
+      osc.connect(g); g.connect(this.master || this.ctx.destination);
+      osc.start(now); osc.stop(now + 0.14);
+    });
   },
   playSkewerSlide() {
     this.init();
@@ -2136,8 +2492,7 @@ const SoundFX = {
     osc.connect(og); og.connect(this.ctx.destination);
     osc.start(now); osc.stop(now + 0.17);
   },
-  // 8. 傳統約 1.2cm 高鍵帽清脆按鍵聲 ＋ 依顏色變化的音調偏高脆皮蠟殼碎裂聲
-  playKeycapClick(colorHex = '#FA5252') {
+  playKeycapClick(colorHex = '#FA5252', switchType = 'wax') {
     this.init();
     if (!this.ctx) return;
     const now = this.ctx.currentTime;
@@ -2156,58 +2511,145 @@ const SoundFX = {
     const normHex = (colorHex || '').toUpperCase();
     const mult = pitchMap[normHex] || 1.28;
 
-    const cOsc = this.ctx.createOscillator();
-    const cg = this.ctx.createGain();
-    cOsc.type = 'square';
-    cOsc.frequency.setValueAtTime(2400 * (0.94 + mult * 0.08), now);
-    cOsc.frequency.exponentialRampToValueAtTime(760, now + 0.022);
-    cg.gain.setValueAtTime(0.24, now);
-    cg.gain.exponentialRampToValueAtTime(0.001, now + 0.026);
-    cOsc.connect(cg); cg.connect(this.ctx.destination);
-    cOsc.start(now); cOsc.stop(now + 0.028);
+    if (switchType === 'blue') {
+      const snapOsc = this.ctx.createOscillator();
+      const snapGain = this.ctx.createGain();
+      snapOsc.type = 'square';
+      snapOsc.frequency.setValueAtTime(3400 * (0.94 + mult * 0.06), now);
+      snapOsc.frequency.exponentialRampToValueAtTime(1400, now + 0.014);
+      snapGain.gain.setValueAtTime(0.20, now);
+      snapGain.gain.exponentialRampToValueAtTime(0.001, now + 0.018);
+      snapOsc.connect(snapGain); snapGain.connect(this.ctx.destination);
+      snapOsc.start(now); snapOsc.stop(now + 0.02);
 
-    const tOsc = this.ctx.createOscillator();
-    const tg = this.ctx.createGain();
-    tOsc.type = 'triangle';
-    tOsc.frequency.setValueAtTime(340, now + 0.006);
-    tOsc.frequency.exponentialRampToValueAtTime(118, now + 0.055);
-    tg.gain.setValueAtTime(0.32, now + 0.006);
-    tg.gain.exponentialRampToValueAtTime(0.001, now + 0.062);
-    tOsc.connect(tg); tg.connect(this.ctx.destination);
-    tOsc.start(now + 0.006); tOsc.stop(now + 0.068);
+      const nDur = 0.018;
+      const nBuf = this.ctx.createBuffer(1, Math.floor(this.ctx.sampleRate * nDur), this.ctx.sampleRate);
+      const nData = nBuf.getChannelData(0);
+      for (let i = 0; i < nData.length; i++) nData[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / nData.length, 4.0);
+      const nSrc = this.ctx.createBufferSource();
+      nSrc.buffer = nBuf;
+      const hp = this.ctx.createBiquadFilter();
+      hp.type = 'bandpass';
+      hp.frequency.setValueAtTime(4200 * (0.92 + mult * 0.08), now);
+      hp.Q.value = 3.0;
+      const ng = this.ctx.createGain();
+      ng.gain.setValueAtTime(0.32, now);
+      ng.gain.exponentialRampToValueAtTime(0.002, now + nDur);
+      nSrc.connect(hp); hp.connect(ng); ng.connect(this.ctx.destination);
+      nSrc.start(now);
 
-    const shards = 5;
-    for (let i = 0; i < shards; i++) {
-      const t = now + 0.004 + i * (0.011 + Math.random() * 0.013);
-      const dur = 0.02 + Math.random() * 0.016;
-      const bufSize = Math.floor(this.ctx.sampleRate * dur);
-      const buf = this.ctx.createBuffer(1, bufSize, this.ctx.sampleRate);
-      const data = buf.getChannelData(0);
-      for (let j = 0; j < bufSize; j++) {
-        data[j] = (Math.random() * 2 - 1) * Math.pow(1 - j / bufSize, 3.4);
-      }
-      const nsrc = this.ctx.createBufferSource();
-      nsrc.buffer = buf;
+      const botOsc = this.ctx.createOscillator();
+      const botGain = this.ctx.createGain();
+      botOsc.type = 'triangle';
+      botOsc.frequency.setValueAtTime(520 * (0.92 + mult * 0.08), now + 0.012);
+      botOsc.frequency.exponentialRampToValueAtTime(160, now + 0.052);
+      botGain.gain.setValueAtTime(0.28, now + 0.012);
+      botGain.gain.exponentialRampToValueAtTime(0.001, now + 0.058);
+      botOsc.connect(botGain); botGain.connect(this.ctx.destination);
+      botOsc.start(now + 0.012); botOsc.stop(now + 0.062);
+
+      const upOsc = this.ctx.createOscillator();
+      const upGain = this.ctx.createGain();
+      upOsc.type = 'triangle';
+      upOsc.frequency.setValueAtTime(1650 * (0.94 + mult * 0.06), now + 0.075);
+      upOsc.frequency.exponentialRampToValueAtTime(620, now + 0.095);
+      upGain.gain.setValueAtTime(0.08, now + 0.075);
+      upGain.gain.exponentialRampToValueAtTime(0.001, now + 0.10);
+      upOsc.connect(upGain); upGain.connect(this.ctx.destination);
+      upOsc.start(now + 0.075); upOsc.stop(now + 0.105);
+    } else if (switchType === 'brown') {
+      const bumpDur = 0.018;
+      const bumpBuf = this.ctx.createBuffer(1, Math.floor(this.ctx.sampleRate * bumpDur), this.ctx.sampleRate);
+      const bData = bumpBuf.getChannelData(0);
+      for (let i = 0; i < bData.length; i++) bData[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / bData.length, 3.6);
+      const bSrc = this.ctx.createBufferSource();
+      bSrc.buffer = bumpBuf;
       const bp = this.ctx.createBiquadFilter();
       bp.type = 'bandpass';
-      bp.frequency.setValueAtTime((2600 + Math.random() * 1900) * mult, t);
-      bp.Q.value = 3.2;
-      const g = this.ctx.createGain();
-      g.gain.setValueAtTime(0.28 * (0.75 + Math.random() * 0.3), t);
-      g.gain.exponentialRampToValueAtTime(0.003, t + dur);
-      nsrc.connect(bp); bp.connect(g); g.connect(this.ctx.destination);
-      nsrc.start(t);
+      bp.frequency.setValueAtTime(2100 * (0.95 + mult * 0.05), now);
+      bp.Q.value = 2.4;
+      const bg = this.ctx.createGain();
+      bg.gain.setValueAtTime(0.24, now);
+      bg.gain.exponentialRampToValueAtTime(0.002, now + bumpDur);
+      bSrc.connect(bp); bp.connect(bg); bg.connect(this.ctx.destination);
+      bSrc.start(now);
 
-      if (i % 2 === 0) {
-        const sOsc = this.ctx.createOscillator();
-        const sg = this.ctx.createGain();
-        sOsc.type = 'triangle';
-        sOsc.frequency.setValueAtTime((2200 + Math.random() * 900) * mult, t);
-        sOsc.frequency.exponentialRampToValueAtTime(900 * mult, t + 0.018);
-        sg.gain.setValueAtTime(0.09, t);
-        sg.gain.exponentialRampToValueAtTime(0.001, t + 0.022);
-        sOsc.connect(sg); sg.connect(this.ctx.destination);
-        sOsc.start(t); sOsc.stop(t + 0.024);
+      const thock = this.ctx.createOscillator();
+      const thockLp = this.ctx.createBiquadFilter();
+      const tg = this.ctx.createGain();
+      thock.type = 'triangle';
+      thock.frequency.setValueAtTime(360 * (0.94 + mult * 0.06), now + 0.007);
+      thock.frequency.exponentialRampToValueAtTime(125, now + 0.056);
+      thockLp.type = 'lowpass';
+      thockLp.frequency.setValueAtTime(1950, now + 0.007);
+      tg.gain.setValueAtTime(0.30, now + 0.007);
+      tg.gain.exponentialRampToValueAtTime(0.001, now + 0.062);
+      thock.connect(thockLp); thockLp.connect(tg); tg.connect(this.ctx.destination);
+      thock.start(now + 0.007); thock.stop(now + 0.068);
+
+      const upOsc = this.ctx.createOscillator();
+      const upGain = this.ctx.createGain();
+      upOsc.type = 'triangle';
+      upOsc.frequency.setValueAtTime(780 * (0.95 + mult * 0.05), now + 0.064);
+      upOsc.frequency.exponentialRampToValueAtTime(290, now + 0.088);
+      upGain.gain.setValueAtTime(0.11, now + 0.064);
+      upGain.gain.exponentialRampToValueAtTime(0.001, now + 0.092);
+      upOsc.connect(upGain); upGain.connect(this.ctx.destination);
+      upOsc.start(now + 0.064); upOsc.stop(now + 0.096);
+    } else {
+      const cOsc = this.ctx.createOscillator();
+      const cg = this.ctx.createGain();
+      cOsc.type = 'square';
+      cOsc.frequency.setValueAtTime(2400 * (0.94 + mult * 0.08), now);
+      cOsc.frequency.exponentialRampToValueAtTime(760, now + 0.022);
+      cg.gain.setValueAtTime(0.24, now);
+      cg.gain.exponentialRampToValueAtTime(0.001, now + 0.026);
+      cOsc.connect(cg); cg.connect(this.ctx.destination);
+      cOsc.start(now); cOsc.stop(now + 0.028);
+
+      const tOsc = this.ctx.createOscillator();
+      const tg = this.ctx.createGain();
+      tOsc.type = 'triangle';
+      tOsc.frequency.setValueAtTime(340, now + 0.006);
+      tOsc.frequency.exponentialRampToValueAtTime(118, now + 0.055);
+      tg.gain.setValueAtTime(0.32, now + 0.006);
+      tg.gain.exponentialRampToValueAtTime(0.001, now + 0.062);
+      tOsc.connect(tg); tg.connect(this.ctx.destination);
+      tOsc.start(now + 0.006); tOsc.stop(now + 0.068);
+
+      const shards = 5;
+      for (let i = 0; i < shards; i++) {
+        const t = now + 0.004 + i * (0.011 + Math.random() * 0.013);
+        const dur = 0.02 + Math.random() * 0.016;
+        const bufSize = Math.floor(this.ctx.sampleRate * dur);
+        const buf = this.ctx.createBuffer(1, bufSize, this.ctx.sampleRate);
+        const data = buf.getChannelData(0);
+        for (let j = 0; j < bufSize; j++) {
+          data[j] = (Math.random() * 2 - 1) * Math.pow(1 - j / bufSize, 3.4);
+        }
+        const nsrc = this.ctx.createBufferSource();
+        nsrc.buffer = buf;
+        const bp = this.ctx.createBiquadFilter();
+        bp.type = 'bandpass';
+        bp.frequency.setValueAtTime((2600 + Math.random() * 1900) * mult, t);
+        bp.Q.value = 3.2;
+        const g = this.ctx.createGain();
+        g.gain.setValueAtTime(0.28 * (0.75 + Math.random() * 0.3), t);
+        g.gain.exponentialRampToValueAtTime(0.003, t + dur);
+        nsrc.connect(bp); bp.connect(g); g.connect(this.ctx.destination);
+        nsrc.start(t);
+
+        if (i % 2 === 0) {
+          const sOsc = this.ctx.createOscillator();
+          const sg = this.ctx.createGain();
+          sOsc.type = 'triangle';
+          sOsc.frequency.setValueAtTime((2200 + Math.random() * 900) * mult, t);
+          sOsc.frequency.exponentialRampToValueAtTime(900 * mult, t + 0.018);
+          sg.gain.setValueAtTime(0.09, t);
+          sg.gain.exponentialRampToValueAtTime(0.001, t + 0.022);
+          sOsc.connect(sg); sg.connect(this.ctx.destination);
+          sOsc.start(t); sOsc.stop(t + 0.024);
+        }
       }
     }
 
@@ -2240,8 +2682,20 @@ let clawY = 1.66;
 let clawOpenAngle = 0.52;
 let grabOutcome = 'MISS';
 let animTimer = 0;
+let midDropPlanned = false;
+let midDropTriggered = false;
+let midDropProgress = 0.5;
+let midDropBoxVy = 0;
+let midDropBounceCount = 0;
+let midDropSettleTimer = 0;
+let grabButtonPressed = false;
+let grabButtonPulseTimer = 0;
+let grabButtonCap = null;
+const GRAB_BTN_REST_Y = 0.034;
+const GRAB_BTN_PRESSED_Y = 0.011;
 let stepSoundCooldown = 0;
 let dropBouncePlayed = false;
+let clawBottomSoundPlayed = false;
 let dropBounceCount = 0;
 let dropSettled = false;
 let dropUpwardCameraSet = false;
@@ -2256,6 +2710,13 @@ let showSpaceFlash = false;
 
 const TOY_REST_Y = 0.84;
 const DROP_CHUTE = { x: -0.52, z: 0.52 };
+const DROP_CHUTE_BOUNDS = { minX: -0.795, maxX: -0.245, minZ: 0.255, maxZ: 0.785 };
+let midDropStartPos = { x: 0, z: 0 };
+
+function isOverDropChute(x, z) {
+  return x >= DROP_CHUTE_BOUNDS.minX && x <= DROP_CHUTE_BOUNDS.maxX &&
+         z >= DROP_CHUTE_BOUNDS.minZ && z <= DROP_CHUTE_BOUNDS.maxZ;
+}
 const AIM_RADIUS = 0.24;
 
 let scene, camera, renderer;
@@ -2314,6 +2775,14 @@ function applyCameraForState(state) {
       setCameraView([0, 3.65 * sSquish, 0.28], [0, -0.05, 0], `🎥 鍵帽俯視視角：${v.name}`, false, 42);
     } else if (currentSquishId === 'keycap') {
       setCameraView([0, 1.35 * sSquish, 3.45 * sSquish], [0, -0.05, 0], `🎥 鍵帽側邊視角：${v.name}`, false, 42);
+    } else if (currentSquishId === 'ramune' || currentSquishId === 'coca_cola') {
+      if (interactState && interactState.pourPhase === 'poured') {
+        setCameraView([0, 2.05 * sSquish, 2.85 * sSquish], [0, -0.36, 0], `🎥 史萊姆微俯視角：${v.name}`, false, 42);
+      } else {
+        setCameraView([0, 0.85 * sSquish, 3.35 * sSquish], [0, -0.18, 0], `🎥 史萊姆特寫：${v.name}`, false, 42);
+      }
+    } else if (currentSquishId === 'fortune_cookie') {
+      setCameraView([0, 1.95 * sSquish, 6.8 * sSquish], [0, 0.24, 0], `🎥 幸運餅乾特寫：${v.name}`, false, 40);
     } else {
       setCameraView([0, 0.12, 3.75 * sSquish], [0, 0, 0], `🎥 捏捏特寫：${v.name}`, false, 42);
     }
@@ -2408,7 +2877,7 @@ function onWindowResize() {
 }
 
 /* ============================================================
- * JS 06. 黃色夾娃娃機（Toy Story 款＋藍色梯形網格零錢盒）＋8 個神秘盲盒
+ * JS 06. 黃色夾娃娃機（Toy Story 款＋藍色梯形網格零錢盒）＋9 個神秘盲盒
  * ============================================================ */
 function createBlindBoxMesh(toyInfo) {
   const group = new THREE.Group();
@@ -2450,14 +2919,12 @@ function buildClawMachine() {
   machineGroup = new THREE.Group();
   scene.add(machineGroup);
 
-  // 通體邊框改為較深的黃色，字樣面板為較淺的黃色
   const yellowMat = new THREE.MeshStandardMaterial({ color: 0xF2B100, roughness: 0.36, metalness: 0.04 });
   const yellowTrimMat = new THREE.MeshStandardMaterial({ color: 0xFFE875, roughness: 0.32 });
   const darkMetalMat = new THREE.MeshStandardMaterial({ color: 0x343A40, roughness: 0.4, metalness: 0.55 });
   const silverMat = new THREE.MeshStandardMaterial({ color: 0xDEE2E6, roughness: 0.25, metalness: 0.8 });
   const glassMat = new THREE.MeshBasicMaterial({ color: 0xFFFFFF, transparent: true, opacity: 0.11, depthWrite: false });
 
-  // 下半機身（中空滑道）
   const lowerBack = new THREE.Mesh(new THREE.BoxGeometry(1.90, 1.165, 1.135), yellowMat);
   lowerBack.position.set(0, 0.0075, -0.3075);
   machineGroup.add(lowerBack);
@@ -2504,7 +2971,6 @@ function buildClawMachine() {
   chuteLight.position.set(-0.52, 0.14, 0.56);
   machineGroup.add(chuteLight);
 
-  // PRIZE 擋板
   const prizeFlapTex = createCanvasTexture((ctx, w, h) => {
     ctx.fillStyle = 'rgba(255, 255, 255, 0.14)';
     ctx.fillRect(0, 0, w, h);
@@ -2525,18 +2991,18 @@ function buildClawMachine() {
   prizeFlapMesh.position.set(0, -0.345, 0);
   prizeFlapPivot.add(prizeFlapMesh);
 
-  // 操控台與紅球搖桿
   const controlDeck = new THREE.Mesh(new THREE.BoxGeometry(1.94, 0.18, 0.42), yellowMat);
   controlDeck.position.set(0, 0.50, 0.96);
   controlDeck.rotation.x = 0.14;
   machineGroup.add(controlDeck);
 
   const joyBase = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.1, 0.03, 18), darkMetalMat);
-  joyBase.position.set(-0.45, 0.60, 0.96);
+  joyBase.position.set(-0.63, 0.60, 0.96);
+  joyBase.rotation.x = 0.14;
   machineGroup.add(joyBase);
 
   joyStickPivot = new THREE.Group();
-  joyStickPivot.position.set(-0.45, 0.60, 0.96);
+  joyStickPivot.position.set(-0.63, 0.60, 0.96);
   machineGroup.add(joyStickPivot);
   const joyStickShaft = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.016, 0.15, 10), silverMat);
   joyStickShaft.position.y = 0.075;
@@ -2545,7 +3011,45 @@ function buildClawMachine() {
   joyBall.position.y = 0.16;
   joyStickPivot.add(joyBall);
 
-  // 中空鮮藍色塑膠收納籃（底板＋雙排垂直長條鏤空側壁＋外翻寬邊框＋內部金幣）
+  const grabButtonGroup = new THREE.Group();
+  grabButtonGroup.position.set(-0.39, 0.60, 0.96);
+  grabButtonGroup.rotation.x = 0.14;
+  machineGroup.add(grabButtonGroup);
+
+  const grabBtnBase = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.068, 0.080, 0.032, 24),
+    darkMetalMat
+  );
+  grabBtnBase.position.y = 0.008;
+  grabButtonGroup.add(grabBtnBase);
+
+  const grabBtnRim = new THREE.Mesh(
+    new THREE.TorusGeometry(0.058, 0.008, 10, 24),
+    new THREE.MeshStandardMaterial({ color: 0x212529, roughness: 0.35, metalness: 0.6 })
+  );
+  grabBtnRim.rotation.x = Math.PI / 2;
+  grabBtnRim.position.y = 0.024;
+  grabButtonGroup.add(grabBtnRim);
+
+  const grabCapMat = new THREE.MeshStandardMaterial({
+    color: 0xFA5252,
+    emissive: 0x8C1D1D,
+    emissiveIntensity: 0.22,
+    roughness: 0.22,
+    metalness: 0.05
+  });
+  grabButtonCap = new THREE.Group();
+  grabButtonCap.position.y = GRAB_BTN_REST_Y;
+  const capBody = new THREE.Mesh(new THREE.CylinderGeometry(0.052, 0.055, 0.038, 24), grabCapMat);
+  const capDome = new THREE.Mesh(
+    new THREE.SphereGeometry(0.052, 24, 12, 0, Math.PI * 2, 0, Math.PI * 0.34),
+    grabCapMat
+  );
+  capDome.position.y = -0.006;
+  capDome.scale.set(1, 0.56, 1);
+  grabButtonCap.add(capBody, capDome);
+  grabButtonGroup.add(grabButtonCap);
+
   const basketBlueMat = new THREE.MeshStandardMaterial({ color: 0x1992FF, roughness: 0.28, metalness: 0.05 });
   const basketRimMat = new THREE.MeshStandardMaterial({ color: 0x33A6FF, roughness: 0.24, metalness: 0.06 });
   const blueCoinBasket = new THREE.Group();
@@ -2557,12 +3061,10 @@ function buildClawMachine() {
   const bH = 0.105;
   const tWall = 0.014;
 
-  // 1) 底板
   const bFloor = new THREE.Mesh(new THREE.BoxGeometry(bW, tWall, bD), basketBlueMat);
   bFloor.position.y = tWall * 0.5;
   blueCoinBasket.add(bFloor);
 
-  // 2) 雙排垂直長條鏤空側壁
   const addSlottedWall = (length, zOffset, rotY = 0) => {
     const wallGroup = new THREE.Group();
     wallGroup.rotation.y = rotY;
@@ -2589,7 +3091,6 @@ function buildClawMachine() {
   addSlottedWall(bD,  bW * 0.5, Math.PI / 2);
   addSlottedWall(bD, -bW * 0.5, Math.PI / 2);
 
-  // 3) 外翻寬邊框
   const rimW = 0.032;
   const rimH = 0.014;
   const frontRim = new THREE.Mesh(new THREE.BoxGeometry(bW + rimW * 2, rimH, rimW), basketRimMat);
@@ -2602,9 +3103,141 @@ function buildClawMachine() {
   rightRim.position.x = bW * 0.5 + rimW * 0.35;
   blueCoinBasket.add(frontRim, backRim, leftRim, rightRim);
 
-  // 4) 籃內金幣（保留陣列供後續取幣動畫使用）
-  const basketCoinGeo = new THREE.CylinderGeometry(0.032, 0.032, 0.008, 20);
-  const basketCoinMat = new THREE.MeshStandardMaterial({ color: 0xFFD43B, metalness: 0.78, roughness: 0.22 });
+  const createCoinFaceCanvas = (isBump = false) => createCanvasTexture((ctx, w, h) => {
+    const cx = w / 2, cy = h / 2, r = w * 0.48;
+    if (isBump) {
+      ctx.fillStyle = '#555555';
+      ctx.fillRect(0, 0, w, h);
+    } else {
+      const bg = ctx.createRadialGradient(cx - r * 0.28, cy - r * 0.28, r * 0.05, cx, cy, r);
+      bg.addColorStop(0, '#FFF3A3');
+      bg.addColorStop(0.45, '#FFD43B');
+      bg.addColorStop(0.82, '#E6A100');
+      bg.addColorStop(1, '#B87400');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, w, h);
+    }
+
+    ctx.beginPath();
+    ctx.arc(cx, cy, r * 0.92, 0, Math.PI * 2);
+    ctx.lineWidth = r * 0.14;
+    ctx.strokeStyle = isBump ? '#F0F0F0' : '#FFE066';
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.arc(cx, cy, r * 0.84, 0, Math.PI * 2);
+    ctx.lineWidth = r * 0.03;
+    ctx.strokeStyle = isBump ? '#2A2A2A' : '#9E6100';
+    ctx.stroke();
+
+    for (let i = 0; i < 24; i++) {
+      const ang = (i / 24) * Math.PI * 2;
+      const dx = cx + Math.cos(ang) * (r * 0.74);
+      const dy = cy + Math.sin(ang) * (r * 0.74);
+      ctx.beginPath();
+      ctx.arc(dx, dy, r * 0.036, 0, Math.PI * 2);
+      ctx.fillStyle = isBump ? '#EAEAEA' : '#FFF3BF';
+      ctx.fill();
+      if (!isBump) {
+        ctx.lineWidth = 1.5;
+        ctx.strokeStyle = '#9E6100';
+        ctx.stroke();
+      }
+    }
+
+    ctx.beginPath();
+    ctx.arc(cx, cy, r * 0.62, 0, Math.PI * 2);
+    ctx.lineWidth = r * 0.025;
+    ctx.strokeStyle = isBump ? '#333333' : '#A86700';
+    ctx.stroke();
+
+    ctx.save();
+    ctx.translate(cx, cy);
+    for (let i = 0; i < 36; i++) {
+      ctx.rotate((Math.PI * 2) / 36);
+      ctx.beginPath();
+      ctx.moveTo(r * 0.34, 0);
+      ctx.lineTo(r * 0.59, 0);
+      ctx.lineWidth = 1.6;
+      ctx.strokeStyle = isBump ? '#7A7A7A' : 'rgba(255, 243, 191, 0.38)';
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    const drawStarPath = (outerR, innerR) => {
+      ctx.beginPath();
+      for (let i = 0; i < 10; i++) {
+        const rr = i % 2 === 0 ? outerR : innerR;
+        const a = (i * Math.PI) / 5 - Math.PI / 2;
+        const sx = cx + Math.cos(a) * rr;
+        const sy = cy + Math.sin(a) * rr;
+        if (i === 0) ctx.moveTo(sx, sy);
+        else ctx.lineTo(sx, sy);
+      }
+      ctx.closePath();
+    };
+    drawStarPath(r * 0.44, r * 0.20);
+    if (isBump) {
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fill();
+      ctx.lineWidth = r * 0.03;
+      ctx.strokeStyle = '#333333';
+      ctx.stroke();
+    } else {
+      const sg = ctx.createLinearGradient(cx - r * 0.3, cy - r * 0.3, cx + r * 0.3, cy + r * 0.3);
+      sg.addColorStop(0, '#FFF9DB');
+      sg.addColorStop(0.5, '#FFE066');
+      sg.addColorStop(1, '#D98200');
+      ctx.fillStyle = sg;
+      ctx.fill();
+      ctx.lineWidth = r * 0.03;
+      ctx.strokeStyle = '#8C5200';
+      ctx.stroke();
+
+      drawStarPath(r * 0.20, r * 0.09);
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.45)';
+      ctx.fill();
+    }
+  }, 256, 256);
+
+  const createCoinEdgeCanvas = (isBump = false) => createCanvasTexture((ctx, w, h) => {
+    ctx.fillStyle = isBump ? '#444444' : '#D99200';
+    ctx.fillRect(0, 0, w, h);
+    const step = 4;
+    for (let x = 0; x < w; x += step) {
+      ctx.fillStyle = isBump ? '#F0F0F0' : '#FFE066';
+      ctx.fillRect(x, 0, 2, h);
+      if (!isBump) {
+        ctx.fillStyle = '#8C5200';
+        ctx.fillRect(x + 2, 0, 1, h);
+      }
+    }
+  }, 256, 32);
+
+  const coinFaceMap = createCoinFaceCanvas(false);
+  const coinFaceBump = createCoinFaceCanvas(true);
+  const coinEdgeMap = createCoinEdgeCanvas(false);
+  const coinEdgeBump = createCoinEdgeCanvas(true);
+  coinEdgeMap.wrapS = coinEdgeMap.wrapT = THREE.RepeatWrapping;
+  coinEdgeBump.wrapS = coinEdgeBump.wrapT = THREE.RepeatWrapping;
+
+  const coinFaceMat = new THREE.MeshStandardMaterial({
+    map: coinFaceMap,
+    bumpMap: coinFaceBump,
+    bumpScale: 0.004,
+    metalness: 0.80,
+    roughness: 0.24
+  });
+  const coinEdgeMat = new THREE.MeshStandardMaterial({
+    map: coinEdgeMap,
+    bumpMap: coinEdgeBump,
+    bumpScale: 0.003,
+    metalness: 0.82,
+    roughness: 0.28
+  });
+
+  const basketCoinGeo = new THREE.CylinderGeometry(0.032, 0.032, 0.008, 24);
+  const basketCoinMat = [coinEdgeMat, coinFaceMat, coinFaceMat];
   const basketCoins = [];
   const coinLayout = [
     [-0.10, 0.018, -0.05, 0.0, 0.0],
@@ -2652,7 +3285,6 @@ function buildClawMachine() {
   creditSprite.rotation.x = 0.14;
   machineGroup.add(creditSprite);
 
-  // 銀色投幣面板＋立體細長垂直黑色投幣孔
   const coinSlotGroup = new THREE.Group();
   coinSlotGroup.position.set(0.58, 0.60, 0.96);
   coinSlotGroup.rotation.x = 0.14;
@@ -2673,13 +3305,12 @@ function buildClawMachine() {
   machineGroup.add(coinSlotGroup);
 
   coinMesh = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.048, 0.048, 0.012, 22),
-    new THREE.MeshStandardMaterial({ color: 0xFFD43B, metalness: 0.78, roughness: 0.2 })
+    new THREE.CylinderGeometry(0.048, 0.048, 0.012, 28),
+    [coinEdgeMat, coinFaceMat, coinFaceMat]
   );
   coinMesh.visible = false;
   machineGroup.add(coinMesh);
 
-  // 展示櫃地板
   const floorMat = new THREE.MeshStandardMaterial({ color: 0x3F2F9F, roughness: 0.48 });
   const floorBack = new THREE.Mesh(new THREE.BoxGeometry(1.76, 0.12, 1.07), floorMat);
   floorBack.position.set(0, 0.65, -0.275);
@@ -2740,7 +3371,6 @@ function buildClawMachine() {
   topRoof.position.set(0, 2.32, 0);
   machineGroup.add(topRoof);
 
-  // 上方淺黃色看板面板：Toy Story 字樣
   const marqueeTex = createCanvasTexture((ctx, w, h) => {
     ctx.fillStyle = '#FFF3B0';
     ctx.fillRect(0, 0, w, h);
@@ -2763,7 +3393,6 @@ function buildClawMachine() {
   marqueeBox.position.set(0, 2.58, 0.68);
   machineGroup.add(marqueeBox);
 
-  // 機台外觀小顆五角星星裝飾
   const createStarShape = (outerR, innerR) => {
     const shape = new THREE.Shape();
     for (let i = 0; i < 10; i++) {
@@ -2803,7 +3432,6 @@ function buildClawMachine() {
     machineGroup.add(star);
   };
 
-  // 下半部正面右側面板（避開左邊 PRIZE 取物口）
   [
     [-0.08,  0.22, 0.885, 0.92,  0.20, 0],
     [ 0.18,  0.04, 0.885, 0.68, -0.35, 1],
@@ -2816,7 +3444,6 @@ function buildClawMachine() {
     [-0.14, -0.38, 0.885, 0.62,  0.18, 3]
   ].forEach(([x, y, z, s, rz, ci]) => addStarDeco(x, y, z, s, rz, 0, ci));
 
-  // 左右前柱與屋頂邊框
   [
     [-0.88, 1.05, 0.875, 0.72,  0.25, 0],
     [-0.88, 1.56, 0.875, 0.62, -0.20, 3],
@@ -2830,13 +3457,11 @@ function buildClawMachine() {
     [ 0.68, 2.32, 0.900, 0.72, -0.18, 1]
   ].forEach(([x, y, z, s, rz, ci]) => addStarDeco(x, y, z, s, rz, 0, ci));
 
-  // 看板左右兩側點綴
   addStarDeco(-0.87, 2.66, 0.74, 0.88,  0.25, 0, 0);
   addStarDeco(-0.87, 2.48, 0.74, 0.58, -0.20, 0, 3);
   addStarDeco( 0.87, 2.66, 0.74, 0.88, -0.25, 0, 0);
   addStarDeco( 0.87, 2.48, 0.74, 0.58,  0.20, 0, 1);
 
-  // 左右兩側面牆壁點綴
   [
     [-0.96, 0.18, -0.45, 0.85,  0.2, 0],
     [-0.96, -0.12, -0.10, 0.68, -0.3, 1],
@@ -2850,7 +3475,6 @@ function buildClawMachine() {
     addStarDeco(x, y, z, s, rz, x < 0 ? -Math.PI / 2 : Math.PI / 2, ci);
   });
 
-  // 爪子
   clawRig = new THREE.Group();
   clawRig.position.set(clawPos.x, clawY, clawPos.z);
   machineGroup.add(clawRig);
@@ -2886,10 +3510,10 @@ function buildClawMachine() {
   floorShadowMesh.position.set(clawPos.x, 0.715, clawPos.z);
   machineGroup.add(floorShadowMesh);
 
-  // 放置 8 個神秘盲盒
   const boxSlots = [
     { x: -0.52, z: -0.45 }, { x: -0.14, z: -0.48 }, { x: 0.24, z: -0.45 }, { x: 0.58, z: -0.32 },
-    { x: -0.40, z: -0.06 }, { x: 0.00, z: -0.05 }, { x: 0.42, z: 0.02 }, { x: 0.18, z: 0.36 }
+    { x: -0.40, z: -0.06 }, { x: 0.00, z: -0.05 }, { x: 0.42, z: 0.02 }, { x: 0.18, z: 0.36 },
+    { x: 0.56, z: 0.36 }
   ];
   cabinetBoxes = [];
   SQUISH_CATALOG.forEach((toyInfo, idx) => {
@@ -2904,7 +3528,7 @@ function buildClawMachine() {
 }
 
 /* ============================================================
- * JS 07. 8 款捏捏專屬 3D 模型建立與互動邏輯
+ * JS 07. 9 款捏捏專屬 3D 模型建立與互動邏輯
  * ============================================================ */
 function clearStudio() {
   SoundFX.stopSlimeHoldLoops();
@@ -3314,6 +3938,221 @@ function applyLocalizedShellClick(patches, localHit, shardColor, opts = {}) {
   };
 }
 
+/* ---------- 幸運餅乾專屬程式化紋理與厚實幾何 ---------- */
+function createCookieTextures() {
+  const size = 512;
+  const colorCanvas = document.createElement('canvas');
+  colorCanvas.width = size;
+  colorCanvas.height = size;
+  const cCtx = colorCanvas.getContext('2d');
+
+  const bumpCanvas = document.createElement('canvas');
+  bumpCanvas.width = size;
+  bumpCanvas.height = size;
+  const bCtx = bumpCanvas.getContext('2d');
+
+  // 溫潤柔和的淡棕色底色
+  const grad = cCtx.createLinearGradient(0, 0, size, 0);
+  grad.addColorStop(0.00, '#e5c9a1');
+  grad.addColorStop(0.35, '#d7b07e');
+  grad.addColorStop(0.72, '#c4955c');
+  grad.addColorStop(1.00, '#ad7b42');
+  cCtx.fillStyle = grad;
+  cCtx.fillRect(0, 0, size, size);
+
+  bCtx.fillStyle = '#808080';
+  bCtx.fillRect(0, 0, size, size);
+
+  // 細緻柔化的烘焙氣孔與微斑點
+  for (let i = 0; i < 6500; i++) {
+    const x = Math.random() * size;
+    const y = Math.random() * size;
+    const r = Math.random() * 2.1 + 0.5;
+    const edgeFactor = Math.pow(x / size, 1.35);
+
+    if (Math.random() > 0.42) {
+      const alpha = (0.018 + Math.random() * 0.055) * (0.45 + edgeFactor * 0.65);
+      cCtx.fillStyle = `rgba(148, 102, 46, ${alpha})`;
+      bCtx.fillStyle = `rgba(68, 68, 68, ${0.08 + Math.random() * 0.16})`;
+    } else {
+      cCtx.fillStyle = `rgba(255, 246, 224, ${Math.random() * 0.18})`;
+      bCtx.fillStyle = `rgba(176, 176, 176, ${Math.random() * 0.16})`;
+    }
+
+    cCtx.beginPath();
+    cCtx.arc(x, y, r, 0, Math.PI * 2);
+    cCtx.fill();
+
+    bCtx.beginPath();
+    bCtx.arc(x, y, r * 0.88, 0, Math.PI * 2);
+    bCtx.fill();
+  }
+
+  // 依素描刻畫翼面中段淺折痕凹凸
+  bCtx.strokeStyle = 'rgba(55, 55, 55, 0.35)';
+  bCtx.lineWidth = 10;
+  bCtx.beginPath();
+  bCtx.moveTo(size * 0.06, size * 0.52);
+  bCtx.quadraticCurveTo(size * 0.45, size * 0.38, size * 0.88, size * 0.22);
+  bCtx.stroke();
+
+  const colorMap = new THREE.CanvasTexture(colorCanvas);
+  if (THREE.sRGBEncoding) colorMap.encoding = THREE.sRGBEncoding;
+  const bumpMap = new THREE.CanvasTexture(bumpCanvas);
+  return { colorMap, bumpMap };
+}
+
+function evalCookiePoint(u, v, side, thicknessOffset) {
+  // 依照素描圖重塑幸運餅乾（因 cookieGroup 旋轉 Math.PI 上下翻轉，+Y 為畫面下方，-Y 為畫面上方）
+  // 輪廓：中央深 V 折口、左右翼端斜向上翹並微尖收束、底部為圓潤 U 字腹弧
+  const theta = v * (Math.PI * 0.5);
+  const cosT = Math.cos(theta);
+  const sinT = Math.sin(theta);
+
+  // 水平寬度：底部圓潤，靠近兩端微微內收成素描的弧形側邊
+  const widthBase = Math.pow(u, 0.88) * 0.96;
+  const tipInward = 0.07 * Math.pow(Math.max(0, u - 0.55) / 0.45, 2.0);
+  const pxBase = (widthBase - tipInward) * side;
+
+  // 上緣曲線（local -Y）：中央 (u=0) 為深 V 谷底，斜直帶微弧地往左右翼尖上翹
+  const topVSlope = 0.80 * Math.pow(u, 0.78);
+  const topTipLift = 0.06 * Math.pow(u, 2.2);
+  const topScreenY = -0.02 - topVSlope - topTipLift;
+
+  // 下緣曲線（local +Y）：飽滿圓潤的 U 字弧底
+  const uBottom = Math.pow(Math.max(0, 1 - Math.pow(u, 2.2)), 0.52);
+  const bottomScreenY = 0.14 + 0.62 * uBottom;
+
+  // 在上下緣曲線間平滑內插，並在兩側翼尖 (u→1) 收束成微尖角
+  const tY = (sinT + 1) * 0.5;
+  const tipPinch = 1 - 0.42 * Math.pow(u, 3.2);
+  const midY = (topScreenY + bottomScreenY) * 0.5;
+  const rawY = topScreenY + (bottomScreenY - topScreenY) * tY;
+  const targetY = midY + (rawY - midY) * tipPinch;
+
+  // 前後立體光影起伏（Z 軸）：
+  // 1) 中央 V 字折口微凹
+  // 2) 兩側翼面中央鼓起形成素描的斜向受光弧脊
+  // 3) 底部銜接處有一道柔和的 U 字折痕凹槽
+  const vCrease = 0.18 * Math.exp(-Math.pow(u / 0.20, 1.5));
+  const ridgeBulge = 0.11 * Math.sin(u * Math.PI * 0.92) * Math.exp(-Math.pow((tY - 0.44) / 0.28, 2));
+  const lowerFold = 0.075 * Math.exp(-Math.pow((tY - 0.74) / 0.14, 2)) * (1 - u * 0.6);
+  const halfDepth = 0.44 * Math.pow(Math.max(0.06, 1 - Math.pow(u, 2.6)), 0.40);
+  const localZ = (cosT - 0.10) * halfDepth - vCrease * (1 - tY * 0.45) + ridgeBulge - lowerFold;
+
+  // 柔和法線方向偏移形成厚實邊框
+  const nLen = Math.hypot(0.18 * side, sinT, cosT) || 1;
+  const edgeRound = 0.52 + 0.48 * Math.sqrt(Math.max(0, 1 - v * v * 0.42));
+  const tOff = thicknessOffset * edgeRound;
+
+  const px = pxBase + (0.18 * side / nLen) * tOff;
+  const py = targetY + (sinT / nLen) * tOff;
+  const pz = localZ + (cosT / nLen) * tOff;
+
+  return new THREE.Vector3(px, py, pz);
+}
+
+function buildThickCookieHalf(side) {
+  const segU = 36;
+  const segV = 28;
+  const halfThick = 0.075;
+
+  const positions = [];
+  const uvs = [];
+  const indices = [];
+
+  const addVertex = (p, u, v) => {
+    const idx = positions.length / 3;
+    positions.push(p.x, p.y, p.z);
+    uvs.push(u, v);
+    return idx;
+  };
+
+  const stride = segV + 1;
+  const outerIdx = [];
+  const innerIdx = [];
+
+  for (let iu = 0; iu <= segU; iu++) {
+    const u = iu / segU;
+    for (let iv = 0; iv <= segV; iv++) {
+      const v = (iv / segV) * 2 - 1;
+      const pOut = evalCookiePoint(u, v, side, halfThick);
+      const pIn = evalCookiePoint(u, v, side, -halfThick);
+      outerIdx.push(addVertex(pOut, u, iv / segV));
+      innerIdx.push(addVertex(pIn, u, iv / segV));
+    }
+  }
+
+  const pushQuad = (a, b, c, d, flip) => {
+    if (!flip) indices.push(a, b, c, a, c, d);
+    else indices.push(a, c, b, a, d, c);
+  };
+
+  const flipOuter = side < 0;
+
+  for (let iu = 0; iu < segU; iu++) {
+    for (let iv = 0; iv < segV; iv++) {
+      const a = iu * stride + iv;
+      const b = (iu + 1) * stride + iv;
+      const c = (iu + 1) * stride + (iv + 1);
+      const d = iu * stride + (iv + 1);
+      pushQuad(outerIdx[a], outerIdx[b], outerIdx[c], outerIdx[d], flipOuter);
+      pushQuad(innerIdx[a], innerIdx[b], innerIdx[c], innerIdx[d], !flipOuter);
+    }
+  }
+
+  for (let iu = 0; iu < segU; iu++) {
+    const f0 = iu * stride;
+    const f1 = (iu + 1) * stride;
+    pushQuad(outerIdx[f0], outerIdx[f1], innerIdx[f1], innerIdx[f0], !flipOuter);
+    const b0 = iu * stride + segV;
+    const b1 = (iu + 1) * stride + segV;
+    pushQuad(outerIdx[b0], outerIdx[b1], innerIdx[b1], innerIdx[b0], flipOuter);
+  }
+
+  for (let iv = 0; iv < segV; iv++) {
+    const c0 = iv;
+    const c1 = iv + 1;
+    pushQuad(outerIdx[c0], outerIdx[c1], innerIdx[c1], innerIdx[c0], flipOuter);
+  }
+
+  for (let iv = 0; iv < segV; iv++) {
+    const e0 = segU * stride + iv;
+    const e1 = segU * stride + iv + 1;
+    pushQuad(outerIdx[e0], outerIdx[e1], innerIdx[e1], innerIdx[e0], !flipOuter);
+  }
+
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+  geo.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
+  geo.setIndex(indices);
+  geo.computeVertexNormals();
+  return geo;
+}
+
+function createFortunePaperTexture() {
+  const w = 1024;
+  const h = 256;
+  const canvas = document.createElement('canvas');
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext('2d');
+
+  ctx.fillStyle = '#FFFFFF';
+  ctx.fillRect(0, 0, w, h);
+
+  ctx.fillStyle = '#000000';
+  ctx.font = '600 64px "Noto Serif TC", "Microsoft JhengHei", serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText('~祝你有美好的一天~', w / 2, h / 2 + 4);
+
+  const tex = new THREE.CanvasTexture(canvas);
+  if (THREE.sRGBEncoding) tex.encoding = THREE.sRGBEncoding;
+  tex.anisotropy = 8;
+  return tex;
+}
+
 function buildActiveToy(toyId) {
   clearStudio();
   currentSquishId = toyId;
@@ -3324,11 +4163,123 @@ function buildActiveToy(toyId) {
 
   const actionsEl = document.getElementById('squish-dynamic-actions');
   actionsEl.innerHTML = '';
+  const hintElReset = document.getElementById('squish-hint-text');
+  if (hintElReset) hintElReset.textContent = '滑鼠點擊或按住拖曳互動，空白處左右拖曳可旋轉角度';
 
   activeToyGroup = new THREE.Group();
   squishStudioGroup.add(activeToyGroup);
 
-  if (toyId === 'chocolate_bar' || toyId === 'butter_crisp') {
+  if (toyId === 'fortune_cookie') {
+    const plateProfile = [
+      new THREE.Vector2(0.0, 0.0),
+      new THREE.Vector2(1.42, 0.0),
+      new THREE.Vector2(1.62, 0.04),
+      new THREE.Vector2(2.15, 0.18),
+      new THREE.Vector2(2.42, 0.30),
+      new THREE.Vector2(2.48, 0.35),
+      new THREE.Vector2(2.46, 0.40),
+      new THREE.Vector2(2.38, 0.40),
+      new THREE.Vector2(2.08, 0.24),
+      new THREE.Vector2(1.52, 0.11),
+      new THREE.Vector2(0.0, 0.10)
+    ];
+    const plateGeo = new THREE.LatheGeometry(plateProfile, 64);
+    plateGeo.computeVertexNormals();
+    const plateMat = new THREE.MeshPhysicalMaterial({
+      color: 0xf7f2e8,
+      roughness: 0.22,
+      metalness: 0.02,
+      clearcoat: 0.45,
+      clearcoatRoughness: 0.2
+    });
+    const plateMesh = new THREE.Mesh(plateGeo, plateMat);
+    plateMesh.position.y = -0.62;
+    activeToyGroup.add(plateMesh);
+
+    const rimRing = new THREE.Mesh(
+      new THREE.TorusGeometry(2.42, 0.016, 12, 64),
+      new THREE.MeshStandardMaterial({ color: 0xd4b27c, roughness: 0.35, metalness: 0.45 })
+    );
+    rimRing.rotation.x = Math.PI / 2;
+    rimRing.position.y = -0.22;
+    activeToyGroup.add(rimRing);
+
+    const { colorMap: cookieColorMap, bumpMap: cookieBumpMap } = createCookieTextures();
+    const cookieMat = new THREE.MeshStandardMaterial({
+      map: cookieColorMap,
+      bumpMap: cookieBumpMap,
+      bumpScale: 0.018,
+      color: 0xffffff,
+      emissive: 0x3a2410,
+      emissiveIntensity: 0.08,
+      roughness: 0.60,
+      metalness: 0.02
+    });
+
+    const cookieGroup = new THREE.Group();
+    cookieGroup.position.set(0, 0.78, 0);
+    cookieGroup.rotation.set(Math.PI, Math.PI, 0);
+    activeToyGroup.add(cookieGroup);
+
+    const leftHalfGroup = new THREE.Group();
+    const leftMesh = new THREE.Mesh(buildThickCookieHalf(-1), cookieMat);
+    leftHalfGroup.add(leftMesh);
+    cookieGroup.add(leftHalfGroup);
+
+    const rightHalfGroup = new THREE.Group();
+    const rightMesh = new THREE.Mesh(buildThickCookieHalf(1), cookieMat);
+    rightHalfGroup.add(rightMesh);
+    cookieGroup.add(rightHalfGroup);
+
+    const paperTexture = createFortunePaperTexture();
+    const paperGeo = new THREE.PlaneGeometry(3.35, 0.84, 32, 6);
+    const posAttr = paperGeo.attributes.position;
+    for (let i = 0; i < posAttr.count; i++) {
+      const px = posAttr.getX(i);
+      const py = posAttr.getY(i);
+      posAttr.setZ(i, Math.sin(px * 1.4) * 0.065 + Math.cos(py * 2.8) * 0.02);
+    }
+    paperGeo.computeVertexNormals();
+    const fortunePaper = new THREE.Mesh(
+      paperGeo,
+      new THREE.MeshStandardMaterial({
+        map: paperTexture,
+        color: 0xffffff,
+        roughness: 0.95,
+        metalness: 0.0,
+        side: THREE.DoubleSide
+      })
+    );
+    fortunePaper.visible = false;
+    activeToyGroup.add(fortunePaper);
+
+    const crumbGeo = new THREE.DodecahedronGeometry(0.055, 0);
+    const crumbMat = new THREE.MeshStandardMaterial({ color: 0xc8a46e, roughness: 0.72, metalness: 0.02 });
+
+    interactState = {
+      type: toyId,
+      fcState: 'idle',
+      fcTime: 0,
+      cookieGroup,
+      leftHalfGroup,
+      rightHalfGroup,
+      leftMesh,
+      rightMesh,
+      fortunePaper,
+      crumbGeo,
+      crumbMat,
+      crumbs: [],
+      raycastMeshes: [leftMesh, rightMesh]
+    };
+
+    setBadgeUI('🥠 點擊幸運餅乾或按下方按鈕，掰開看看今天的祝福！');
+    setProgressUI('開啟進度', 0, '未掰開');
+    actionsEl.innerHTML = `
+      <button class="btn-secondary pink" onclick="interactPrimary()">🥠 掰開餅乾</button>
+      <button class="btn-secondary mint" onclick="resetFortuneCookie()">🔄 再試一次</button>
+      <button class="btn-secondary" onclick="resetToArcade()">🕹️ 回機台夾盲盒</button>
+    `;
+  } else if (toyId === 'chocolate_bar' || toyId === 'butter_crisp') {
     const isChoco = toyId === 'chocolate_bar';
     const shellHex = isChoco ? 0x5A352A : 0xFFF3B0;
     const innerHex = isChoco ? 0x8D6E63 : 0xFFF8D6;
@@ -3604,9 +4555,35 @@ function buildActiveToy(toyId) {
   } else if (toyId === 'ramune' || toyId === 'coca_cola') {
     const isRamune = toyId === 'ramune';
     const liquidHex = isRamune ? 0x4CE4FF : 0x7A2E0D;
-    const slimeHex = isRamune ? 0x00D4FF : 0xB83B0A;
-    const slimeEmissiveHex = isRamune ? 0x0077B6 : 0x5C1A03;
-    const slimeEdgeHex = isRamune ? 0x72EFDD : 0xFF7B29;
+    const slimePreset = isRamune
+      ? {
+          baseColor: new THREE.Color('#78d4d6'),
+          deepColor: new THREE.Color('#308c99'),
+          ridgeColor: new THREE.Color('#dffafa'),
+          emissive: new THREE.Color('#1a525c'),
+          opacity: 0.87,
+          roughness: 0.08,
+          clearcoat: 1.0,
+          clearcoatRoughness: 0.04,
+          bubbleOpacity: 0.62,
+          streamHex: 0x78d4d6,
+          streamEmissive: 0x1a525c,
+          bubbleColor: 0xe6fbff,
+        }
+      : {
+          baseColor: new THREE.Color('#B83B0A'),
+          deepColor: new THREE.Color('#4A1402'),
+          ridgeColor: new THREE.Color('#FF9F5C'),
+          emissive: new THREE.Color('#3A1104'),
+          opacity: 0.90,
+          roughness: 0.08,
+          clearcoat: 1.0,
+          clearcoatRoughness: 0.04,
+          bubbleOpacity: 0.56,
+          streamHex: 0xB83B0A,
+          streamEmissive: 0x3A1104,
+          bubbleColor: 0xffe3c2,
+        };
 
     const bottleGroup = new THREE.Group();
     const raycastMeshes = [];
@@ -3883,13 +4860,15 @@ function buildActiveToy(toyId) {
     const pourStreamGroup = new THREE.Group();
     pourStreamGroup.visible = false;
     const streamMat = new THREE.MeshPhysicalMaterial({
-      color: slimeHex,
-      emissive: slimeEmissiveHex,
-      emissiveIntensity: 0.34,
+      color: slimePreset.streamHex,
+      emissive: slimePreset.streamEmissive,
+      emissiveIntensity: 0.24,
       roughness: 0.06,
-      metalness: 0.08,
+      metalness: 0.05,
+      clearcoat: 1.0,
+      clearcoatRoughness: 0.04,
       transparent: true,
-      opacity: 0.90
+      opacity: slimePreset.opacity
     });
     const streamCore = new THREE.Mesh(new THREE.CylinderGeometry(0.068, 0.125, 1.0, 20, 14), streamMat);
     const streamBlobs = [];
@@ -3901,98 +4880,130 @@ function buildActiveToy(toyId) {
     pourStreamGroup.add(streamCore);
     activeToyGroup.add(pourStreamGroup);
 
-    // 48×48 高度場史萊姆網格（含氣泡群與戳壓／按壓／拉扯工具）
-    const GRID_N = 48;
-    const SLIME_SIZE = 1.88;
+    const GRID_N = 72;
     const SLIME_RADIUS = 0.90;
-    const slimeGeo = new THREE.PlaneGeometry(SLIME_SIZE, SLIME_SIZE, GRID_N - 1, GRID_N - 1);
-    slimeGeo.rotateX(-Math.PI / 2);
+    const SLIME_HEIGHT = 0.56;
+    const BASE_Y = 0.0;
+    const vertCount = GRID_N * GRID_N;
 
-    const posArr = slimeGeo.attributes.position.array;
-    const vertCount = slimeGeo.attributes.position.count;
-    const slimeBasePos = new Float32Array(posArr);
-    const slimeRestH = new Float32Array(vertCount);
-    const slimeH = new Float32Array(vertCount);
-    const slimeV = new Float32Array(vertCount);
-    const slimeInside = new Uint8Array(vertCount);
+    const restH = new Float32Array(vertCount);
+    const h = new Float32Array(vertCount);
+    const dh = new Float32Array(vertCount);
+    const vel = new Float32Array(vertCount);
+    const normX = new Float32Array(vertCount);
+    const normZ = new Float32Array(vertCount);
+    const insideMask = new Uint8Array(vertCount);
 
-    const colorArr = new Float32Array(vertCount * 3);
-    const baseColor = new THREE.Color(slimeHex);
-    const edgeColor = new THREE.Color(slimeEdgeHex);
-    const tmpColor = new THREE.Color();
-
-    for (let i = 0; i < vertCount; i++) {
-      const x = posArr[i * 3];
-      const z = posArr[i * 3 + 2];
-      const r = Math.hypot(x, z);
-      const nr = Math.min(1, r / SLIME_RADIUS);
-      // 圓潤圓頂高度場，邊緣自然壓貼底面
-      const dome = nr < 1 ? Math.pow(1 - nr * nr, 0.58) * 0.52 : 0;
-      slimeInside[i] = nr < 0.985 ? 1 : 0;
-      slimeRestH[i] = dome;
-      slimeH[i] = dome;
-      slimeV[i] = 0;
-      // 圓形外框收斂，避免方形網格角落外露
-      if (nr >= 1) {
-        const scale = SLIME_RADIUS / Math.max(0.0001, r);
-        slimeBasePos[i * 3] = x * scale;
-        slimeBasePos[i * 3 + 2] = z * scale;
-      }
-      posArr[i * 3] = slimeBasePos[i * 3];
-      posArr[i * 3 + 1] = dome;
-      posArr[i * 3 + 2] = slimeBasePos[i * 3 + 2];
-
-      const grad = Math.min(1, nr * 0.90 + (dome / 0.52) * 0.22);
-      tmpColor.copy(baseColor).lerp(edgeColor, grad * 0.42);
-      colorArr[i * 3] = tmpColor.r;
-      colorArr[i * 3 + 1] = tmpColor.g;
-      colorArr[i * 3 + 2] = tmpColor.b;
+    function gridToDisk(u, v) {
+      const x = u * Math.sqrt(Math.max(0, 1 - v * v * 0.5));
+      const z = v * Math.sqrt(Math.max(0, 1 - u * u * 0.5));
+      return { x: x * SLIME_RADIUS, z: z * SLIME_RADIUS, r: Math.hypot(x, z) };
     }
-    slimeGeo.setAttribute('color', new THREE.BufferAttribute(colorArr, 3));
+
+    const slimeGeo = new THREE.BufferGeometry();
+    const positions = new Float32Array(vertCount * 3);
+    const normals = new Float32Array(vertCount * 3);
+    const colors = new Float32Array(vertCount * 3);
+    const indices = [];
+
+    for (let j = 0; j < GRID_N; j++) {
+      const v = (j / (GRID_N - 1)) * 2 - 1;
+      for (let i = 0; i < GRID_N; i++) {
+        const u = (i / (GRID_N - 1)) * 2 - 1;
+        const idx = j * GRID_N + i;
+        const d = gridToDisk(u, v);
+        normX[idx] = d.x;
+        normZ[idx] = d.z;
+
+        const rn = Math.min(1, d.r);
+        const dome = Math.pow(Math.max(0, 1 - Math.pow(rn, 3.2)), 0.52);
+        const baseY = BASE_Y + dome * SLIME_HEIGHT;
+        restH[idx] = baseY;
+        h[idx] = baseY;
+        insideMask[idx] = rn < 0.96 ? 1 : 0;
+
+        positions[idx * 3] = d.x;
+        positions[idx * 3 + 1] = baseY;
+        positions[idx * 3 + 2] = d.z;
+
+        normals[idx * 3] = 0;
+        normals[idx * 3 + 1] = 1;
+        normals[idx * 3 + 2] = 0;
+
+        colors[idx * 3] = slimePreset.baseColor.r;
+        colors[idx * 3 + 1] = slimePreset.baseColor.g;
+        colors[idx * 3 + 2] = slimePreset.baseColor.b;
+      }
+    }
+
+    for (let j = 0; j < GRID_N - 1; j++) {
+      for (let i = 0; i < GRID_N - 1; i++) {
+        const a = j * GRID_N + i;
+        const b = a + 1;
+        const c = a + GRID_N;
+        const d = c + 1;
+        indices.push(a, c, b, b, c, d);
+      }
+    }
+
+    slimeGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+    slimeGeo.setAttribute('normal', new THREE.BufferAttribute(normals, 3));
+    slimeGeo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+    slimeGeo.setIndex(indices);
     slimeGeo.computeVertexNormals();
 
-    const slimeMesh = new THREE.Mesh(
-      slimeGeo,
-      new THREE.MeshStandardMaterial({
-        vertexColors: true,
-        color: 0xFFFFFF,
-        emissive: slimeEmissiveHex,
-        emissiveIntensity: isRamune ? 0.44 : 0.38,
-        roughness: 0.05,
-        metalness: 0.08,
-        transparent: true,
-        opacity: 0.92,
-        side: THREE.DoubleSide
-      })
-    );
+    const slimeMat = new THREE.MeshPhysicalMaterial({
+      color: 0xffffff,
+      vertexColors: true,
+      roughness: slimePreset.roughness,
+      metalness: 0.0,
+      clearcoat: slimePreset.clearcoat,
+      clearcoatRoughness: slimePreset.clearcoatRoughness,
+      transparent: true,
+      opacity: slimePreset.opacity,
+      reflectivity: 0.95,
+      emissive: slimePreset.emissive,
+      emissiveIntensity: 0.10,
+      side: THREE.DoubleSide
+    });
+
+    const slimeMesh = new THREE.Mesh(slimeGeo, slimeMat);
     slimeMesh.scale.set(0.01, 0.01, 0.01);
     slimeMesh.position.y = -0.46;
     slimeMesh.visible = false;
     activeToyGroup.add(slimeMesh);
     raycastMeshes.push(slimeMesh);
 
-    // 內部與表層氣泡群（跟隨 48×48 高度場起伏，點擊可戳破）
+    const toolRingMat = new THREE.MeshBasicMaterial({
+      color: 0xffffff,
+      transparent: true,
+      opacity: 0,
+      side: THREE.DoubleSide,
+      depthTest: false
+    });
+    const toolRing = new THREE.Mesh(new THREE.RingGeometry(0.11, 0.14, 32), toolRingMat);
+    toolRing.renderOrder = 25;
+    activeToyGroup.add(toolRing);
+
     const bubbleGroup = new THREE.Group();
     const bubbleGeo = new THREE.SphereGeometry(1, 14, 12);
     const bubbleMat = new THREE.MeshPhysicalMaterial({
-      color: isRamune ? 0xE6FBFF : 0xFFE3C2,
-      emissive: isRamune ? 0x66D9FF : 0xC96F32,
-      emissiveIntensity: 0.22,
-      roughness: 0.05,
-      metalness: 0.05,
+      color: slimePreset.bubbleColor,
       transparent: true,
-      opacity: 0.72,
+      opacity: slimePreset.bubbleOpacity,
+      roughness: 0.05,
+      clearcoat: 1.0,
       depthWrite: false
     });
     const bubbles = [];
-    const BUBBLE_COUNT = 42;
+    const BUBBLE_COUNT = 64;
     for (let bi = 0; bi < BUBBLE_COUNT; bi++) {
       const ang = Math.random() * Math.PI * 2;
-      const rad = Math.sqrt(Math.random()) * (SLIME_RADIUS * 0.80);
+      const rad = Math.pow(Math.random(), 0.65) * (SLIME_RADIUS * 0.84);
       const bx = Math.cos(ang) * rad;
       const bz = Math.sin(ang) * rad;
-      const size = 0.022 + Math.random() * 0.048;
-      const depth = 0.04 + Math.random() * 0.22;
+      const size = 0.014 + Math.random() * 0.032;
+      const depth = 0.05 + Math.random() * 0.22;
       const m = new THREE.Mesh(bubbleGeo, bubbleMat);
       m.scale.setScalar(size);
       bubbleGroup.add(m);
@@ -4002,18 +5013,104 @@ function buildActiveToy(toyId) {
         z: bz,
         baseSize: size,
         depth,
-        phase: Math.random() * Math.PI * 2,
-        popped: false,
+        driftPhase: Math.random() * Math.PI * 2,
+        alive: true,
         respawnTimer: 0
       });
     }
     slimeMesh.add(bubbleGroup);
+
     const rippleGroup = new THREE.Group();
     slimeMesh.add(rippleGroup);
+
+    const toppingGroups = {
+      ice: new THREE.Group(),
+      glitter: new THREE.Group(),
+      foam: new THREE.Group(),
+      pearl: new THREE.Group()
+    };
+    const toppingItems = [];
+    const randToppingPos = (maxFrac = 0.78) => {
+      const ang = Math.random() * Math.PI * 2;
+      const rad = Math.pow(Math.random(), 0.62) * (SLIME_RADIUS * maxFrac);
+      return { x: Math.cos(ang) * rad, z: Math.sin(ang) * rad };
+    };
+
+    const iceMat = new THREE.MeshPhysicalMaterial({
+      color: 0xeefbff,
+      roughness: 0.08,
+      metalness: 0.02,
+      transmission: 0.62,
+      transparent: true,
+      opacity: 0.74,
+      clearcoat: 1.0,
+      clearcoatRoughness: 0.05
+    });
+    for (let i = 0; i < 14; i++) {
+      const sz = 0.085 + Math.random() * 0.048;
+      const cube = new THREE.Mesh(new THREE.BoxGeometry(sz, sz * 0.86, sz), iceMat);
+      const { x, z } = randToppingPos(0.75);
+      cube.rotation.set((Math.random() - 0.5) * 0.6, Math.random() * Math.PI, (Math.random() - 0.5) * 0.6);
+      toppingGroups.ice.add(cube);
+      toppingItems.push({ type: 'ice', mesh: cube, x, z, depth: 0.012, driftPhase: Math.random() * Math.PI * 2, spinSpeed: 0 });
+    }
+
+    const glitterColors = [0xff8787, 0xffd43b, 0x63e6be, 0x74c0fc, 0xe599f7, 0xffffff];
+    for (let i = 0; i < 38; i++) {
+      const sz = 0.028 + Math.random() * 0.024;
+      const gMat = new THREE.MeshStandardMaterial({
+        color: glitterColors[i % glitterColors.length],
+        metalness: 0.92,
+        roughness: 0.12,
+        emissive: glitterColors[i % glitterColors.length],
+        emissiveIntensity: 0.18
+      });
+      const flake = new THREE.Mesh(new THREE.CylinderGeometry(sz, sz, 0.008, 6), gMat);
+      const { x, z } = randToppingPos(0.82);
+      flake.rotation.set((Math.random() - 0.5) * 0.35, Math.random() * Math.PI * 2, (Math.random() - 0.5) * 0.35);
+      toppingGroups.glitter.add(flake);
+      toppingItems.push({ type: 'glitter', mesh: flake, x, z, depth: -0.008, driftPhase: Math.random() * Math.PI * 2, spinSpeed: 0.35 + Math.random() * 0.5 });
+    }
+
+    const foamMat = new THREE.MeshStandardMaterial({
+      color: 0xffffff,
+      roughness: 0.72,
+      metalness: 0.02
+    });
+    for (let i = 0; i < 34; i++) {
+      const sz = 0.028 + Math.random() * 0.026;
+      const bead = new THREE.Mesh(new THREE.SphereGeometry(sz, 12, 10), foamMat);
+      const { x, z } = randToppingPos(0.80);
+      toppingGroups.foam.add(bead);
+      toppingItems.push({ type: 'foam', mesh: bead, x, z, depth: -0.006, driftPhase: Math.random() * Math.PI * 2, spinSpeed: 0 });
+    }
+
+    const pearlMat = new THREE.MeshPhysicalMaterial({
+      color: 0x261209,
+      roughness: 0.16,
+      metalness: 0.05,
+      clearcoat: 0.96,
+      clearcoatRoughness: 0.08,
+      transparent: true,
+      opacity: 0.94
+    });
+    for (let i = 0; i < 18; i++) {
+      const sz = 0.052 + Math.random() * 0.016;
+      const pearl = new THREE.Mesh(new THREE.SphereGeometry(sz, 16, 12), pearlMat);
+      const { x, z } = randToppingPos(0.76);
+      toppingGroups.pearl.add(pearl);
+      toppingItems.push({ type: 'pearl', mesh: pearl, x, z, depth: 0.024, driftPhase: Math.random() * Math.PI * 2, spinSpeed: 0 });
+    }
+
+    Object.values(toppingGroups).forEach(grp => {
+      grp.visible = false;
+      slimeMesh.add(grp);
+    });
 
     interactState = {
       type: toyId,
       isRamune,
+      slimePreset,
       poured: false,
       pourPhase: 'idle',
       pourTimer: 0,
@@ -4021,18 +5118,30 @@ function buildActiveToy(toyId) {
       tool: 'poke',
       lastToolSoundAt: 0,
       gridN: GRID_N,
-      slimeSize: SLIME_SIZE,
+      vertCount,
       slimeRadius: SLIME_RADIUS,
-      slimeH,
-      slimeV,
-      slimeRestH,
-      slimeInside,
-      slimeTmpH: new Float32Array(vertCount),
+      slimeHeight: SLIME_HEIGHT,
+      baseY: BASE_Y,
+      slimeH: h,
+      slimeDH: dh,
+      slimeV: vel,
+      slimeRestH: restH,
+      slimeNormX: normX,
+      slimeNormZ: normZ,
+      slimeInside: insideMask,
       bubbles,
       rippleGroup,
-      flowRebound: 0.32,
+      popRings: [],
+      toppingGroups,
+      toppingItems,
+      toppingsEnabled: { ice: false, glitter: false, foam: false, pearl: false },
+      flattening: false,
+      flattenTimer: 0,
+      lastIceClinkAt: 0,
+      flowSpeedParam: 0.22,
       holdActive: false,
       holdLocalPoint: null,
+      lastDragLocal: null,
       holdDuration: 0,
       bottleGroup,
       capMesh,
@@ -4042,29 +5151,42 @@ function buildActiveToy(toyId) {
       streamBlobs,
       slimeMesh,
       slimeGeo,
-      slimeBasePos,
-      ripples: [],
+      toolRing,
+      toolRingMat,
       raycastMeshes
     };
 
-    setBadgeUI(isRamune ? '🥤 點擊彈珠汽水瓶身，倒出天藍色史萊姆！' : '🍾 點擊可樂瓶身，倒出焦糖色史萊姆！', 'slime-mode');
-    setProgressUI('氣泡啵聲', 0, '0 次');
+    setBadgeUI(isRamune ? '🥤 點擊彈珠汽水瓶身，倒出冰透蘇打史萊姆！' : '🍾 點擊可樂瓶身，倒出焦糖可樂史萊姆！', 'slime-mode');
+    setProgressUI('目前孔洞', 0, '0 孔 / 0 次');
     actionsEl.innerHTML = `
       <button class="btn-secondary blue" id="pour-btn" onclick="interactPrimary()">🫗 倒出史萊姆</button>
       <div class="slime-tool-row">
-        <button class="btn-secondary slime-tool-btn active" id="slime-tool-poke" onclick="setSlimeTool('poke')" disabled>👆 戳壓</button>
-        <button class="btn-secondary slime-tool-btn" id="slime-tool-press" onclick="setSlimeTool('press')" disabled>✋ 按壓</button>
-        <button class="btn-secondary slime-tool-btn" id="slime-tool-pull" onclick="setSlimeTool('pull')" disabled>🤏 拉扯</button>
+        <button class="btn-secondary slime-tool-btn active" id="slime-tool-poke" onclick="setSlimeTool('poke')" disabled>👆 指尖戳點</button>
+        <button class="btn-secondary slime-tool-btn" id="slime-tool-press" onclick="setSlimeTool('press')" disabled>✋ 手掌按壓</button>
+        <button class="btn-secondary slime-tool-btn" id="slime-tool-pull" onclick="setSlimeTool('pull')" disabled>🤏 拉扯撥動</button>
       </div>
       <div class="slime-slider-card is-disabled" id="slime-flow-card">
         <div class="slime-slider-header">
-          <span>💧 流動回彈速度</span>
-          <span id="slime-flow-val">0.32</span>
+          <span>💧 流動回彈</span>
+          <span id="slime-flow-val">慢速留痕 (0.22)</span>
         </div>
-        <input type="range" id="slime-flow-slider" min="0.06" max="1.00" step="0.02" value="0.32" oninput="setSlimeFlowRebound(this.value)" disabled />
+        <input type="range" id="slime-flow-slider" min="0" max="100" step="1" value="22" oninput="setSlimeFlowRebound(this.value)" disabled />
       </div>
+      <div class="slime-topping-card is-disabled" id="slime-topping-card">
+        <div class="slime-topping-header">
+          <span>🍬 加料配料（可複選）</span>
+          <span id="slime-topping-count">0 種</span>
+        </div>
+        <div class="slime-topping-row">
+          <button class="btn-secondary slime-topping-btn" id="slime-top-ice" onclick="toggleSlimeTopping('ice')" disabled>🧊 冰塊</button>
+          <button class="btn-secondary slime-topping-btn" id="slime-top-glitter" onclick="toggleSlimeTopping('glitter')" disabled>✨ 亮片</button>
+          <button class="btn-secondary slime-topping-btn" id="slime-top-foam" onclick="toggleSlimeTopping('foam')" disabled>🫧 泡沫</button>
+          <button class="btn-secondary slime-topping-btn" id="slime-top-pearl" onclick="toggleSlimeTopping('pearl')" disabled>⚫ 珍珠</button>
+        </div>
+      </div>
+      <button class="btn-secondary blue" id="slime-flatten-btn" onclick="flattenSlime()" disabled>✨ 撫平整平</button>
       <button class="btn-secondary mint" onclick="buildActiveToy('${toyId}')">🔄 裝回玻璃瓶</button>
-      <button class="btn-secondary" onclick="resetToArcade()">🕹️ 回機台夾盲盒</button>
+      <button class="btn-secondary" style="grid-column: 1 / -1;" onclick="resetToArcade()">🕹️ 回機台夾盲盒</button>
     `;
   } else if (toyId === 'tanghulu') {
     const skewer = new THREE.Mesh(
@@ -4531,7 +5653,7 @@ function buildActiveToy(toyId) {
       ctx.strokeStyle = 'rgba(255,255,255,0.45)';
       ctx.lineWidth = 10;
       ctx.strokeRect(10, 10, w - 20, h - 20);
-      drawKeycapVectorIcon(ctx, patternId, w / 2, h / 2, w * 0.56);
+      drawKeycapVectorIcon(ctx, patternId, w / 2, h / 2 + 8, w * 0.54);
     }, 256, 256);
 
     const defaultColors = ['#FA5252', '#339AF0', '#339AF0', '#FA5252'];
@@ -4596,6 +5718,9 @@ function buildActiveToy(toyId) {
       raycastMeshes.push(bodyMesh, topPlate);
     });
 
+    if (!window._keycapSwitchType) window._keycapSwitchType = 'wax';
+    const curSw = window._keycapSwitchType;
+    const swNameMap = { blue: '青軸清脆', brown: '茶軸溫潤', wax: '脆皮蠟殼' };
     interactState = {
       type: toyId,
       keycaps,
@@ -4603,14 +5728,23 @@ function buildActiveToy(toyId) {
       createKeycapTopTex,
       viewMode: 'side',
       theme: 'mix',
+      switchType: curSw,
       clicks: 0
     };
 
-    setBadgeUI('⌨️ 4顆撞色鍵帽！點任意鍵帽發出清脆高鍵盤聲＋高音脆皮碎裂聲（0 下）');
+    const hintEl = document.getElementById('squish-hint-text');
+    if (hintEl) hintEl.textContent = '點擊鍵帽直接連按，空白處左右拖曳可旋轉角度';
+
+    setBadgeUI(`⌨️ 目前軸體：${swNameMap[curSw]}！點擊鍵帽連按（0 下）`);
     setProgressUI('療癒連擊', 0, '0 下');
     actionsEl.innerHTML = `
       <button class="btn-secondary pink" onclick="interactPrimary()">🔘 隨機按下一顆鍵帽！</button>
       <button class="btn-secondary blue" id="keycap-view-btn" onclick="toggleKeycapView()">👁️ 切換俯視視角</button>
+      <div class="keycap-switch-row" title="切換軸體音效">
+        <button class="btn-secondary keycap-switch-btn ${curSw === 'blue' ? 'active' : ''}" id="kc-sw-blue" onclick="setKeycapSwitch('blue')">⚡ 青軸清脆</button>
+        <button class="btn-secondary keycap-switch-btn ${curSw === 'brown' ? 'active' : ''}" id="kc-sw-brown" onclick="setKeycapSwitch('brown')">☕ 茶軸溫潤</button>
+        <button class="btn-secondary keycap-switch-btn ${curSw === 'wax' ? 'active' : ''}" id="kc-sw-wax" onclick="setKeycapSwitch('wax')">🧊 脆皮蠟殼</button>
+      </div>
       <div class="keycap-color-row" title="選擇撞色組合">
         <button class="btn-secondary" style="padding:4px 8px;font-size:11px;" onclick="applyKeycapPreset('#FA5252','#339AF0')">紅×藍</button>
         <button class="btn-secondary" style="padding:4px 8px;font-size:11px;" onclick="applyKeycapPreset('#FF85A1','#20C997')">粉×綠</button>
@@ -4624,6 +5758,49 @@ function buildActiveToy(toyId) {
       </div>
       <button class="btn-secondary" onclick="resetToArcade()">🕹️ 回機台夾盲盒</button>
     `;
+  }
+}
+
+function resetFortuneCookie() {
+  const s = interactState;
+  if (!s || s.type !== 'fortune_cookie') return;
+  if (s.fcState === 'opened') {
+    s.fcState = 'resetting';
+    s.fcTime = 0;
+    setBadgeUI('🔄 幸運餅乾復原中...');
+  } else if (s.fcState === 'idle') {
+    setBadgeUI('🥠 餅乾已經準備好了！點擊即可掰開');
+  }
+}
+
+function spawnFortuneCrumbs(s) {
+  if (!s || !activeToyGroup) return;
+  s.crumbs.forEach(c => activeToyGroup.remove(c.mesh));
+  s.crumbs.length = 0;
+
+  for (let i = 0; i < 24; i++) {
+    const mesh = new THREE.Mesh(s.crumbGeo, s.crumbMat);
+    const sc = Math.random() * 0.85 + 0.35;
+    mesh.scale.set(sc, sc * 0.75, sc);
+    mesh.position.set(
+      (Math.random() - 0.5) * 0.16,
+      0.42 + Math.random() * 0.18,
+      (Math.random() - 0.5) * 0.14
+    );
+    activeToyGroup.add(mesh);
+
+    const angle = Math.random() * Math.PI * 2;
+    const speed = 0.035 + Math.random() * 0.065;
+    s.crumbs.push({
+      mesh,
+      vx: Math.cos(angle) * speed,
+      vy: 0.065 + Math.random() * 0.085,
+      vz: Math.sin(angle) * speed,
+      rx: (Math.random() - 0.5) * 0.25,
+      ry: (Math.random() - 0.5) * 0.25,
+      floorY: -0.49 + Math.random() * 0.04,
+      active: true
+    });
   }
 }
 
@@ -4646,7 +5823,7 @@ function applyKeycapPreset(colorA, colorB) {
     kc.topMat.map = interactState.createKeycapTopTex(kc.colorHex, kc.iconId);
     kc.topMat.needsUpdate = true;
   });
-  SoundFX.playKeycapClick(colorA);
+  SoundFX.playKeycapClick(colorA, interactState.switchType || 'wax');
   setBadgeUI(`⌨️ 已套用撞色排列！左上右下 ${colorA} / 右上左下 ${colorB}`);
 }
 
@@ -4675,7 +5852,21 @@ function applyKeycapTheme(theme) {
     kc.topMat.map = interactState.createKeycapTopTex(kc.colorHex, kc.iconId);
     kc.topMat.needsUpdate = true;
   });
-  SoundFX.playKeycapClick(interactState.keycaps[0].colorHex);
+  SoundFX.playKeycapClick(interactState.keycaps[0].colorHex, interactState.switchType || 'wax');
+}
+
+function setKeycapSwitch(switchType) {
+  if (!interactState || interactState.type !== 'keycap') return;
+  const swNameMap = { blue: '青軸清脆', brown: '茶軸溫潤', wax: '脆皮蠟殼' };
+  window._keycapSwitchType = switchType;
+  interactState.switchType = switchType;
+  ['blue', 'brown', 'wax'].forEach(t => {
+    const el = document.getElementById('kc-sw-' + t);
+    if (el) el.classList.toggle('active', t === switchType);
+  });
+  const sampleColor = interactState.keycaps[0] ? interactState.keycaps[0].colorHex : '#FA5252';
+  SoundFX.playKeycapClick(sampleColor, switchType);
+  setBadgeUI(`⌨️ 已切換為「${swNameMap[switchType] || '脆皮蠟殼'}」！點擊鍵帽試聽`);
 }
 
 function setKeycapColor(hex, btnEl) {
@@ -4693,9 +5884,9 @@ function setSlimeTool(tool) {
     if (el) el.classList.toggle('active', t === tool);
   });
   const labelMap = {
-    poke: '👆 戳壓模式：點擊戳出局部凹陷＋清脆啵聲',
-    press: '✋ 按壓模式：按住拖曳大面積壓扁揉捏',
-    pull: '🤏 拉扯模式：按住拖曳拉起黏稠彈性尖峰'
+    poke: '👆 指尖戳點：戳出深凹孔洞＋周邊隆起，穩定留痕',
+    press: '✋ 手掌按壓：大面積柔壓，觀察慢流動回彈',
+    pull: '🤏 拉扯撥動：拖曳拉出波紋與立體摺痕'
   };
   if (interactState.pourPhase === 'poured') {
     setBadgeUI(labelMap[tool] || labelMap.poke, 'slime-mode');
@@ -4703,129 +5894,260 @@ function setSlimeTool(tool) {
 }
 
 function setSlimeFlowRebound(val) {
-  const v = Math.max(0.06, Math.min(1.0, parseFloat(val) || 0.32));
+  const num = Number(val);
+  const param = Math.max(0, Math.min(1, num / 100));
   if (interactState && (interactState.type === 'ramune' || interactState.type === 'coca_cola')) {
-    interactState.flowRebound = v;
+    interactState.flowSpeedParam = param;
   }
   const el = document.getElementById('slime-flow-val');
-  if (el) el.textContent = v.toFixed(2);
+  if (el) {
+    let label = '慢速留痕';
+    if (num < 15) label = '超慢定型';
+    else if (num < 42) label = '慢速留痕';
+    else if (num < 75) label = '柔和流動';
+    else label = '較快流動';
+    el.textContent = `${label} (${param.toFixed(2)})`;
+  }
 }
 
-function spawnSlimeRipple(s, x, z, maxScale = 0.28, colorHex = null) {
+function toggleSlimeTopping(type) {
+  if (!interactState || (interactState.type !== 'ramune' && interactState.type !== 'coca_cola')) return;
+  if (!interactState.toppingsEnabled || !interactState.toppingGroups) return;
+  const next = !interactState.toppingsEnabled[type];
+  interactState.toppingsEnabled[type] = next;
+  const grp = interactState.toppingGroups[type];
+  if (grp) grp.visible = next;
+  const btn = document.getElementById('slime-top-' + type);
+  if (btn) btn.classList.toggle('active', next);
+
+  const count = Object.values(interactState.toppingsEnabled).filter(Boolean).length;
+  const cEl = document.getElementById('slime-topping-count');
+  if (cEl) cEl.textContent = `${count} 種`;
+
+  const nameMap = { ice: '透明小冰塊', glitter: '炫彩亮片', foam: '泡沫粒', pearl: 'Q彈珍珠' };
+  if (next) {
+    if (type === 'ice') SoundFX.playSlimeIceClink();
+    else SoundFX.playSlimeMicroBubble();
+    setBadgeUI(`➕ 已加入「${nameMap[type] || type}」！試著戳點或拉扯看看！`, 'slime-mode');
+  } else {
+    setBadgeUI(`➖ 已移除「${nameMap[type] || type}」`, 'slime-mode');
+  }
+}
+
+function flattenSlime() {
+  if (!interactState || (interactState.type !== 'ramune' && interactState.type !== 'coca_cola')) return;
+  if (interactState.pourPhase !== 'poured') return;
+  interactState.flattening = true;
+  interactState.flattenTimer = 0.72;
+  if (interactState.slimeV) interactState.slimeV.fill(0);
+  SoundFX.playSlimeFlatten();
+  setBadgeUI('✨ 輕柔撫平整平中⋯已加入的配料會繼續浮在表面！', 'slime-mode');
+  setProgressUI('目前孔洞', 0, `0 孔 / ${interactState.pops} 次`);
+}
+
+function spawnSlimePopRing(s, x, y, z) {
   if (!s || !s.rippleGroup) return;
-  const col = colorHex !== null ? colorHex : (s.isRamune ? 0xE6FBFF : 0xFFE3C2);
-  const geo = new THREE.RingGeometry(0.04, 0.085, 24);
-  geo.rotateX(-Math.PI / 2);
+  const geo = new THREE.RingGeometry(0.03, 0.052, 24);
   const mat = new THREE.MeshBasicMaterial({
-    color: col,
+    color: 0xffffff,
     transparent: true,
     opacity: 0.9,
     side: THREE.DoubleSide,
     depthWrite: false
   });
-  const ring = new THREE.Mesh(geo, mat);
-  const sy = sampleSlimeHeight(s, x, z);
-  ring.position.set(x, Math.max(0.04, sy + 0.028), z);
-  s.rippleGroup.add(ring);
-  s.ripples.push({ mesh: ring, geo, mat, x, z, age: 0, life: 0.62, maxScale });
+  const m = new THREE.Mesh(geo, mat);
+  m.position.set(x, y + 0.025, z);
+  m.rotation.x = -Math.PI / 2;
+  s.rippleGroup.add(m);
+  s.popRings.push({ mesh: m, geo, mat, age: 0 });
 }
 
 function sampleSlimeHeight(s, lx, lz) {
-  const N = s.gridN;
-  const half = s.slimeSize * 0.5;
-  const fx = THREE.MathUtils.clamp(((lx + half) / s.slimeSize) * (N - 1), 0, N - 1);
-  const fz = THREE.MathUtils.clamp(((lz + half) / s.slimeSize) * (N - 1), 0, N - 1);
-  const ix = Math.round(fx);
-  const iz = Math.round(fz);
-  return s.slimeH[iz * N + ix] || 0;
+  let bestIdx = 0;
+  let bestD2 = Infinity;
+  const nx = s.slimeNormX;
+  const nz = s.slimeNormZ;
+  for (let i = 0; i < s.vertCount; i += 4) {
+    const dx = nx[i] - lx;
+    const dz = nz[i] - lz;
+    const d2 = dx * dx + dz * dz;
+    if (d2 < bestD2) {
+      bestD2 = d2;
+      bestIdx = i;
+    }
+  }
+  return s.slimeH[bestIdx];
 }
 
-function applySlimeToolAt(s, localPoint, mode, isContinuous = false) {
-  if (!s || s.pourPhase !== 'poured' || !s.slimeH) return;
+function measureSlimeHoles(s) {
+  if (!s || !s.slimeH) return 0;
   const N = s.gridN;
-  const half = s.slimeSize * 0.5;
-  let px, pz;
+  const holePoints = [];
+  for (let j = 3; j < N - 3; j += 2) {
+    for (let i = 3; i < N - 3; i += 2) {
+      const idx = j * N + i;
+      if (!s.slimeInside[idx]) continue;
+      const depth = s.slimeRestH[idx] - s.slimeH[idx];
+      if (depth > 0.045) {
+        holePoints.push({ x: s.slimeNormX[idx], z: s.slimeNormZ[idx], depth });
+      }
+    }
+  }
+  const clusters = [];
+  for (const pt of holePoints) {
+    let merged = false;
+    for (const c of clusters) {
+      if (Math.hypot(pt.x - c.x, pt.z - c.z) < 0.24) {
+        c.depth = Math.max(c.depth, pt.depth);
+        merged = true;
+        break;
+      }
+    }
+    if (!merged) clusters.push({ x: pt.x, z: pt.z, depth: pt.depth });
+  }
+  return clusters.length;
+}
+
+function popNearbySlimeBubbles(s, wx, wz, radius = 0.20) {
+  if (!s || !s.bubbles) return false;
+  let popped = false;
+  for (const b of s.bubbles) {
+    if (!b.alive) continue;
+    const d = Math.hypot(b.x - wx, b.z - wz);
+    if (d < radius && Math.random() < 0.45) {
+      b.alive = false;
+      b.mesh.visible = false;
+      b.respawnTimer = 10 + Math.random() * 10;
+      spawnSlimePopRing(s, b.x, b.mesh.position.y, b.z);
+      if (!popped && !s.popPlayedThisClick) {
+        SoundFX.playSlimePop();
+        s.popPlayedThisClick = true;
+        popped = true;
+      }
+    }
+  }
+  return popped;
+}
+
+function applySlimeToolAt(s, localPoint, mode, isContinuous = false, dragX = 0, dragZ = 0, strengthMult = 1.0) {
+  if (!s || s.pourPhase !== 'poured' || !s.slimeH) return;
+  let wx = 0;
+  let wz = 0;
   if (localPoint) {
     const lp = localPoint.clone().sub(s.slimeMesh.position);
-    px = lp.x / Math.max(0.01, s.slimeMesh.scale.x);
-    pz = lp.z / Math.max(0.01, s.slimeMesh.scale.z);
+    wx = lp.x / Math.max(0.01, s.slimeMesh.scale.x);
+    wz = lp.z / Math.max(0.01, s.slimeMesh.scale.z);
   } else {
     const ang = Math.random() * Math.PI * 2;
     const rr = Math.random() * (s.slimeRadius * 0.35);
-    px = Math.cos(ang) * rr;
-    pz = Math.sin(ang) * rr;
+    wx = Math.cos(ang) * rr;
+    wz = Math.sin(ang) * rr;
   }
 
-  let radius = 0.24;
-  let strength = -0.34;
+  let radius = 0.17;
+  let depth = 0.20 * strengthMult;
+  let rimFactor = 0.38;
+
   if (mode === 'press') {
-    radius = 0.42;
-    strength = isContinuous ? -0.14 : -0.26;
+    radius = 0.40;
+    depth = 0.095 * strengthMult;
+    rimFactor = 0.42;
   } else if (mode === 'pull') {
-    radius = 0.34;
-    strength = isContinuous ? 0.16 : 0.30;
+    radius = 0.19;
+    depth = 0.085 * strengthMult;
+    rimFactor = 0.56;
   }
 
-  const rSq = radius * radius;
-  const minI = Math.max(1, Math.floor(((px - radius + half) / s.slimeSize) * (N - 1)));
-  const maxI = Math.min(N - 2, Math.ceil(((px + radius + half) / s.slimeSize) * (N - 1)));
-  const minJ = Math.max(1, Math.floor(((pz - radius + half) / s.slimeSize) * (N - 1)));
-  const maxJ = Math.min(N - 2, Math.ceil(((pz + radius + half) / s.slimeSize) * (N - 1)));
+  const r2 = radius * radius;
+  const dragLen = Math.hypot(dragX, dragZ);
+  const nx = s.slimeNormX;
+  const nz = s.slimeNormZ;
+  const h = s.slimeH;
+  const minH = s.baseY + 0.04;
+  const maxH = s.baseY + s.slimeHeight + 0.28;
 
-  for (let j = minJ; j <= maxJ; j++) {
-    for (let i = minI; i <= maxI; i++) {
-      const idx = j * N + i;
-      if (!s.slimeInside[idx]) continue;
-      const vx = s.slimeBasePos[idx * 3];
-      const vz = s.slimeBasePos[idx * 3 + 2];
-      const dx = vx - px;
-      const dz = vz - pz;
-      const dSq = dx * dx + dz * dz;
-      if (dSq < rSq) {
-        const falloff = Math.pow(1 - Math.sqrt(dSq) / radius, 1.55);
-        s.slimeV[idx] += strength * falloff * (mode === 'poke' ? 6.8 : 4.2);
+  for (let i = 0; i < s.vertCount; i++) {
+    if (!s.slimeInside[i]) continue;
+    const rx = nx[i] - wx;
+    const rz = nz[i] - wz;
+    const d2 = rx * rx + rz * rz;
+    if (d2 > r2 * 4.4) continue;
+
+    const dist = Math.sqrt(d2);
+    const core = Math.exp(-d2 / (r2 * 0.42));
+    const ring = Math.exp(-Math.pow(dist - radius * 1.06, 2) / (r2 * 0.28));
+
+    let delta = -core * depth + ring * depth * rimFactor;
+
+    if (mode === 'pull' && dragLen > 0.002) {
+      const dirDot = (rx * dragX + rz * dragZ) / (dist * dragLen + 1e-4);
+      delta += core * dirDot * Math.min(0.06, dragLen * 0.45);
+    }
+
+    h[i] += delta;
+    if (h[i] < minH) h[i] = minH;
+    if (h[i] > maxH) h[i] = maxH;
+  }
+
+  if (s.toppingItems && s.toppingsEnabled) {
+    const pushRad = radius * 1.55;
+    const maxR = s.slimeRadius * 0.83;
+    for (const item of s.toppingItems) {
+      if (!s.toppingsEnabled[item.type]) continue;
+      const dx = item.x - wx;
+      const dz = item.z - wz;
+      const dist = Math.hypot(dx, dz);
+      if (dist < pushRad && dist > 1e-4) {
+        const push = (1 - dist / pushRad) * (mode === 'press' ? 0.018 : 0.028) * strengthMult;
+        item.x += (dx / dist) * push + dragX * (mode === 'pull' ? 0.42 : 0.12);
+        item.z += (dz / dist) * push + dragZ * (mode === 'pull' ? 0.42 : 0.12);
+        const rLen = Math.hypot(item.x, item.z);
+        if (rLen > maxR) {
+          item.x = (item.x / rLen) * maxR;
+          item.z = (item.z / rLen) * maxR;
+        }
       }
     }
   }
 
-  // 戳壓或按壓時檢查是否戳破附近氣泡
-  let poppedAny = false;
-  if (s.bubbles && (mode === 'poke' || mode === 'press')) {
-    const popR = mode === 'poke' ? 0.26 : 0.30;
-    for (let b of s.bubbles) {
-      if (b.popped) continue;
-      if (Math.hypot(b.x - px, b.z - pz) < popR) {
-        b.popped = true;
-        b.respawnTimer = 2.8 + Math.random() * 2.5;
-        b.mesh.visible = false;
-        spawnSlimeRipple(s, b.x, b.z, Math.max(0.22, b.baseSize * 7.5));
-        poppedAny = true;
-        s.pops++;
-      }
-    }
-  }
-
+  const popped = popNearbySlimeBubbles(s, wx, wz, radius * 1.08);
   const nowMs = performance.now();
-  if (!isContinuous || nowMs - s.lastToolSoundAt > 150) {
+  if (s.toppingsEnabled && s.toppingsEnabled.ice && nowMs - (s.lastIceClinkAt || 0) > 220) {
+    s.lastIceClinkAt = nowMs;
+    SoundFX.playSlimeIceClink();
+  }
+  if (!isContinuous) {
+    s.pops++;
+    if (!popped) {
+      if (mode === 'press') SoundFX.playSlimePress();
+      else if (mode === 'pull') SoundFX.playSlimePull();
+      else SoundFX.playSlimeTouch();
+    }
+    const holes = measureSlimeHoles(s);
+    setProgressUI('目前孔洞', Math.min(100, holes * 16), `${holes} 孔 / ${s.pops} 次`);
+  } else if (nowMs - s.lastToolSoundAt > 155) {
     s.lastToolSoundAt = nowMs;
-    if (poppedAny) {
-      SoundFX.playSlimePop();
-    } else if (!isContinuous) {
-      SoundFX.playSlimeTouch();
-    } else if (mode === 'press') {
-      SoundFX.playSlimePress();
-    } else if (mode === 'pull') {
-      SoundFX.playSlimePull();
-    } else {
-      SoundFX.playSlimePoke();
+    if (!popped) {
+      if (mode === 'press') SoundFX.playSlimePress();
+      else if (mode === 'pull') SoundFX.playSlimePull();
+      else SoundFX.playSlimePoke();
     }
   }
+}
 
-  if (!isContinuous) {
-    spawnSlimeRipple(s, px, pz, mode === 'press' ? 0.42 : 0.26);
-    if (!poppedAny) s.pops++;
+function updateSlimeToolRing(s, hit, pressing) {
+  if (!s || !s.toolRing || !s.toolRingMat) return;
+  if (!hit || s.pourPhase !== 'poured') {
+    s.toolRingMat.opacity = THREE.MathUtils.lerp(s.toolRingMat.opacity, 0, 0.28);
+    return;
   }
-  setProgressUI('氣泡啵聲', Math.min(100, s.pops * 8), `${s.pops} 次`);
+  const n = hit.face ? hit.face.normal.clone().normalize() : new THREE.Vector3(0, 1, 0);
+  const localPt = activeToyGroup.worldToLocal(hit.point.clone());
+  s.toolRing.position.copy(localPt).addScaledVector(n, 0.02);
+  s.toolRing.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), n);
+  const base = s.tool === 'press' ? 2.15 : s.tool === 'pull' ? 1.15 : 0.95;
+  s.toolRing.scale.setScalar(pressing ? base * 0.8 : base);
+  s.toolRingMat.opacity = pressing ? 0.72 : 0.35;
 }
 
 function interactPrimary() {
@@ -4850,6 +6172,19 @@ function pickFallbackTargetPatch(patches) {
 function interactAtLocalPoint(localPoint, hitBerryIndex = null) {
   const s = interactState;
   if (!s || !s.type) return;
+
+  if (s.type === 'fortune_cookie') {
+    if (s.fcState === 'idle') {
+      SoundFX.init();
+      s.fcState = 'shaking';
+      s.fcTime = 0;
+      setBadgeUI('🥠 蓄力晃動中，準備「咔嚓」裂開！');
+      setProgressUI('開啟進度', 25, '晃動中');
+    } else if (s.fcState === 'opened') {
+      resetFortuneCookie();
+    }
+    return;
+  }
 
   if (s.type === 'chocolate_bar' || s.type === 'butter_crisp') {
     const isChoco = s.type === 'chocolate_bar';
@@ -4961,11 +6296,11 @@ function interactAtLocalPoint(localPoint, hitBerryIndex = null) {
       SoundFX.playDrinkOpen(s.isRamune);
       const btn = document.getElementById('pour-btn');
       if (btn) btn.disabled = true;
-      setBadgeUI(s.isRamune ? '🫗 傾斜瓶身中，天藍色史萊姆緩緩流出...' : '🫗 傾斜瓶身中，焦糖色史萊姆緩緩流出...', 'slime-mode');
+      setBadgeUI(s.isRamune ? '🫗 傾斜瓶身中，冰透蘇打史萊姆緩緩流出...' : '🫗 傾斜瓶身中，焦糖可樂史萊姆緩緩流出...', 'slime-mode');
     } else if (s.pourPhase === 'pouring') {
       return;
     } else {
-      applySlimeToolAt(s, localPoint, s.tool || 'poke', false);
+      applySlimeToolAt(s, localPoint, s.tool || 'poke', false, 0, 0, 1.0);
     }
   } else if (s.type === 'tanghulu') {
     const anyLeft = s.patches.some(p => p.state !== 'detached');
@@ -5110,9 +6445,15 @@ function interactAtLocalPoint(localPoint, hitBerryIndex = null) {
     const kc = s.keycaps[idx];
     s.clicks++;
     kc.pressAnim = 1.0;
-    SoundFX.playKeycapClick(kc.colorHex);
-    spawnFlakes(new THREE.Color(kc.colorHex).getHex(), 3, kc.group.position.clone().add(new THREE.Vector3(0, 0.3, 0)));
-    setBadgeUI(`⌨️ 按下「${kc.label}」！清脆高音脆皮碎裂（${s.clicks} 下）`);
+    const sw = s.switchType || 'wax';
+    const swNameMap = { blue: '青軸清脆', brown: '茶軸溫潤', wax: '脆皮蠟殼' };
+    SoundFX.playKeycapClick(kc.colorHex, sw);
+    if (sw === 'wax') {
+      spawnFlakes(new THREE.Color(kc.colorHex).getHex(), 3, kc.group.position.clone().add(new THREE.Vector3(0, 0.3, 0)));
+    } else if (sw === 'blue') {
+      spawnFlakes(new THREE.Color(kc.colorHex).getHex(), 1, kc.group.position.clone().add(new THREE.Vector3(0, 0.3, 0)));
+    }
+    setBadgeUI(`⌨️ 按下「${kc.label}」｜${swNameMap[sw]}（${s.clicks} 下）`);
     setProgressUI('療癒連擊', Math.min(100, (s.clicks % 20) * 5), `${s.clicks} 下`);
   }
 }
@@ -5211,6 +6552,11 @@ function setGrabButtonDisabled(disabled) {
   if (mobileBtn) mobileBtn.disabled = disabled;
 }
 
+function setGrabButtonVisual(pressed) {
+  grabButtonPressed = pressed;
+  if (pressed) grabButtonPulseTimer = Math.max(grabButtonPulseTimer, 0.22);
+}
+
 function updateKeyReadout() {
   const up = activeKeys.has('ArrowUp') || activeKeys.has('KeyW');
   const down = activeKeys.has('ArrowDown') || activeKeys.has('KeyS');
@@ -5263,7 +6609,11 @@ function setupKeyboardInteractions() {
     }
   });
   window.addEventListener('keyup', (e) => {
-    if (CODES.includes(e.code)) { activeKeys.delete(e.code); updateKeyReadout(); }
+    if (CODES.includes(e.code)) {
+      if (e.code === 'Space') setGrabButtonVisual(false);
+      activeKeys.delete(e.code);
+      updateKeyReadout();
+    }
   });
 }
 
@@ -5348,9 +6698,19 @@ function triggerGrab() {
   setGrabButtonDisabled(true);
   currentState = STATE.GRABBING;
   animTimer = 0;
+  clawBottomSoundPlayed = false;
+  SoundFX.playClawDrop(0.75);
 
   const { box, dist } = findNearestBox(clawPos.x, clawPos.z);
   activeTargetBox = box;
+
+  setGrabButtonVisual(true);
+  grabButtonPulseTimer = 0.28;
+  midDropPlanned = false;
+  midDropTriggered = false;
+  midDropBoxVy = 0;
+  midDropBounceCount = 0;
+  midDropSettleTimer = 0;
 
   if (attempts === 1) {
     grabOutcome = dist <= AIM_RADIUS ? (Math.random() < 0.45 ? 'CATCH' : 'SLIP') : 'MISS';
@@ -5358,6 +6718,11 @@ function triggerGrab() {
   } else {
     grabOutcome = 'CATCH';
     showToast('🔥 第 2 次鎖定神秘盲盒，穩穩夾起！');
+  }
+  midDropStartPos = { x: clawPos.x, z: clawPos.z };
+  if (grabOutcome === 'CATCH' && Math.random() < 0.25) {
+    midDropPlanned = true;
+    midDropProgress = 0.40 + Math.random() * 0.24;
   }
 }
 
@@ -5387,7 +6752,8 @@ function setupPointerInteractions() {
   let slimeDragging = false;
   let lastMoveX = 0, lastMoveY = 0, lastMoveTime = 0;
   let rubFadeTimer = null;
-  const hitSlimeLocal = (e) => {
+
+  const hitSlimeObj = (e) => {
     if (!interactState || (interactState.type !== 'ramune' && interactState.type !== 'coca_cola') || interactState.pourPhase !== 'poured') return null;
     const rect = dom.getBoundingClientRect();
     pointerNdc.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
@@ -5395,25 +6761,34 @@ function setupPointerInteractions() {
     raycaster.setFromCamera(pointerNdc, camera);
     const hits = raycaster.intersectObject(interactState.slimeMesh, false);
     if (!hits.length) return null;
-    return activeToyGroup.worldToLocal(hits[0].point.clone());
+    return hits[0];
   };
 
   dom.addEventListener('pointerdown', (e) => {
     if (currentState !== STATE.SQUISH_MODE) return;
     isDown = true; moved = false; slimeDragging = false; startX = lastX = e.clientX;
     lastMoveX = e.clientX; lastMoveY = e.clientY; lastMoveTime = performance.now();
-    const sHit = hitSlimeLocal(e);
-    if (sHit) {
+    const sHitObj = hitSlimeObj(e);
+    if (sHitObj) {
+      const sHitLocal = activeToyGroup.worldToLocal(sHitObj.point.clone());
       slimeDragging = true;
+      interactState.popPlayedThisClick = false;
       interactState.holdActive = true;
-      interactState.holdLocalPoint = sHit.clone();
+      interactState.holdLocalPoint = sHitLocal.clone();
+      interactState.lastDragLocal = sHitLocal.clone();
       interactState.holdDuration = 0;
       SoundFX.startSlimeHoldLoops();
-      applySlimeToolAt(interactState, sHit, interactState.tool || 'poke', false);
+      updateSlimeToolRing(interactState, sHitObj, true);
+      applySlimeToolAt(interactState, sHitLocal, interactState.tool || 'poke', false, 0, 0, 1.0);
     }
   });
   dom.addEventListener('pointermove', (e) => {
-    if (!isDown || currentState !== STATE.SQUISH_MODE) return;
+    if (currentState !== STATE.SQUISH_MODE) return;
+    if (interactState && (interactState.type === 'ramune' || interactState.type === 'coca_cola') && interactState.pourPhase === 'poured') {
+      const hoverHit = hitSlimeObj(e);
+      updateSlimeToolRing(interactState, hoverHit, slimeDragging);
+    }
+    if (!isDown) return;
     if (slimeDragging) {
       const nowMs = performance.now();
       const dtSec = Math.max(0.008, (nowMs - lastMoveTime) / 1000);
@@ -5423,11 +6798,20 @@ function setupPointerInteractions() {
       clearTimeout(rubFadeTimer);
       rubFadeTimer = setTimeout(() => SoundFX.updateSlimeRub(0), 90);
 
-      const sHit = hitSlimeLocal(e);
-      if (sHit) {
-        interactState.holdLocalPoint = sHit.clone();
-        if (interactState.tool === 'press' || interactState.tool === 'pull') {
-          applySlimeToolAt(interactState, sHit, interactState.tool, true);
+      const sHitObj = hitSlimeObj(e);
+      if (sHitObj) {
+        const sHitLocal = activeToyGroup.worldToLocal(sHitObj.point.clone());
+        const dragX = sHitLocal.x - interactState.lastDragLocal.x;
+        const dragZ = sHitLocal.z - interactState.lastDragLocal.z;
+        interactState.holdLocalPoint = sHitLocal.clone();
+        interactState.lastDragLocal = sHitLocal.clone();
+
+        if (interactState.tool === 'pull') {
+          applySlimeToolAt(interactState, sHitLocal, 'pull', true, dragX, dragZ, 0.55);
+        } else if (interactState.tool === 'press') {
+          applySlimeToolAt(interactState, sHitLocal, 'press', true, 0, 0, 0.16);
+        } else {
+          applySlimeToolAt(interactState, sHitLocal, 'poke', true, 0, 0, 0.08);
         }
       }
       return;
@@ -5445,19 +6829,19 @@ function setupPointerInteractions() {
     if (slimeDragging) {
       slimeDragging = false;
       if (interactState && (interactState.type === 'ramune' || interactState.type === 'coca_cola')) {
-        if (interactState.holdLocalPoint) {
-          const lp = interactState.holdLocalPoint.clone().sub(interactState.slimeMesh.position);
-          const rx = lp.x / Math.max(0.01, interactState.slimeMesh.scale.x);
-          const rz = lp.z / Math.max(0.01, interactState.slimeMesh.scale.z);
-          spawnSlimeRipple(interactState, rx, rz, 0.34);
-        }
         interactState.holdActive = false;
         interactState.holdLocalPoint = null;
+        interactState.lastDragLocal = null;
         interactState.holdDuration = 0;
+        const holes = measureSlimeHoles(interactState);
+        setProgressUI('目前孔洞', Math.min(100, holes * 16), `${holes} 孔 / ${interactState.pops} 次`);
       }
       clearTimeout(rubFadeTimer);
       SoundFX.stopSlimeHoldLoops();
-      SoundFX.playSlimePop();
+      if (!interactState || !interactState.popPlayedThisClick) {
+        SoundFX.playSlimePop();
+        if (interactState) interactState.popPlayedThisClick = true;
+      }
       SoundFX.playSlimeRelease();
       return;
     }
@@ -5503,6 +6887,7 @@ function setupPointerInteractions() {
       if (interactState && (interactState.type === 'ramune' || interactState.type === 'coca_cola')) {
         interactState.holdActive = false;
         interactState.holdLocalPoint = null;
+        interactState.lastDragLocal = null;
         interactState.holdDuration = 0;
       }
       clearTimeout(rubFadeTimer);
@@ -5543,6 +6928,18 @@ function resetToArcade() {
 /* ============================================================
  * JS 10. 主動畫迴圈
  * ============================================================ */
+let lastSlimeUiTick = 0;
+
+function easeOutBackFC(x) {
+  const c1 = 1.70158;
+  const c3 = c1 + 1;
+  return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);
+}
+
+function easeOutCubicFC(x) {
+  return 1 - Math.pow(1 - x, 3);
+}
+
 function animate(now) {
   requestAnimationFrame(animate);
   const dt = Math.min((now - prevTime) / 1000, 0.05);
@@ -5563,7 +6960,6 @@ function animate(now) {
   if (currentState === STATE.COIN_CLOSEUP) {
     animTimer += dt;
     if (animTimer < 0.72) {
-      // 階段 1：維持原鏡頭距離，金幣從藍色收納籃升起並快速飛向右側投幣孔附近
       const t = animTimer / 0.72;
       const ease = 1 - Math.pow(1 - t, 3);
       coinMesh.position.x = THREE.MathUtils.lerp(-0.065, 0.58, ease);
@@ -5572,7 +6968,6 @@ function animate(now) {
       coinMesh.rotation.z = THREE.MathUtils.lerp(0, Math.PI / 2, ease);
       coinMesh.rotation.x = Math.sin(t * Math.PI) * 0.35;
     } else if (animTimer < 1.52) {
-      // 階段 2：靠近孔槽時才切換為投幣特寫鏡頭，轉為直立滑入黑孔
       if (!coinCloseupSwitched) {
         coinCloseupSwitched = true;
         cameraLerpSpeed = 0.09;
@@ -5641,6 +7036,15 @@ function animate(now) {
     joyStickPivot.rotation.z += (-moveInput.x * 0.42 - joyStickPivot.rotation.z) * 0.25;
     joyStickPivot.rotation.x += (moveInput.z * 0.42 - joyStickPivot.rotation.x) * 0.25;
   }
+  if (grabButtonPulseTimer > 0) {
+    grabButtonPulseTimer = Math.max(0, grabButtonPulseTimer - dt);
+  }
+  if (grabButtonCap) {
+    const isPressed = grabButtonPressed || grabButtonPulseTimer > 0 || activeKeys.has('Space');
+    const targetY = isPressed ? GRAB_BTN_PRESSED_Y : GRAB_BTN_REST_Y;
+    const speed = isPressed ? 24 : 13;
+    grabButtonCap.position.y += (targetY - grabButtonCap.position.y) * Math.min(1, dt * speed);
+  }
   if (floorShadowMesh) {
     floorShadowMesh.position.set(clawPos.x, 0.715, clawPos.z);
     floorShadowMesh.visible = currentState === STATE.PLAYING;
@@ -5652,6 +7056,10 @@ function animate(now) {
       clawY = THREE.MathUtils.lerp(1.66, 1.00, animTimer / 0.75);
       clawOpenAngle = THREE.MathUtils.lerp(0.52, 0.65, animTimer / 0.75);
     } else if (animTimer < 1.25) {
+      if (!clawBottomSoundPlayed) {
+        clawBottomSoundPlayed = true;
+        SoundFX.playClawBottomImpact();
+      }
       clawOpenAngle = THREE.MathUtils.lerp(0.65, -0.05, (animTimer - 0.75) / 0.5);
     } else if (animTimer < 2.05) {
       const t = (animTimer - 1.25) / 0.8;
@@ -5664,11 +7072,96 @@ function animate(now) {
       }
     } else {
       if (grabOutcome === 'CATCH') {
-        if (animTimer < 3.05) {
+        if (midDropTriggered) {
+          midDropSettleTimer += dt;
+          clawOpenAngle = THREE.MathUtils.lerp(clawOpenAngle, 0.58, Math.min(1, dt * 10));
+          if (activeTargetBox.position.y > TOY_REST_Y || midDropBoxVy > 0) {
+            midDropBoxVy -= 7.8 * dt;
+            activeTargetBox.position.y += midDropBoxVy * dt;
+            activeTargetBox.rotation.x += dt * 1.8;
+            activeTargetBox.rotation.z += dt * 1.4;
+            if (activeTargetBox.position.y <= TOY_REST_Y) {
+              activeTargetBox.position.y = TOY_REST_Y;
+              if (midDropBounceCount === 0) {
+                midDropBounceCount = 1;
+                midDropBoxVy = 1.4;
+                SoundFX.playLandBounce();
+              } else {
+                midDropBoxVy = 0;
+              }
+            }
+          } else {
+            activeTargetBox.rotation.x *= 0.85;
+            activeTargetBox.rotation.z *= 0.85;
+          }
+          if (midDropSettleTimer > 1.05 && activeTargetBox.position.y <= TOY_REST_Y + 0.005) {
+            activeTargetBox.rotation.set(0, activeTargetBox.rotation.y, 0);
+            midDropPlanned = false;
+            midDropTriggered = false;
+            if (isOverDropChute(activeTargetBox.position.x, activeTargetBox.position.z)) {
+              clawOpenAngle = 0.6;
+              currentState = STATE.DROP_TOPDOWN;
+              animTimer = 0;
+              dropToyVy = 0;
+              dropBouncePlayed = false;
+              dropBounceCount = 0;
+              dropSettled = false;
+              dropUpwardCameraSet = false;
+              cameraLerpSpeed = 0.045;
+              SoundFX.playDropWhoosh();
+              setCameraView(
+                [DROP_CHUTE.x + 0.04, 1.98, DROP_CHUTE.z + 0.44],
+                [DROP_CHUTE.x, -0.05, DROP_CHUTE.z],
+                '🎥 俯視特寫：盲盒剛好掉進洞口啦！',
+                false,
+                48
+              );
+              showToast('🎉 盲盒剛好落在洞口上方，直接掉進取物口！', 2800);
+            } else {
+              activeTargetBox.position.y = TOY_REST_Y;
+              activeTargetBox.userData.homePos.copy(activeTargetBox.position);
+              clawOpenAngle = 0.52;
+              currentState = STATE.PLAYING;
+              setGrabButtonDisabled(false);
+            }
+          }
+        } else if (animTimer < 3.05) {
           const t = (animTimer - 2.05) / 1.0;
-          clawPos.x = THREE.MathUtils.lerp(clawPos.x, DROP_CHUTE.x, Math.min(1, t * 2.2));
-          clawPos.z = THREE.MathUtils.lerp(clawPos.z, DROP_CHUTE.z, Math.min(1, t * 2.2));
-          activeTargetBox.position.set(clawPos.x, clawY - 0.14, clawPos.z);
+          clawPos.x = THREE.MathUtils.lerp(midDropStartPos.x, DROP_CHUTE.x, Math.min(1, t));
+          clawPos.z = THREE.MathUtils.lerp(midDropStartPos.z, DROP_CHUTE.z, Math.min(1, t));
+          if (midDropPlanned && t >= midDropProgress) {
+            if (isOverDropChute(clawPos.x, clawPos.z)) {
+              midDropPlanned = false;
+              clawOpenAngle = 0.62;
+              currentState = STATE.DROP_TOPDOWN;
+              animTimer = 0;
+              dropToyVy = 0;
+              dropBouncePlayed = false;
+              dropBounceCount = 0;
+              dropSettled = false;
+              dropUpwardCameraSet = false;
+              cameraLerpSpeed = 0.045;
+              SoundFX.playDropWhoosh();
+              setCameraView(
+                [DROP_CHUTE.x + 0.04, 1.98, DROP_CHUTE.z + 0.44],
+                [DROP_CHUTE.x, -0.05, DROP_CHUTE.z],
+                '🎥 俯視特寫：盲盒剛好掉進洞口啦！',
+                false,
+                48
+              );
+              showToast('🎉 幸運！夾子鬆開時盲盒剛好就在洞口上方！', 2800);
+            } else {
+              midDropTriggered = true;
+              midDropSettleTimer = 0;
+              midDropBoxVy = 0;
+              midDropBounceCount = 0;
+              clawOpenAngle = 0.62;
+              SoundFX.playSlip();
+              showToast('😱 啊！回到洞口半路夾子鬆開，盲盒掉落了！', 2800);
+            }
+          } else {
+            activeTargetBox.position.set(clawPos.x, clawY - 0.14, clawPos.z);
+          }
         } else {
           clawOpenAngle = 0.6;
           currentState = STATE.DROP_TOPDOWN;
@@ -5700,7 +7193,6 @@ function animate(now) {
 
   if (currentState === STATE.DROP_TOPDOWN && activeTargetBox) {
     animTimer += dt;
-    // 先在俯視特寫短暫停留 0.35s，再以低重力緩緩下墜
     if (animTimer > 0.35) {
       if (!dropSettled) {
         dropToyVy -= 2.2 * dt;
@@ -5709,7 +7201,6 @@ function animate(now) {
         activeTargetBox.rotation.z += dt * (dropBounceCount === 0 ? 1.2 : 0.4);
       }
 
-      // 下墜中段平滑放慢過渡至低角度仰視特寫（避免暈眩）
       if (activeTargetBox.position.y < 0.58 && !dropUpwardCameraSet) {
         dropUpwardCameraSet = true;
         cameraLerpSpeed = 0.028;
@@ -5722,7 +7213,6 @@ function animate(now) {
         );
       }
 
-      // 黃色墊板多段彈跳與靜止判定
       if (activeTargetBox.position.y <= -0.32) {
         activeTargetBox.position.y = -0.32;
         if (dropBounceCount === 0) {
@@ -5743,7 +7233,6 @@ function animate(now) {
       }
     }
 
-    // 確認已完成掉落、彈跳並靜止於黃色墊板後，才進入推開擋板階段
     if (dropSettled && animTimer > 1.85) {
       currentState = STATE.DROP_UPWARD;
       animTimer = 0;
@@ -5760,7 +7249,6 @@ function animate(now) {
 
   if (currentState === STATE.DROP_UPWARD && activeTargetBox) {
     animTimer += dt;
-    // 盲盒滑向擋板並推開 PRIZE 擋板
     const pushT = Math.min(1, animTimer / 0.9);
     activeTargetBox.position.z = THREE.MathUtils.lerp(DROP_CHUTE.z, 0.72, pushT * pushT);
     prizeFlapPivot.rotation.x = THREE.MathUtils.lerp(prizeFlapPivot.rotation.x, 0.58, dt * 2.8);
@@ -5775,20 +7263,129 @@ function animate(now) {
 
   if (currentState === STATE.SQUISH_MODE && squishStudioGroup) {
     squishStudioGroup.rotation.y += (studioTargetRotY - squishStudioGroup.rotation.y) * 0.14;
+
+    if (interactState && interactState.type === 'fortune_cookie') {
+      const s = interactState;
+      s.fcTime += dt;
+      if (s.fcState === 'idle') {
+        s.cookieGroup.rotation.set(Math.PI, Math.PI, 0);
+        s.cookieGroup.position.y = 0.78;
+        s.leftHalfGroup.position.set(0, 0, 0);
+        s.leftHalfGroup.rotation.set(0, 0, 0);
+        s.rightHalfGroup.position.set(0, 0, 0);
+        s.rightHalfGroup.rotation.set(0, 0, 0);
+      } else if (s.fcState === 'shaking') {
+        const shake = Math.sin(s.fcTime * 52) * 0.08;
+        s.cookieGroup.rotation.set(Math.PI, Math.PI, shake);
+        s.cookieGroup.position.y = 0.78 + Math.abs(shake) * 0.35;
+        if (s.fcTime >= 0.36) {
+          s.cookieGroup.rotation.set(Math.PI, Math.PI, 0);
+          s.cookieGroup.position.y = 0.78;
+          s.fcState = 'cracking';
+          s.fcTime = 0;
+          SoundFX.playFortuneCrackAndPaper();
+          spawnFortuneCrumbs(s);
+          s.fortunePaper.visible = true;
+          s.fortunePaper.position.set(0, 1.12, 0);
+          s.fortunePaper.scale.set(0.05, 0.05, 0.05);
+          setProgressUI('開啟進度', 65, '裂開中');
+        }
+      } else if (s.fcState === 'cracking') {
+        const p = Math.min(s.fcTime / 0.85, 1);
+        const smooth = easeOutCubicFC(p);
+        const pop = easeOutBackFC(p);
+
+        // 從頂端中央剝開：左右兩半往兩側上方張開
+        s.leftHalfGroup.position.x = -0.64 * smooth;
+        s.leftHalfGroup.position.y = -0.14 * smooth;
+        s.leftHalfGroup.rotation.z = -0.52 * smooth;
+        s.leftHalfGroup.rotation.y = 0.14 * smooth;
+
+        s.rightHalfGroup.position.x = 0.64 * smooth;
+        s.rightHalfGroup.position.y = -0.14 * smooth;
+        s.rightHalfGroup.rotation.z = 0.52 * smooth;
+        s.rightHalfGroup.rotation.y = -0.14 * smooth;
+
+        const sc = Math.max(0.05, pop);
+        s.fortunePaper.scale.set(sc, sc, sc);
+        // 紙條從頂端裂口處往上彈出（位置下移，更貼近餅乾）
+        s.fortunePaper.position.y = 0.86 + 0.66 * pop;
+        s.fortunePaper.position.z = 0.28 * smooth;
+        s.fortunePaper.lookAt(camera.position);
+
+        if (p >= 1) {
+          s.fcState = 'opened';
+          s.fcTime = 0;
+          setBadgeUI('🥠 ~祝你有美好的一天~', 'dough-mode');
+          setProgressUI('開啟進度', 100, '已揭曉');
+        }
+      } else if (s.fcState === 'opened') {
+        s.fortunePaper.position.y = 1.52 + Math.sin(now * 0.0022) * 0.05;
+        s.fortunePaper.lookAt(camera.position);
+      } else if (s.fcState === 'resetting') {
+        const p = Math.min(s.fcTime / 0.55, 1);
+        const inv = 1 - easeOutCubicFC(p);
+
+        s.leftHalfGroup.position.x = -0.64 * inv;
+        s.leftHalfGroup.position.y = -0.14 * inv;
+        s.leftHalfGroup.rotation.z = -0.52 * inv;
+        s.leftHalfGroup.rotation.y = 0.14 * inv;
+
+        s.rightHalfGroup.position.x = 0.64 * inv;
+        s.rightHalfGroup.position.y = -0.14 * inv;
+        s.rightHalfGroup.rotation.z = 0.52 * inv;
+        s.rightHalfGroup.rotation.y = -0.14 * inv;
+
+        const sc = Math.max(0.001, inv);
+        s.fortunePaper.scale.set(sc, sc, sc);
+        s.fortunePaper.position.y = 0.86 + 0.66 * inv;
+        s.fortunePaper.lookAt(camera.position);
+
+        if (p >= 1) {
+          s.fortunePaper.visible = false;
+          s.crumbs.forEach(c => activeToyGroup.remove(c.mesh));
+          s.crumbs.length = 0;
+          s.fcState = 'idle';
+          s.fcTime = 0;
+          setBadgeUI('🥠 點擊幸運餅乾或按下方按鈕，掰開看看今天的祝福！');
+          setProgressUI('開啟進度', 0, '未掰開');
+        }
+      }
+
+      for (let i = 0; i < s.crumbs.length; i++) {
+        const c = s.crumbs[i];
+        if (!c.active) continue;
+        c.mesh.position.x += c.vx;
+        c.mesh.position.y += c.vy;
+        c.mesh.position.z += c.vz;
+        c.vy -= 0.0052;
+        c.mesh.rotation.x += c.rx;
+        c.mesh.rotation.y += c.ry;
+
+        if (c.mesh.position.y <= c.floorY) {
+          c.mesh.position.y = c.floorY;
+          c.vy *= -0.42;
+          c.vx *= 0.68;
+          c.vz *= 0.68;
+          c.rx *= 0.65;
+          c.ry *= 0.65;
+          if (Math.abs(c.vy) < 0.008) c.active = false;
+        }
+      }
+    }
+
     if (interactState && (interactState.type === 'ramune' || interactState.type === 'coca_cola')) {
       const s = interactState;
       if (s.pourPhase === 'pouring') {
         s.pourTimer += dt;
         const t = s.pourTimer;
         if (t < 0.70) {
-          // 緩慢傾斜瓶身
           const k = t / 0.70;
           const ease = 1 - Math.pow(1 - k, 3);
           s.bottleGroup.rotation.z = THREE.MathUtils.lerp(0, 2.24, ease);
           s.bottleGroup.position.x = THREE.MathUtils.lerp(0, 0.58, ease);
           s.bottleGroup.position.y = THREE.MathUtils.lerp(0, 0.76, ease);
         } else if (t < 3.10) {
-          // 延長傾倒時間 + 黏稠拉絲脈動 + 液滴滑落 + 底部攤平
           const p = (t - 0.70) / 2.40;
           const pulse = Math.sin(t * 11.0);
           s.bottleGroup.rotation.z = 2.24 + Math.sin(t * 6.5) * 0.055;
@@ -5807,13 +7404,11 @@ function animate(now) {
           const height = Math.max(0.18, mouthInToy.y - slimeTopY);
 
           s.pourStreamGroup.visible = true;
-          // 黏稠拉絲：主柱隨時間粗細脈動、末尾略微變細拉絲
           const tailThin = p > 0.78 ? Math.max(0.28, 1 - (p - 0.78) / 0.24) : 1.0;
           const coreWidth = (0.95 + pulse * 0.20) * tailThin;
           s.streamCore.position.set(mouthInToy.x * 0.62, slimeTopY + height * 0.5, 0);
           s.streamCore.scale.set(coreWidth, height * (1 + Math.sin(t * 9.0) * 0.03), coreWidth);
 
-          // 液滴依序滑落
           s.streamBlobs.forEach((b, idx) => {
             const bt = (t * 1.65 + idx * (1 / s.streamBlobs.length)) % 1.0;
             const dropEase = bt * bt;
@@ -5827,14 +7422,12 @@ function animate(now) {
             b.scale.set(sx, sy, sx);
           });
 
-          // 底部攤平與微幅擴散
           const easeP = 1 - Math.pow(1 - p, 2.2);
-          const spreadX = 0.14 + easeP * 0.94 + Math.sin(t * 7.5) * 0.015 * p;
-          const flatY = 0.08 + easeP * 0.48 - Math.sin(t * 7.5) * 0.01 * p;
+          const spreadX = 0.14 + easeP * 0.90 + Math.sin(t * 7.5) * 0.012 * p;
+          const flatY = 0.10 + easeP * 0.88;
           s.slimeMesh.scale.set(spreadX, flatY, spreadX);
-          s.slimeMesh.position.y = -0.52 + flatY * 0.16;
+          s.slimeMesh.position.y = -0.46;
         } else if (t < 3.85) {
-          // 斷絲回正並收起瓶身、底部自然回彈攤平
           const k = (t - 3.10) / 0.75;
           const ease = 1 - Math.pow(1 - k, 2);
           s.pourStreamGroup.visible = false;
@@ -5842,16 +7435,17 @@ function animate(now) {
           s.bottleGroup.position.x = THREE.MathUtils.lerp(0.58, 0, ease);
           s.bottleGroup.position.y = THREE.MathUtils.lerp(0.76, 0, ease);
           s.bottleGroup.scale.setScalar(Math.max(0.01, 1 - ease));
-          const settle = Math.sin(k * Math.PI) * 0.05;
-          s.slimeMesh.scale.set(1.06 + settle, 0.56 - settle * 0.6, 1.06 + settle);
-          s.slimeMesh.position.y = -0.44;
+          const settle = Math.sin(k * Math.PI) * 0.04;
+          s.slimeMesh.scale.set(1.04 + settle, 1.0 - settle * 0.4, 1.04 + settle);
+          s.slimeMesh.position.y = -0.46;
         } else {
           s.pourPhase = 'poured';
           s.poured = true;
           s.bottleGroup.visible = false;
           s.pourStreamGroup.visible = false;
-          s.slimeMesh.scale.set(1.04, 0.58, 1.04);
-          s.slimeMesh.position.y = -0.44;
+          s.slimeMesh.scale.set(1.0, 1.0, 1.0);
+          s.slimeMesh.position.y = -0.46;
+          applyCameraForState(STATE.SQUISH_MODE);
           ['poke', 'press', 'pull'].forEach(t => {
             const el = document.getElementById('slime-tool-' + t);
             if (el) el.disabled = false;
@@ -5860,104 +7454,174 @@ function animate(now) {
           const fCard = document.getElementById('slime-flow-card');
           if (fSlider) fSlider.disabled = false;
           if (fCard) fCard.classList.remove('is-disabled');
-          setBadgeUI(s.isRamune ? '🫧 48×48 氣泡史萊姆！按住加深、拖曳拉扯、放開啵聲！' : '🫧 48×48 焦糖氣泡史萊姆！按住加深、拖曳拉扯、放開啵聲！', 'slime-mode');
+          const tCard = document.getElementById('slime-topping-card');
+          if (tCard) tCard.classList.remove('is-disabled');
+          ['ice', 'glitter', 'foam', 'pearl'].forEach(tp => {
+            const el = document.getElementById('slime-top-' + tp);
+            if (el) el.disabled = false;
+          });
+          const flatBtn = document.getElementById('slime-flatten-btn');
+          if (flatBtn) flatBtn.disabled = false;
+          setBadgeUI(s.isRamune ? '🫧 冰透蘇打 72×72 史萊姆！點擊戳出孔洞，觀察緩慢流動回彈！' : '🫧 焦糖可樂 72×72 史萊姆！點擊戳出孔洞，觀察緩慢流動回彈！', 'slime-mode');
         }
       }
+
       if (s.pourPhase === 'poured' && s.slimeGeo && s.slimeH) {
         const N = s.gridN;
         const h = s.slimeH;
-        const v = s.slimeV;
-        const rest = s.slimeRestH;
+        const dh = s.slimeDH;
+        const vel = s.slimeV;
+        const restH = s.slimeRestH;
         const inside = s.slimeInside;
-        const nextV = s.slimeTmpH;
-        // 按住加深：持續壓住同一點時會慢慢越壓越深（或拉扯持續拉起）
-        if (s.holdActive && s.holdLocalPoint) {
-          s.holdDuration += dt;
-          const holdMode = s.tool === 'pull' ? 'pull' : (s.tool === 'press' ? 'press' : 'poke');
-          applySlimeToolAt(s, s.holdLocalPoint, holdMode, true);
+        const count = s.vertCount;
+        const flowSpeedParam = s.flowSpeedParam;
+        const timeSec = now * 0.001;
+
+        if (s.holdActive && s.holdLocalPoint && s.tool !== 'pull') {
+          applySlimeToolAt(s, s.holdLocalPoint, s.tool || 'poke', true, 0, 0, dt * (s.tool === 'press' ? 0.55 : 0.42));
         }
 
-        const stepDt = Math.min(0.032, dt);
-        const flow = Math.max(0.06, Math.min(1.0, s.flowRebound !== undefined ? s.flowRebound : 0.32));
-        // 低 flow = 慢流動留痕；高 flow = 快速 Q 彈回彈
-        const tension = 85.0 + flow * 145.0;
-        const restore = 1.6 + flow * flow * 34.0;
-        const damping = Math.exp(-(2.4 + (1 - flow) * 4.4) * stepDt);
+        const diffusion = 0.06 + flowSpeedParam * 1.35;
+        const rebound = 0.028 + flowSpeedParam * 0.44;
+        const yieldStress = 0.022 * (1 - flowSpeedParam * 0.65);
+        const ambientAmp = 0.00028;
 
         for (let j = 1; j < N - 1; j++) {
-          const row = j * N;
           for (let i = 1; i < N - 1; i++) {
-            const idx = row + i;
+            const idx = j * N + i;
             if (!inside[idx]) {
-              nextV[idx] = 0;
+              dh[idx] = 0;
               continue;
             }
-            const avg = (h[idx - 1] + h[idx + 1] + h[idx - N] + h[idx + N]) * 0.25;
-            const lap = (avg - (rest[idx - 1] + rest[idx + 1] + rest[idx - N] + rest[idx + N]) * 0.25) - (h[idx] - rest[idx]);
-            const disp = h[idx] - rest[idx];
-            const acc = lap * tension - disp * restore;
-            nextV[idx] = (v[idx] + acc * stepDt) * damping;
+            const cur = h[idx];
+            const avg = 0.25 * (h[idx - 1] + h[idx + 1] + h[idx - N] + h[idx + N]);
+            const lap = avg - cur;
+
+            let flow = 0;
+            if (Math.abs(lap) > yieldStress) {
+              flow = (lap - Math.sign(lap) * yieldStress) * diffusion;
+            } else {
+              flow = lap * diffusion * 0.22;
+            }
+
+            const restore = (restH[idx] - cur) * rebound;
+            const microCreep = Math.sin(timeSec * 0.6 + s.slimeNormX[idx] * 2.2 + s.slimeNormZ[idx] * 2.0) * ambientAmp;
+            dh[idx] = (flow + restore + microCreep) * dt;
           }
         }
 
-        const posAttr = s.slimeGeo.attributes.position;
-        for (let idx = 0; idx < N * N; idx++) {
-          if (!inside[idx]) continue;
-          v[idx] = nextV[idx];
-          h[idx] = THREE.MathUtils.clamp(h[idx] + v[idx] * stepDt, -0.02, 1.05);
-          posAttr.setY(idx, h[idx]);
+        const minH = s.baseY + 0.04;
+        if (s.flattening) {
+          s.flattenTimer -= dt;
+          const lerpAmt = Math.min(1, dt * 8.5);
+          for (let i = 0; i < count; i++) {
+            if (!inside[i]) continue;
+            h[i] += (restH[i] - h[i]) * lerpAmt;
+            vel[i] *= 0.65;
+          }
+          if (s.flattenTimer <= 0) {
+            s.flattening = false;
+            for (let i = 0; i < count; i++) {
+              if (!inside[i]) continue;
+              h[i] = restH[i];
+              vel[i] = 0;
+            }
+          }
+        } else {
+          for (let i = 0; i < count; i++) {
+            if (!inside[i]) continue;
+            vel[i] = vel[i] * 0.88 + dh[i] * 0.12;
+            h[i] += vel[i] * 6.0;
+            if (h[i] < minH) h[i] = minH;
+          }
         }
-        posAttr.needsUpdate = true;
+
+        const pAttr = s.slimeGeo.attributes.position;
+        const cAttr = s.slimeGeo.attributes.color;
+        const baseC = s.slimePreset.baseColor;
+        const deepC = s.slimePreset.deepColor;
+        const ridgeC = s.slimePreset.ridgeColor;
+
+        for (let i = 0; i < count; i++) {
+          pAttr.setY(i, h[i]);
+          const disp = h[i] - restH[i];
+          let r = baseC.r;
+          let g = baseC.g;
+          let b = baseC.b;
+
+          if (disp < 0) {
+            const t = Math.min(1, Math.abs(disp) / 0.22);
+            r += (deepC.r - r) * t * 0.88;
+            g += (deepC.g - g) * t * 0.88;
+            b += (deepC.b - b) * t * 0.88;
+          } else if (disp > 0) {
+            const t = Math.min(1, disp / 0.14);
+            r += (ridgeC.r - r) * t * 0.52;
+            g += (ridgeC.g - g) * t * 0.52;
+            b += (ridgeC.b - b) * t * 0.52;
+          }
+          cAttr.setXYZ(i, r, g, b);
+        }
+
+        pAttr.needsUpdate = true;
+        cAttr.needsUpdate = true;
         s.slimeGeo.computeVertexNormals();
 
-        // 同步內部與表層氣泡高度與爆裂重生
         if (s.bubbles) {
-          const nowSec = performance.now() * 0.001;
-          for (let b of s.bubbles) {
-            if (b.popped) {
+          for (const b of s.bubbles) {
+            if (!b.alive) {
               b.respawnTimer -= dt;
               if (b.respawnTimer <= 0) {
-                const ang = Math.random() * Math.PI * 2;
-                const rad = Math.sqrt(Math.random()) * (s.slimeRadius * 0.78);
-                b.x = Math.cos(ang) * rad;
-                b.z = Math.sin(ang) * rad;
-                b.popped = false;
+                b.alive = true;
                 b.mesh.visible = true;
-                b.mesh.scale.setScalar(b.baseSize * 0.2);
               }
               continue;
             }
-            const surfH = sampleSlimeHeight(s, b.x, b.z);
-            const bob = Math.sin(nowSec * 2.2 + b.phase) * 0.012;
-            const curS = THREE.MathUtils.lerp(b.mesh.scale.x, b.baseSize, Math.min(1, dt * 6));
-            b.mesh.scale.setScalar(curS);
-            b.mesh.position.set(b.x, Math.max(0.03, surfH - b.depth * 0.45 + bob), b.z);
+            const surfY = sampleSlimeHeight(s, b.x, b.z);
+            const bob = Math.sin(timeSec * 0.7 + b.driftPhase) * 0.01;
+            const targetY = Math.max(s.baseY + 0.05, surfY - b.depth * 0.55 + bob);
+            b.mesh.position.set(b.x, targetY, b.z);
           }
         }
-        // 更新氣泡破裂與按壓波紋環
-        if (s.ripples && s.ripples.length > 0) {
-          for (let ri = s.ripples.length - 1; ri >= 0; ri--) {
-            const rp = s.ripples[ri];
-            rp.age += dt;
-            const t = rp.age / rp.life;
-            if (t >= 1) {
-              s.rippleGroup.remove(rp.mesh);
-              rp.geo.dispose();
-              rp.mat.dispose();
-              s.ripples.splice(ri, 1);
-            } else {
-              const ease = 1 - Math.pow(1 - t, 2.2);
-              const sc = 0.25 + ease * (rp.maxScale / 0.085);
-              rp.mesh.scale.setScalar(sc);
-              const sy = sampleSlimeHeight(s, rp.x, rp.z);
-              rp.mesh.position.y = Math.max(0.04, sy + 0.03);
-              rp.mat.opacity = (1 - t) * 0.85;
+
+        if (s.toppingItems && s.toppingsEnabled) {
+          for (const item of s.toppingItems) {
+            if (!s.toppingsEnabled[item.type]) continue;
+            const surfY = sampleSlimeHeight(s, item.x, item.z);
+            const bob = Math.sin(timeSec * 0.8 + item.driftPhase) * 0.006;
+            const targetY = Math.max(s.baseY + 0.055, surfY - item.depth + bob);
+            item.mesh.position.set(item.x, targetY, item.z);
+            if (item.spinSpeed > 0) {
+              item.mesh.rotation.y += item.spinSpeed * dt;
             }
           }
         }
+
+        if (s.popRings && s.popRings.length > 0) {
+          for (let i = s.popRings.length - 1; i >= 0; i--) {
+            const pr = s.popRings[i];
+            pr.age += dt;
+            const sc = 1 + pr.age * 4.8;
+            pr.mesh.scale.setScalar(sc);
+            pr.mat.opacity = Math.max(0, 0.9 - pr.age * 2.8);
+            if (pr.age > 0.35) {
+              s.rippleGroup.remove(pr.mesh);
+              pr.geo.dispose();
+              pr.mat.dispose();
+              s.popRings.splice(i, 1);
+            }
+          }
+        }
+
+        if (now - lastSlimeUiTick > 260) {
+          lastSlimeUiTick = now;
+          const holes = measureSlimeHoles(s);
+          setProgressUI('目前孔洞', Math.min(100, holes * 16), `${holes} 孔 / ${s.pops} 次`);
+        }
       }
     }
-        if (interactState && interactState.type === 'osmanthus_tangyuan' && interactState.balls) {
+
+    if (interactState && interactState.type === 'osmanthus_tangyuan' && interactState.balls) {
       interactState.balls.forEach(ball => {
         const ud = ball.userData;
         if (!ud.deformAnims || ud.deformAnims.length === 0) return;
