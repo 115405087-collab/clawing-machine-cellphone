@@ -1568,30 +1568,58 @@ const SoundFX = {
   playSlip() {
     this.init();
     if (!this.ctx) return;
-    const now = this.ctx.currentTime;
-    const osc = this.ctx.createOscillator();
-    const gain = this.ctx.createGain();
-    osc.type = 'sawtooth';
-    osc.frequency.setValueAtTime(320, now);
-    osc.frequency.exponentialRampToValueAtTime(140, now + 0.28);
-    gain.gain.setValueAtTime(0.12, now);
-    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.29);
-    osc.connect(gain); gain.connect(this.ctx.destination);
-    osc.start(now); osc.stop(now + 0.29);
+    // 經典失敗音效：「哇哇哇哇」由高到低、每個音相差半音（Eb4 -> D4 -> C#4 -> C4）的四聲失敗音效
+    const baseFreqs = [311.13, 293.66, 277.18, 261.63];
+    const starts = [0.0, 0.24, 0.48, 0.72];
+    const durs = [0.22, 0.22, 0.22, 0.56];
+    baseFreqs.forEach((freq, idx) => {
+      const t = this.ctx.currentTime + starts[idx];
+      const d = durs[idx];
+      const osc = this.ctx.createOscillator();
+      const gain = this.ctx.createGain();
+      const filter = this.ctx.createBiquadFilter();
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(freq, t);
+      if (idx === 3) {
+        // 最後一聲帶點滑音下降的「哇～」感
+        osc.frequency.exponentialRampToValueAtTime(freq * 0.88, t + d);
+      } else {
+        osc.frequency.linearRampToValueAtTime(freq * 0.985, t + d);
+      }
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(1100, t);
+      filter.frequency.exponentialRampToValueAtTime(420, t + d);
+      gain.gain.setValueAtTime(0.001, t);
+      gain.gain.linearRampToValueAtTime(0.14, t + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.001, t + d);
+      osc.connect(filter);
+      filter.connect(gain);
+      gain.connect(this.ctx.destination);
+      osc.start(t);
+      osc.stop(t + d + 0.02);
+    });
   },
   playWin() {
     this.init();
     if (!this.ctx) return;
-    [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
-      const now = this.ctx.currentTime + idx * 0.1;
+    // 成功音效：「等等等等等等」6 聲輕快上揚的勝利號角
+    const notes = [523.25, 659.25, 783.99, 659.25, 783.99, 1046.5];
+    const times = [0.0, 0.10, 0.20, 0.30, 0.40, 0.52];
+    const durs  = [0.09, 0.09, 0.09, 0.09, 0.11, 0.45];
+    notes.forEach((freq, idx) => {
+      const now = this.ctx.currentTime + times[idx];
+      const dur = durs[idx];
       const osc = this.ctx.createOscillator();
       const gain = this.ctx.createGain();
       osc.type = 'triangle';
       osc.frequency.setValueAtTime(freq, now);
-      gain.gain.setValueAtTime(0.2, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
-      osc.connect(gain); gain.connect(this.ctx.destination);
-      osc.start(now); osc.stop(now + 0.35);
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(0.22, now + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+      osc.connect(gain);
+      gain.connect(this.ctx.destination);
+      osc.start(now);
+      osc.stop(now + dur + 0.02);
     });
   },
   playFortuneCrackAndPaper() {
@@ -4974,6 +5002,122 @@ function buildActiveToy(toyId) {
     activeToyGroup.add(slimeMesh);
     raycastMeshes.push(slimeMesh);
 
+    // === 蓋泡功能：史萊姆四個角落的拉點與上方泡泡 ===
+    const bubbleCoverGroup = new THREE.Group();
+    bubbleCoverGroup.visible = false;
+    activeToyGroup.add(bubbleCoverGroup);
+
+    const handleCoords = [
+      { x: -0.66, z: -0.66 },
+      { x:  0.66, z: -0.66 },
+      { x: -0.66, z:  0.66 },
+      { x:  0.66, z:  0.66 }
+    ];
+    const cornerHandleGeo = new THREE.SphereGeometry(0.115, 20, 16);
+    const cornerHandleMatBase = new THREE.MeshPhysicalMaterial({
+      color: isRamune ? 0xE6FBFF : 0xFFE3C2,
+      emissive: isRamune ? 0x22B8CF : 0xD9480F,
+      emissiveIntensity: 0.45,
+      roughness: 0.14,
+      clearcoat: 1.0,
+      transparent: true,
+      opacity: 0.92
+    });
+    const cornerHaloGeo = new THREE.RingGeometry(0.135, 0.175, 24);
+    const cornerHaloMat = new THREE.MeshBasicMaterial({
+      color: 0xffffff,
+      transparent: true,
+      opacity: 0.85,
+      side: THREE.DoubleSide
+    });
+    const cornerHandles = [];
+
+    const coverBubbleGeo = new THREE.SphereGeometry(0.58, 40, 28, 0, Math.PI * 2, 0, Math.PI * 0.62);
+    const coverBubbleBasePos = new Float32Array(coverBubbleGeo.attributes.position.array);
+    const coverBubbleMat = new THREE.MeshPhysicalMaterial({
+      color: isRamune ? 0xDDFBFF : 0xFFD8B8,
+      emissive: isRamune ? 0x3BC9DB : 0xE8590C,
+      emissiveIntensity: 0.12,
+      roughness: 0.04,
+      metalness: 0.02,
+      clearcoat: 1.0,
+      clearcoatRoughness: 0.03,
+      transparent: true,
+      opacity: 0.48,
+      reflectivity: 1.0,
+      side: THREE.DoubleSide,
+      depthWrite: false
+    });
+    const coverBubbleMesh = new THREE.Mesh(coverBubbleGeo, coverBubbleMat);
+    coverBubbleMesh.position.set(0, -0.10, 0);
+    coverBubbleMesh.scale.set(0.01, 0.01, 0.01);
+    coverBubbleMesh.visible = false;
+    bubbleCoverGroup.add(coverBubbleMesh);
+
+    const coverBubbleSheetGeo = new THREE.PlaneGeometry(0.9, 0.9, 10, 10);
+    const coverBubbleSheetMat = new THREE.MeshPhysicalMaterial({
+      color: isRamune ? 0xCFFAFE : 0xFFD8B8,
+      roughness: 0.05,
+      clearcoat: 1.0,
+      transparent: true,
+      opacity: 0.42,
+      side: THREE.DoubleSide,
+      depthWrite: false
+    });
+    const coverBubbleSheet = new THREE.Mesh(coverBubbleSheetGeo, coverBubbleSheetMat);
+    coverBubbleSheet.visible = false;
+    bubbleCoverGroup.add(coverBubbleSheet);
+
+    // 3D 引導箭頭（弧形虛線/發光箭頭，提示玩家從角落往對面拉出蓋泡）
+    const bubbleGuideGroup = new THREE.Group();
+    const arrowMat = new THREE.MeshBasicMaterial({
+      color: isRamune ? 0x00F0FF : 0xFF922B,
+      transparent: true,
+      opacity: 0.92,
+      depthWrite: false
+    });
+    const arrowCurve = new THREE.QuadraticBezierCurve3(
+      new THREE.Vector3(-0.60, -0.06, -0.60),
+      new THREE.Vector3(0.0, 0.56, 0.0),
+      new THREE.Vector3(0.56, -0.06, 0.56)
+    );
+    const arrowTube = new THREE.Mesh(new THREE.TubeGeometry(arrowCurve, 32, 0.028, 12, false), arrowMat);
+    bubbleGuideGroup.add(arrowTube);
+
+    const arrowHead = new THREE.Mesh(new THREE.ConeGeometry(0.095, 0.24, 16), arrowMat);
+    const endPt = arrowCurve.getPoint(0.98);
+    const endTan = arrowCurve.getTangent(0.98).normalize();
+    arrowHead.position.copy(endPt);
+    arrowHead.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), endTan);
+    bubbleGuideGroup.add(arrowHead);
+
+    // 3D 飄浮提示標籤
+    const guideLabelTex = createCanvasTexture((ctx, w, h) => {
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = 'rgba(20, 24, 38, 0.88)';
+      ctx.beginPath();
+      ctx.roundRect(10, 10, w - 20, h - 20, 26);
+      ctx.fill();
+      ctx.strokeStyle = isRamune ? '#66D9E8' : '#FFA94D';
+      ctx.lineWidth = 6;
+      ctx.stroke();
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '900 30px "Noto Sans TC", "PingFang TC", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('從邊緣往對角拉出蓋泡', w / 2, h / 2 + 2);
+    }, 460, 88);
+    const guideLabelSprite = new THREE.Sprite(new THREE.SpriteMaterial({
+      map: guideLabelTex,
+      transparent: true,
+      depthTest: false
+    }));
+    guideLabelSprite.position.set(0, 0.42, 0);
+    guideLabelSprite.scale.set(1.55, 0.30, 1);
+    bubbleGuideGroup.add(guideLabelSprite);
+
+    bubbleCoverGroup.add(bubbleGuideGroup);
+
     const toolRingMat = new THREE.MeshBasicMaterial({
       color: 0xffffff,
       transparent: true,
@@ -5135,6 +5279,26 @@ function buildActiveToy(toyId) {
       toppingGroups,
       toppingItems,
       toppingsEnabled: { ice: false, glitter: false, foam: false, pearl: false },
+      bubbleCoverGroup,
+      bubbleGuideGroup,
+      bubbleGuideArrowHead: arrowHead,
+      cornerHandles,
+      coverBubbleMesh,
+      coverBubbleBasePos,
+      coverBubbleSheet,
+      bubbleCoverState: 'idle', // 'idle' | 'dragging' | 'formed' | 'popped'
+      bubbleGuideShownOnce: false,
+      bubbleDragStartPt: null,
+      bubbleDragTargetPt: null,
+      bubbleDragIdx: -1,
+      bubbleDragProgress: 0,
+      bubbleBounce: 0,
+      bubbleBounceVel: 0,
+      bubblePressing: false,
+      bubblePressStart: 0,
+      bubblePressLocal: null,
+      bubbleDents: [],
+      bubbleWaterDrops: [],
       flattening: false,
       flattenTimer: 0,
       lastIceClinkAt: 0,
@@ -5962,6 +6126,47 @@ function spawnSlimePopRing(s, x, y, z) {
   s.popRings.push({ mesh: m, geo, mat, age: 0 });
 }
 
+function spawnBubbleWaterSplash(s, originLocal, count = 26) {
+  if (!s || !activeToyGroup) return;
+  const dropColor = s.isRamune ? 0xDDFBFF : 0xFFE3C2;
+  const dropEmissive = s.isRamune ? 0x3BC9DB : 0xE8590C;
+  const mat = new THREE.MeshPhysicalMaterial({
+    color: dropColor,
+    emissive: dropEmissive,
+    emissiveIntensity: 0.25,
+    roughness: 0.05,
+    metalness: 0.05,
+    clearcoat: 1.0,
+    transparent: true,
+    opacity: 0.88
+  });
+  const geo = new THREE.SphereGeometry(0.032, 10, 8);
+  const origin = originLocal ? originLocal.clone() : new THREE.Vector3(0, 0.28, 0);
+  if (!s.bubbleWaterDrops) s.bubbleWaterDrops = [];
+  for (let i = 0; i < count; i++) {
+    const m = new THREE.Mesh(geo, mat.clone());
+    const sc = 0.55 + Math.random() * 0.95;
+    m.scale.set(sc, sc * (1.0 + Math.random() * 0.4), sc);
+    m.position.copy(origin).add(new THREE.Vector3(
+      (Math.random() - 0.5) * 0.22,
+      (Math.random() - 0.5) * 0.14,
+      (Math.random() - 0.5) * 0.22
+    ));
+    const ang = Math.random() * Math.PI * 2;
+    const hSpeed = 0.9 + Math.random() * 1.9;
+    const vSpeed = 1.4 + Math.random() * 2.2;
+    activeToyGroup.add(m);
+    s.bubbleWaterDrops.push({
+      mesh: m,
+      vx: Math.cos(ang) * hSpeed,
+      vy: vSpeed,
+      vz: Math.sin(ang) * hSpeed,
+      life: 1.0,
+      maxLife: 0.65 + Math.random() * 0.45
+    });
+  }
+}
+
 function sampleSlimeHeight(s, lx, lz) {
   let bestIdx = 0;
   let bestD2 = Infinity;
@@ -6668,7 +6873,6 @@ function setupMobileJoystick() {
 function startCoinSequence() {
   if (currentState !== STATE.TITLE) return;
   SoundFX.init();
-  SoundFX.startBGM();
   document.getElementById('insert-coin-btn').disabled = true;
   currentState = STATE.COIN_CLOSEUP;
   animTimer = 0;
@@ -6750,8 +6954,44 @@ function setupPointerInteractions() {
   const pointerNdc = new THREE.Vector2();
 
   let slimeDragging = false;
+  let bubbleCornerDragging = false;
+  let bubblePressing = false;
   let lastMoveX = 0, lastMoveY = 0, lastMoveTime = 0;
   let rubFadeTimer = null;
+
+  const getPointerRay = (e) => {
+    const rect = dom.getBoundingClientRect();
+    pointerNdc.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+    pointerNdc.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+    raycaster.setFromCamera(pointerNdc, camera);
+  };
+
+  const hitSlimeCorner = (e) => {
+    if (!interactState || (interactState.type !== 'ramune' && interactState.type !== 'coca_cola') || interactState.pourPhase !== 'poured') return null;
+    if (interactState.bubbleCoverState === 'formed') return null;
+    getPointerRay(e);
+    const slimeY = activeToyGroup ? activeToyGroup.localToWorld(new THREE.Vector3(0, -0.18, 0)).y : -0.18;
+    const plane = new THREE.Plane(new THREE.Vector3(0, 1, 0), -slimeY);
+    const hitPt = new THREE.Vector3();
+    if (raycaster.ray.intersectPlane(plane, hitPt) && activeToyGroup) {
+      const localPt = activeToyGroup.worldToLocal(hitPt.clone());
+      const dist = Math.hypot(localPt.x, localPt.z);
+      const R = interactState.slimeRadius || 0.90;
+      // 圓形外圍任意處（約 0.55R ~ 1.35R 範圍）皆可觸發蓋泡
+      if (dist >= R * 0.55 && dist <= R * 1.35) {
+        return { x: localPt.x, z: localPt.z };
+      }
+    }
+    return null;
+  };
+
+  const hitCoverBubble = (e) => {
+    if (!interactState || (interactState.type !== 'ramune' && interactState.type !== 'coca_cola') || interactState.bubbleCoverState !== 'formed') return null;
+    if (!interactState.coverBubbleMesh || !interactState.coverBubbleMesh.visible) return null;
+    getPointerRay(e);
+    const hits = raycaster.intersectObject(interactState.coverBubbleMesh, false);
+    return hits.length > 0 ? hits[0] : null;
+  };
 
   const hitSlimeObj = (e) => {
     if (!interactState || (interactState.type !== 'ramune' && interactState.type !== 'coca_cola') || interactState.pourPhase !== 'poured') return null;
@@ -6766,8 +7006,40 @@ function setupPointerInteractions() {
 
   dom.addEventListener('pointerdown', (e) => {
     if (currentState !== STATE.SQUISH_MODE) return;
-    isDown = true; moved = false; slimeDragging = false; startX = lastX = e.clientX;
+    isDown = true; moved = false; slimeDragging = false; bubbleCornerDragging = false; bubblePressing = false;
+    startX = lastX = e.clientX;
     lastMoveX = e.clientX; lastMoveY = e.clientY; lastMoveTime = performance.now();
+
+    // 優先檢查：長按已成形的泡泡（輕按久一點會彈、快戳會破）
+    const bubbleHit = hitCoverBubble(e);
+    if (bubbleHit) {
+      bubblePressing = true;
+      interactState.bubblePressing = true;
+      interactState.bubblePressStart = performance.now();
+      interactState.bubblePressLocal = interactState.coverBubbleMesh.worldToLocal(bubbleHit.point.clone());
+      interactState.bubblePressToyLocal = activeToyGroup.worldToLocal(bubbleHit.point.clone());
+      SoundFX.playSlimeTouch();
+      return;
+    }
+
+    // 次之檢查：從圓形外圍任意處往對角拉過去形成泡泡
+    const rimPt = hitSlimeCorner(e);
+    if (rimPt) {
+      bubbleCornerDragging = true;
+      interactState.bubbleCoverState = 'dragging';
+      interactState.bubbleDragIdx = 0;
+      interactState.bubbleDragStartPt = { x: rimPt.x, z: rimPt.z };
+      interactState.bubbleDragTargetPt = { x: -rimPt.x, z: -rimPt.z };
+      interactState.bubbleDragProgress = 0;
+      interactState.coverBubbleSheet.visible = true;
+      if (interactState.bubbleGuideGroup) interactState.bubbleGuideGroup.visible = false;
+      SoundFX.playSlimePull();
+      if (!interactState.bubbleGuideShownOnce) {
+        setBadgeUI('🫧 繼續往對角拉過去➜蓋出大泡泡！', 'slime-mode');
+      }
+      return;
+    }
+
     const sHitObj = hitSlimeObj(e);
     if (sHitObj) {
       const sHitLocal = activeToyGroup.worldToLocal(sHitObj.point.clone());
@@ -6789,6 +7061,38 @@ function setupPointerInteractions() {
       updateSlimeToolRing(interactState, hoverHit, slimeDragging);
     }
     if (!isDown) return;
+    if (bubbleCornerDragging && interactState && interactState.bubbleDragStartPt) {
+      const bx = interactState.bubbleDragStartPt.x;
+      const bz = interactState.bubbleDragStartPt.z;
+      const tx = interactState.bubbleDragTargetPt.x;
+      const tz = interactState.bubbleDragTargetPt.z;
+      const dragPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), -activeToyGroup.localToWorld(new THREE.Vector3(0, -0.18, 0)).y);
+      getPointerRay(e);
+      const hitPt = new THREE.Vector3();
+      if (raycaster.ray.intersectPlane(dragPlane, hitPt)) {
+        const localPt = activeToyGroup.worldToLocal(hitPt);
+        const startV = new THREE.Vector2(bx, bz);
+        const oppV = new THREE.Vector2(tx, tz);
+        const dir = oppV.clone().sub(startV);
+        const lenSq = dir.lengthSq() || 1;
+        const t = Math.max(0, Math.min(1, localPt.x !== undefined ? new THREE.Vector2(localPt.x, localPt.z).sub(startV).dot(dir) / lenSq : 0));
+        interactState.bubbleDragProgress = t;
+        const curX = bx + (tx - bx) * t;
+        const curZ = bz + (tz - bz) * t;
+
+        // 更新蓋過去的薄膜
+        if (interactState.coverBubbleSheet) {
+          const midX = (bx + curX) * 0.5;
+          const midZ = (bz + curZ) * 0.5;
+          const midY = -0.16 + Math.sin(t * Math.PI) * 0.42;
+          interactState.coverBubbleSheet.position.set(midX, midY, midZ);
+          interactState.coverBubbleSheet.scale.set(0.55 + t * 0.65, 0.55 + t * 0.65, 1);
+          interactState.coverBubbleSheet.rotation.x = -Math.PI / 2 + Math.cos(t * Math.PI) * 0.45;
+        }
+      }
+      return;
+    }
+    if (bubblePressing) return;
     if (slimeDragging) {
       const nowMs = performance.now();
       const dtSec = Math.max(0.008, (nowMs - lastMoveTime) / 1000);
@@ -6826,6 +7130,94 @@ function setupPointerInteractions() {
   dom.addEventListener('pointerup', (e) => {
     if (!isDown) return;
     isDown = false;
+    if (bubblePressing && interactState) {
+      bubblePressing = false;
+      const heldMs = performance.now() - (interactState.bubblePressStart || 0);
+      interactState.bubblePressing = false;
+      if (heldMs < 210) {
+        // 快戳（點）會破掉並噴濺水珠
+        const popOrigin = interactState.bubblePressToyLocal ? interactState.bubblePressToyLocal.clone() : new THREE.Vector3(0, 0.25, 0);
+        spawnBubbleWaterSplash(interactState, popOrigin, 28);
+        interactState.bubbleCoverState = 'idle';
+        interactState.coverBubbleMesh.visible = false;
+        interactState.coverBubbleMesh.scale.set(0.01, 0.01, 0.01);
+        interactState.bubbleBounce = 0;
+        interactState.bubbleBounceVel = 0;
+        interactState.bubbleDents = [];
+        if (interactState.coverBubbleBasePos && interactState.coverBubbleMesh.geometry) {
+          interactState.coverBubbleMesh.geometry.attributes.position.array.set(interactState.coverBubbleBasePos);
+          interactState.coverBubbleMesh.geometry.attributes.position.needsUpdate = true;
+          interactState.coverBubbleMesh.geometry.computeVertexNormals();
+        }
+        if (interactState.cornerHandles) {
+          interactState.cornerHandles.forEach(h => {
+            h.visible = true;
+            h.position.set(h.userData.baseX, -0.18, h.userData.baseZ);
+          });
+        }
+        if (interactState.bubbleGuideGroup) interactState.bubbleGuideGroup.visible = false;
+        SoundFX.playSlimePop();
+        spawnSlimePopRing(interactState, 0, 0.1, 0);
+        setBadgeUI('💥 啪！泡泡破掉囉！自由遊玩中～', 'slime-mode');
+      } else {
+        // 輕輕按（按久一點才放開）會 Q 彈，並留下一處被按壓凹下去的痕跡
+        interactState.bubbleBounceVel = 3.8;
+        if (interactState.bubblePressLocal) {
+          if (!interactState.bubbleDents) interactState.bubbleDents = [];
+          interactState.bubbleDents.push({
+            center: interactState.bubblePressLocal.clone(),
+            depth: 0.14,
+            radius: 0.26,
+            age: 0
+          });
+        }
+        SoundFX.playSlimePress();
+        setBadgeUI('🫧 ㄉㄨㄞ～泡泡 Q 彈回彈，留下按壓凹痕！快戳會破掉並噴水珠！', 'slime-mode');
+      }
+      return;
+    }
+    if (bubbleCornerDragging && interactState) {
+      bubbleCornerDragging = false;
+      const prog = interactState.bubbleDragProgress || 0;
+      const idx = interactState.bubbleDragIdx;
+      const handle = interactState.cornerHandles[idx];
+      if (interactState.coverBubbleSheet) interactState.coverBubbleSheet.visible = false;
+      if (prog >= 0.55) {
+        // 成功往對面蓋過去 -> 形成泡泡
+        interactState.bubbleCoverState = 'formed';
+        interactState.bubbleDragIdx = -1;
+        interactState.coverBubbleMesh.visible = true;
+        interactState.coverBubbleMesh.scale.set(1.0, 1.0, 1.0);
+        interactState.bubbleBounce = 0.25;
+        interactState.bubbleBounceVel = 2.4;
+        interactState.bubbleDents = [];
+        if (interactState.coverBubbleBasePos && interactState.coverBubbleMesh.geometry) {
+          interactState.coverBubbleMesh.geometry.attributes.position.array.set(interactState.coverBubbleBasePos);
+          interactState.coverBubbleMesh.geometry.attributes.position.needsUpdate = true;
+          interactState.coverBubbleMesh.geometry.computeVertexNormals();
+        }
+        if (interactState.cornerHandles) {
+          interactState.cornerHandles.forEach(h => {
+            h.visible = false;
+            h.position.set(h.userData.baseX, -0.18, h.userData.baseZ);
+          });
+        }
+        interactState.bubbleGuideShownOnce = true;
+        if (interactState.bubbleGuideGroup) interactState.bubbleGuideGroup.visible = false;
+        SoundFX.playSlimeMicroBubble();
+        setBadgeUI('🫧 泡泡蓋好囉！輕輕按久一點會彈，快戳（點）會破掉！', 'slime-mode');
+      } else {
+        // 沒拉到對面 -> 回彈復原
+        interactState.bubbleCoverState = 'idle';
+        interactState.bubbleDragIdx = -1;
+        if (handle) handle.position.set(handle.userData.baseX, -0.18, handle.userData.baseZ);
+        if (interactState.bubbleGuideGroup) interactState.bubbleGuideGroup.visible = !interactState.bubbleGuideShownOnce;
+        if (!interactState.bubbleGuideShownOnce) {
+          setBadgeUI('➜ 從圓形外圍任意處再拉遠一點往對角蓋過去，就能形成大泡泡！', 'slime-mode');
+        }
+      }
+      return;
+    }
     if (slimeDragging) {
       slimeDragging = false;
       if (interactState && (interactState.type === 'ramune' || interactState.type === 'coca_cola')) {
@@ -6983,6 +7375,7 @@ function animate(now) {
       if (coinMesh.visible) {
         coinMesh.visible = false;
         SoundFX.playCoin();
+        SoundFX.startBGM();
         creditSprite.userData.update(1);
       }
     } else if (animTimer > 2.20) {
@@ -7234,6 +7627,8 @@ function animate(now) {
     }
 
     if (dropSettled && animTimer > 1.85) {
+      SoundFX.stopBGM();
+      SoundFX.playWin();
       currentState = STATE.DROP_UPWARD;
       animTimer = 0;
       cameraLerpSpeed = 0.032;
@@ -7462,7 +7857,8 @@ function animate(now) {
           });
           const flatBtn = document.getElementById('slime-flatten-btn');
           if (flatBtn) flatBtn.disabled = false;
-          setBadgeUI(s.isRamune ? '🫧 冰透蘇打 72×72 史萊姆！點擊戳出孔洞，觀察緩慢流動回彈！' : '🫧 焦糖可樂 72×72 史萊姆！點擊戳出孔洞，觀察緩慢流動回彈！', 'slime-mode');
+          if (s.bubbleCoverGroup) s.bubbleCoverGroup.visible = true;
+          setBadgeUI(s.isRamune ? '🫧 冰透蘇打史萊姆！從圓形外圍任意處 ➜ 往對角拉即可「蓋泡」！' : '🫧 焦糖可樂史萊姆！從圓形外圍任意處 ➜ 往對角拉即可「蓋泡」！', 'slime-mode');
         }
       }
 
@@ -7609,6 +8005,83 @@ function animate(now) {
               pr.geo.dispose();
               pr.mat.dispose();
               s.popRings.splice(i, 1);
+            }
+          }
+        }
+
+        // 蓋泡四角圓點微呼吸 & 引導箭頭上下浮動 & 泡泡Q彈物理
+        if (s.bubbleCoverGroup && s.bubbleCoverGroup.visible) {
+          if (s.bubbleGuideGroup && s.bubbleGuideGroup.visible) {
+            s.bubbleGuideGroup.position.y = Math.sin(timeSec * 3.2) * 0.055;
+          }
+          if (s.cornerHandles) {
+            s.cornerHandles.forEach((m, idx) => {
+              const pulse = (s.bubbleDragIdx === idx) ? 1.28 : (1.0 + Math.sin(timeSec * 3.6 + idx * 1.1) * 0.08);
+              m.scale.setScalar(pulse);
+            });
+          }
+          if (s.bubbleCoverState === 'formed' && s.coverBubbleMesh && s.coverBubbleMesh.visible) {
+            const targetScaleY = s.bubblePressing ? 0.68 : 1.0;
+            const springK = s.bubblePressing ? 18.0 : 28.0;
+            const damp = s.bubblePressing ? 0.78 : 0.86;
+            const force = (targetScaleY - (1.0 + s.bubbleBounce)) * springK;
+            s.bubbleBounceVel = (s.bubbleBounceVel + force * dt) * damp;
+            s.bubbleBounce += s.bubbleBounceVel * dt;
+            const sy = Math.max(0.55, 1.0 + s.bubbleBounce);
+            const sxz = Math.max(0.8, 1.0 - s.bubbleBounce * 0.42);
+            s.coverBubbleMesh.scale.set(sxz, sy, sxz);
+
+            // 更新泡泡表面的按壓凹痕
+            if (s.coverBubbleBasePos && ((s.bubbleDents && s.bubbleDents.length > 0) || s.bubblePressing)) {
+              const pAttrB = s.coverBubbleMesh.geometry.attributes.position;
+              const baseArr = s.coverBubbleBasePos;
+              const vCount = pAttrB.count;
+              for (let i = 0; i < vCount; i++) {
+                const bx = baseArr[i * 3];
+                const by = baseArr[i * 3 + 1];
+                const bz = baseArr[i * 3 + 2];
+                const rLen = Math.hypot(bx, by, bz) || 1;
+                let totalDisp = 0;
+                if (s.bubbleDents) {
+                  for (let dIdx = 0; dIdx < s.bubbleDents.length; dIdx++) {
+                    const d = s.bubbleDents[dIdx];
+                    const dist = Math.hypot(bx - d.center.x, by - d.center.y, bz - d.center.z);
+                    if (dist < d.radius) {
+                      const t = 1 - dist / d.radius;
+                      totalDisp -= d.depth * t * t;
+                    }
+                  }
+                }
+                if (s.bubblePressing && s.bubblePressLocal) {
+                  const dist = Math.hypot(bx - s.bubblePressLocal.x, by - s.bubblePressLocal.y, bz - s.bubblePressLocal.z);
+                  if (dist < 0.28) {
+                    const t = 1 - dist / 0.28;
+                    totalDisp -= 0.16 * t * t;
+                  }
+                }
+                const scaleFactor = Math.max(0.25, (rLen + totalDisp) / rLen);
+                pAttrB.setXYZ(i, bx * scaleFactor, by * scaleFactor, bz * scaleFactor);
+              }
+              pAttrB.needsUpdate = true;
+              s.coverBubbleMesh.geometry.computeVertexNormals();
+            }
+          }
+        }
+        if (s.bubbleWaterDrops && s.bubbleWaterDrops.length > 0) {
+          for (let i = s.bubbleWaterDrops.length - 1; i >= 0; i--) {
+            const dr = s.bubbleWaterDrops[i];
+            dr.vy -= 7.8 * dt;
+            dr.mesh.position.x += dr.vx * dt;
+            dr.mesh.position.y += dr.vy * dt;
+            dr.mesh.position.z += dr.vz * dt;
+            dr.life -= dt / dr.maxLife;
+            dr.mesh.material.opacity = Math.max(0, dr.life * 0.88);
+            const sc = Math.max(0.05, dr.life);
+            dr.mesh.scale.setScalar(sc);
+            if (dr.life <= 0 || dr.mesh.position.y < -0.95) {
+              activeToyGroup.remove(dr.mesh);
+              dr.mesh.material.dispose();
+              s.bubbleWaterDrops.splice(i, 1);
             }
           }
         }
