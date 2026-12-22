@@ -2714,8 +2714,11 @@ let midDropPlanned = false;
 let midDropTriggered = false;
 let midDropProgress = 0.5;
 let midDropBoxVy = 0;
+let midDropBoxVx = 0;
+let midDropBoxVz = 0;
 let midDropBounceCount = 0;
 let midDropSettleTimer = 0;
+let clawDropTargetY = 1.00;
 let grabButtonPressed = false;
 let grabButtonPulseTimer = 0;
 let grabButtonCap = null;
@@ -3362,6 +3365,35 @@ function buildClawMachine() {
   rimRight.position.set(-0.245, 0.715, 0.52);
   machineGroup.add(rimBack, rimFront, rimLeft, rimRight);
 
+  // === 新增：洞口周圍透明塑膠擋板（防止球與盲盒輕易滾進洞口） ===
+  const baffleMat = new THREE.MeshPhysicalMaterial({
+    color: 0xFFFFFF,
+    transparent: true,
+    opacity: 0.28,
+    roughness: 0.08,
+    metalness: 0.05,
+    clearcoat: 1.0,
+    clearcoatRoughness: 0.06,
+    side: THREE.DoubleSide,
+    depthWrite: false
+  });
+  const baffleEdgeMat = new THREE.MeshBasicMaterial({
+    color: 0xE3F2FD,
+    transparent: true,
+    opacity: 0.65
+  });
+  // 右側透明塑膠擋板（沿 x = -0.245, z = 0.255 ~ 0.785）
+  const baffleRight = new THREE.Mesh(new THREE.BoxGeometry(0.018, 0.22, 0.54), baffleMat);
+  baffleRight.position.set(-0.245, 0.84, 0.52);
+  const baffleRightTopEdge = new THREE.Mesh(new THREE.BoxGeometry(0.022, 0.012, 0.54), baffleEdgeMat);
+  baffleRightTopEdge.position.set(-0.245, 0.95, 0.52);
+  // 後側透明塑膠擋板（沿 z = 0.255, x = -0.795 ~ -0.245）
+  const baffleBack = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.22, 0.018), baffleMat);
+  baffleBack.position.set(-0.52, 0.84, 0.255);
+  const baffleBackTopEdge = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.012, 0.022), baffleEdgeMat);
+  baffleBackTopEdge.position.set(-0.52, 0.95, 0.255);
+  machineGroup.add(baffleRight, baffleRightTopEdge, baffleBack, baffleBackTopEdge);
+
   const starBackTex = createCanvasTexture((ctx, w, h) => {
     const grad = ctx.createLinearGradient(0, 0, 0, h);
     grad.addColorStop(0, '#1A1542');
@@ -3538,18 +3570,68 @@ function buildClawMachine() {
   floorShadowMesh.position.set(clawPos.x, 0.715, clawPos.z);
   machineGroup.add(floorShadowMesh);
 
+  // === 機台底部彩色塑膠球池（避開左下取物洞口） ===
+  const ballColors = [0xFF595E, 0xFFCA3A, 0x8AC926, 0x1982C4, 0x6A4C93, 0xFF924C, 0xFF6B9D, 0x4ECDC4, 0xFFE066];
+  const ballMats = ballColors.map(c => new THREE.MeshStandardMaterial({ color: c, roughness: 0.22, metalness: 0.05 }));
+  const ballGeo = new THREE.SphereGeometry(0.058, 12, 10);
+  const placedBalls = [];
+  const ballFloorY = 0.758;
+  for (let i = 0; i < 160; i++) {
+    let bx, bz, valid = false;
+    for (let t = 0; t < 18; t++) {
+      bx = -0.78 + Math.random() * 1.56;
+      bz = -0.70 + Math.random() * 1.38;
+      // 避開取物洞口與黃色外框
+      if (bx < -0.18 && bz > 0.19) continue;
+      let tooClose = false;
+      for (let k = 0; k < placedBalls.length; k++) {
+        const dx = placedBalls[k].x - bx;
+        const dz = placedBalls[k].z - bz;
+        if (dx * dx + dz * dz < 0.0115) { tooClose = true; break; }
+      }
+      if (!tooClose) { valid = true; break; }
+    }
+    if (!valid) continue;
+    placedBalls.push({ x: bx, z: bz });
+    const ballMesh = new THREE.Mesh(ballGeo, ballMats[i % ballMats.length]);
+    ballMesh.position.set(bx, ballFloorY + (Math.random() - 0.5) * 0.014, bz);
+    machineGroup.add(ballMesh);
+  }
+
   const boxSlots = [
-    { x: -0.52, z: -0.45 }, { x: -0.14, z: -0.48 }, { x: 0.24, z: -0.45 }, { x: 0.58, z: -0.32 },
-    { x: -0.40, z: -0.06 }, { x: 0.00, z: -0.05 }, { x: 0.42, z: 0.02 }, { x: 0.18, z: 0.36 },
-    { x: 0.56, z: 0.36 }
+    // 第 1 層（底部 12 個，避開左下取物洞口）
+    { x: -0.60, y: TOY_REST_Y, z: -0.56 }, { x: -0.22, y: TOY_REST_Y, z: -0.56 }, { x: 0.18, y: TOY_REST_Y, z: -0.56 }, { x: 0.58, y: TOY_REST_Y, z: -0.56 },
+    { x: -0.60, y: TOY_REST_Y, z: -0.18 }, { x: -0.22, y: TOY_REST_Y, z: -0.18 }, { x: 0.18, y: TOY_REST_Y, z: -0.18 }, { x: 0.58, y: TOY_REST_Y, z: -0.18 },
+    { x: -0.02, y: TOY_REST_Y, z: 0.18 },  { x: 0.34, y: TOY_REST_Y, z: 0.18 },  { x: 0.64, y: TOY_REST_Y, z: 0.22 },
+    { x: 0.12, y: TOY_REST_Y, z: 0.50 },
+    // 第 2 層（上層疊放 6 個，共 18 個盲盒）
+    { x: -0.42, y: TOY_REST_Y + 0.27, z: -0.40 }, { x: 0.00, y: TOY_REST_Y + 0.27, z: -0.40 }, { x: 0.40, y: TOY_REST_Y + 0.27, z: -0.40 },
+    { x: -0.30, y: TOY_REST_Y + 0.27, z: -0.06 }, { x: 0.18, y: TOY_REST_Y + 0.27, z: 0.02 },  { x: 0.50, y: TOY_REST_Y + 0.27, z: 0.06 }
   ];
+  const shuffleSlots = (arr) => {
+    const copy = arr.slice();
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  };
+  const doubledCatalog = SQUISH_CATALOG.concat(SQUISH_CATALOG);
+  const shuffledToys = shuffleSlots(doubledCatalog);
+  const shuffledColors = shuffleSlots(doubledCatalog);
+  const shuffledSlots = shuffleSlots(boxSlots);
   cabinetBoxes = [];
-  SQUISH_CATALOG.forEach((toyInfo, idx) => {
-    const slot = boxSlots[idx];
-    const boxMesh = createBlindBoxMesh(toyInfo);
-    boxMesh.position.set(slot.x, TOY_REST_Y, slot.z);
-    boxMesh.rotation.y = (Math.random() - 0.5) * 0.5;
-    boxMesh.userData = { toyId: toyInfo.id, homePos: new THREE.Vector3(slot.x, TOY_REST_Y, slot.z) };
+  shuffledToys.forEach((toyInfo, idx) => {
+    const slot = shuffledSlots[idx];
+    const jitterX = (Math.random() - 0.5) * 0.04;
+    const jitterZ = (Math.random() - 0.5) * 0.04;
+    const posX = Math.max(-0.62, Math.min(0.64, slot.x + jitterX));
+    const posY = slot.y;
+    const posZ = Math.max(-0.58, Math.min(0.52, slot.z + jitterZ));
+    const boxMesh = createBlindBoxMesh(shuffledColors[idx]);
+    boxMesh.position.set(posX, posY, posZ);
+    boxMesh.rotation.y = (Math.random() - 0.5) * 0.7;
+    boxMesh.userData = { toyId: toyInfo.id, homePos: new THREE.Vector3(posX, posY, posZ) };
     machineGroup.add(boxMesh);
     cabinetBoxes.push(boxMesh);
   });
@@ -6886,9 +6968,21 @@ function startCoinSequence() {
 
 function findNearestBox(x, z) {
   let best = cabinetBoxes[0], bestDist = Infinity;
+  let bestLayerY = -Infinity;
   cabinetBoxes.forEach(b => {
     const d = Math.hypot(x - b.userData.homePos.x, z - b.userData.homePos.z);
-    if (d < bestDist) { bestDist = d; best = b; }
+    const by = b.userData.homePos.y;
+    // 若爪子下方已對準上層（第二層）禮物，優先鎖定上層避免穿透
+    if (d <= 0.22) {
+      if (by > bestLayerY + 0.05 || (Math.abs(by - bestLayerY) <= 0.05 && d < bestDist)) {
+        bestLayerY = by;
+        bestDist = d;
+        best = b;
+      }
+    } else if (bestLayerY === -Infinity && d < bestDist) {
+      bestDist = d;
+      best = b;
+    }
   });
   return { box: best, dist: bestDist };
 }
@@ -6913,8 +7007,16 @@ function triggerGrab() {
   midDropPlanned = false;
   midDropTriggered = false;
   midDropBoxVy = 0;
+  midDropBoxVx = 0;
+  midDropBoxVz = 0;
   midDropBounceCount = 0;
   midDropSettleTimer = 0;
+  // 依碰到禮物的高度決定爪子停下位置（預設 1.00，第二層禮物會停在更高的位置）
+  if (dist <= 0.22 && activeTargetBox) {
+    clawDropTargetY = Math.max(1.00, activeTargetBox.position.y + 0.16);
+  } else {
+    clawDropTargetY = 1.00;
+  }
 
   if (attempts === 1) {
     grabOutcome = dist <= AIM_RADIUS ? (Math.random() < 0.45 ? 'CATCH' : 'SLIP') : 'MISS';
@@ -7080,14 +7182,50 @@ function setupPointerInteractions() {
         const curX = bx + (tx - bx) * t;
         const curZ = bz + (tz - bz) * t;
 
-        // 更新蓋過去的薄膜
+        // 更新蓋過去的薄膜（拉皮起來的感覺：從邊緣掀開拉成拱起薄膜）
         if (interactState.coverBubbleSheet) {
-          const midX = (bx + curX) * 0.5;
-          const midZ = (bz + curZ) * 0.5;
-          const midY = -0.16 + Math.sin(t * Math.PI) * 0.42;
-          interactState.coverBubbleSheet.position.set(midX, midY, midZ);
-          interactState.coverBubbleSheet.scale.set(0.55 + t * 0.65, 0.55 + t * 0.65, 1);
-          interactState.coverBubbleSheet.rotation.x = -Math.PI / 2 + Math.cos(t * Math.PI) * 0.45;
+          const sheet = interactState.coverBubbleSheet;
+          const geo = sheet.geometry;
+          const posAttr = geo.attributes.position;
+          const seg = 10;
+          const dragDirX = (tx - bx);
+          const dragDirZ = (tz - bz);
+          const dragLen = Math.hypot(dragDirX, dragDirZ) || 1;
+          const nx = dragDirX / dragLen;
+          const nz = dragDirZ / dragLen;
+          // 垂直於拉動方向的側軸（用來形成寬幅膜邊）
+          const px = -nz;
+          const pz = nx;
+          const halfW = 0.48 + t * 0.24;
+          const liftH = 0.14 + Math.sin(t * Math.PI) * 0.46;
+
+          sheet.position.set(0, 0, 0);
+          sheet.rotation.set(0, 0, 0);
+          sheet.scale.set(1, 1, 1);
+
+          for (let j = 0; j <= seg; j++) {
+            const v = j / seg; // 0 = 固定側邊, 1 = 被玩家拉起的前緣
+            for (let i = 0; i <= seg; i++) {
+              const u = (i / seg) * 2 - 1; // -1 ~ 1 橫向寬度
+              const idx = j * (seg + 1) + i;
+              // 沿拉動方向從起始點掀起到目前手指位置
+              const baseX = bx + (curX - bx) * v;
+              const baseZ = bz + (curZ - bz) * v;
+              // 寬度隨靠近前緣與兩側圓潤收束，像拉起一張軟皮
+              const edgePinch = 1 - Math.pow(v, 2.2) * 0.18;
+              const wOff = u * halfW * edgePinch * Math.sin(Math.min(1, v * 0.92 + 0.08) * Math.PI);
+              // 高度拱起：中段鼓起、前緣被手指拉高、固定側貼合史萊姆
+              const arch = Math.sin(v * Math.PI) * liftH;
+              const tipLift = Math.pow(v, 1.5) * (0.18 + Math.sin(t * Math.PI) * 0.24);
+              const crossBulge = (1 - u * u) * 0.12 * Math.sin(v * Math.PI);
+              const vx = baseX + px * wOff;
+              const vz = baseZ + pz * wOff;
+              const vy = -0.18 + arch + tipLift + crossBulge;
+              posAttr.setXYZ(idx, vx, vy, vz);
+            }
+          }
+          posAttr.needsUpdate = true;
+          geo.computeVertexNormals();
         }
       }
       return;
@@ -7299,9 +7437,28 @@ function resetToArcade() {
   clawPos = { x: 0, z: 0 };
   clawY = 1.66;
   clawOpenAngle = 0.52;
-  cabinetBoxes.forEach(b => {
+  const resetSlots = [
+    { x: -0.60, y: TOY_REST_Y, z: -0.56 }, { x: -0.22, y: TOY_REST_Y, z: -0.56 }, { x: 0.18, y: TOY_REST_Y, z: -0.56 }, { x: 0.58, y: TOY_REST_Y, z: -0.56 },
+    { x: -0.60, y: TOY_REST_Y, z: -0.18 }, { x: -0.22, y: TOY_REST_Y, z: -0.18 }, { x: 0.18, y: TOY_REST_Y, z: -0.18 }, { x: 0.58, y: TOY_REST_Y, z: -0.18 },
+    { x: -0.02, y: TOY_REST_Y, z: 0.18 },  { x: 0.34, y: TOY_REST_Y, z: 0.18 },  { x: 0.64, y: TOY_REST_Y, z: 0.22 },
+    { x: 0.12, y: TOY_REST_Y, z: 0.50 },
+    { x: -0.42, y: TOY_REST_Y + 0.27, z: -0.40 }, { x: 0.00, y: TOY_REST_Y + 0.27, z: -0.40 }, { x: 0.40, y: TOY_REST_Y + 0.27, z: -0.40 },
+    { x: -0.30, y: TOY_REST_Y + 0.27, z: -0.06 }, { x: 0.18, y: TOY_REST_Y + 0.27, z: 0.02 },  { x: 0.50, y: TOY_REST_Y + 0.27, z: 0.06 }
+  ];
+  for (let i = resetSlots.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [resetSlots[i], resetSlots[j]] = [resetSlots[j], resetSlots[i]];
+  }
+  cabinetBoxes.forEach((b, idx) => {
+    const slot = resetSlots[idx % resetSlots.length];
+    const jitterX = (Math.random() - 0.5) * 0.04;
+    const jitterZ = (Math.random() - 0.5) * 0.04;
+    const posX = Math.max(-0.62, Math.min(0.64, slot.x + jitterX));
+    const posY = slot.y;
+    const posZ = Math.max(-0.58, Math.min(0.52, slot.z + jitterZ));
+    b.userData.homePos.set(posX, posY, posZ);
     b.position.copy(b.userData.homePos);
-    b.rotation.set(0, 0, 0);
+    b.rotation.set(0, (Math.random() - 0.5) * 0.7, 0);
   });
   prizeFlapPivot.rotation.x = 0;
   creditSprite.userData.update(0);
@@ -7446,7 +7603,7 @@ function animate(now) {
   if (currentState === STATE.GRABBING && activeTargetBox) {
     animTimer += dt;
     if (animTimer < 0.75) {
-      clawY = THREE.MathUtils.lerp(1.66, 1.00, animTimer / 0.75);
+      clawY = THREE.MathUtils.lerp(1.66, clawDropTargetY, animTimer / 0.75);
       clawOpenAngle = THREE.MathUtils.lerp(0.52, 0.65, animTimer / 0.75);
     } else if (animTimer < 1.25) {
       if (!clawBottomSoundPlayed) {
@@ -7456,23 +7613,96 @@ function animate(now) {
       clawOpenAngle = THREE.MathUtils.lerp(0.65, -0.05, (animTimer - 0.75) / 0.5);
     } else if (animTimer < 2.05) {
       const t = (animTimer - 1.25) / 0.8;
-      clawY = THREE.MathUtils.lerp(1.00, 1.66, t);
+      clawY = THREE.MathUtils.lerp(clawDropTargetY, 1.66, t);
       if (grabOutcome === 'CATCH' || (grabOutcome === 'SLIP' && t < 0.58)) {
         activeTargetBox.position.set(clawPos.x, clawY - 0.14, clawPos.z);
-      } else if (grabOutcome === 'SLIP' && activeTargetBox.position.y > TOY_REST_Y) {
+      } else if (grabOutcome === 'SLIP' && activeTargetBox.position.y > activeTargetBox.userData.homePos.y) {
         if (Math.abs(t - 0.58) < 0.04) SoundFX.playSlip();
-        activeTargetBox.position.y = Math.max(TOY_REST_Y, activeTargetBox.position.y - dt * 2.8);
+        activeTargetBox.position.y = Math.max(activeTargetBox.userData.homePos.y, activeTargetBox.position.y - dt * 2.8);
       }
     } else {
       if (grabOutcome === 'CATCH') {
         if (midDropTriggered) {
           midDropSettleTimer += dt;
           clawOpenAngle = THREE.MathUtils.lerp(clawOpenAngle, 0.58, Math.min(1, dt * 10));
-          if (activeTargetBox.position.y > TOY_REST_Y || midDropBoxVy > 0) {
+          if (activeTargetBox.position.y > TOY_REST_Y || midDropBoxVy > 0 || Math.abs(midDropBoxVx) > 0.01 || Math.abs(midDropBoxVz) > 0.01) {
             midDropBoxVy -= 7.8 * dt;
+            activeTargetBox.position.x += midDropBoxVx * dt;
+            activeTargetBox.position.z += midDropBoxVz * dt;
             activeTargetBox.position.y += midDropBoxVy * dt;
-            activeTargetBox.rotation.x += dt * 1.8;
-            activeTargetBox.rotation.z += dt * 1.4;
+            midDropBoxVx *= 0.94;
+            midDropBoxVz *= 0.94;
+            // 擋板碰撞偵測：盲盒半寬約 0.135，避免與透明擋板重疊，撞到會彈開
+            const boxHalf = 0.135;
+            if (activeTargetBox.position.y < 1.25) {
+              // 右側擋板：x = -0.245, z = 0.255 ~ 0.785
+              if (activeTargetBox.position.z > 0.255 - boxHalf && activeTargetBox.position.z < 0.785 + boxHalf) {
+                const distR = activeTargetBox.position.x - (-0.245);
+                if (Math.abs(distR) < boxHalf + 0.02) {
+                  const signR = distR >= 0 ? 1 : -1;
+                  activeTargetBox.position.x = -0.245 + signR * (boxHalf + 0.03);
+                  midDropBoxVx = signR * 0.95;
+                  if (midDropBoxVy < 0.4) midDropBoxVy = 0.65;
+                  SoundFX.playLandBounce();
+                }
+              }
+              // 後側擋板：z = 0.255, x = -0.795 ~ -0.245
+              if (activeTargetBox.position.x > -0.795 - boxHalf && activeTargetBox.position.x < -0.245 + boxHalf) {
+                const distB = activeTargetBox.position.z - 0.255;
+                if (Math.abs(distB) < boxHalf + 0.02) {
+                  const signB = distB >= 0 ? 1 : -1;
+                  activeTargetBox.position.z = 0.255 + signB * (boxHalf + 0.03);
+                  midDropBoxVz = signB * 0.95;
+                  if (midDropBoxVy < 0.4) midDropBoxVy = 0.65;
+                  SoundFX.playLandBounce();
+                }
+              }
+            }
+            // 禮物與其他禮物的碰撞偵測：打到其他盲盒會彈開並停下來
+            const boxSize = 0.27;
+            for (let i = 0; i < cabinetBoxes.length; i++) {
+              const other = cabinetBoxes[i];
+              if (!other || other === activeTargetBox) continue;
+              const dx = activeTargetBox.position.x - other.position.x;
+              const dy = activeTargetBox.position.y - other.position.y;
+              const dz = activeTargetBox.position.z - other.position.z;
+              if (Math.abs(dx) < boxSize && Math.abs(dy) < boxSize && Math.abs(dz) < boxSize) {
+                const overlapX = boxSize - Math.abs(dx);
+                const overlapY = boxSize - Math.abs(dy);
+                const overlapZ = boxSize - Math.abs(dz);
+                if (overlapY <= overlapX && overlapY <= overlapZ && dy >= 0) {
+                  activeTargetBox.position.y = other.position.y + boxSize;
+                  if (midDropBounceCount === 0) {
+                    midDropBounceCount = 1;
+                    midDropBoxVy = 1.15;
+                    const pushDirX = dx >= 0 ? 1 : -1;
+                    const pushDirZ = dz >= 0 ? 1 : -1;
+                    midDropBoxVx = pushDirX * 0.45;
+                    midDropBoxVz = pushDirZ * 0.45;
+                    SoundFX.playLandBounce();
+                  } else {
+                    midDropBoxVy = 0;
+                    midDropBoxVx *= 0.5;
+                    midDropBoxVz *= 0.5;
+                  }
+                } else {
+                  const horizDist = Math.hypot(dx, dz) || 0.001;
+                  const nx = dx / horizDist;
+                  const nz = dz / horizDist;
+                  if (overlapX < overlapZ) {
+                    activeTargetBox.position.x += (dx >= 0 ? 1 : -1) * overlapX;
+                  } else {
+                    activeTargetBox.position.z += (dz >= 0 ? 1 : -1) * overlapZ;
+                  }
+                  midDropBoxVx = nx * 0.85;
+                  midDropBoxVz = nz * 0.85;
+                  if (midDropBoxVy < 0.35) midDropBoxVy = 0.55;
+                  SoundFX.playLandBounce();
+                }
+              }
+            }
+            activeTargetBox.rotation.x *= 0.85;
+            activeTargetBox.rotation.z *= 0.85;
             if (activeTargetBox.position.y <= TOY_REST_Y) {
               activeTargetBox.position.y = TOY_REST_Y;
               if (midDropBounceCount === 0) {
@@ -7487,7 +7717,8 @@ function animate(now) {
             activeTargetBox.rotation.x *= 0.85;
             activeTargetBox.rotation.z *= 0.85;
           }
-          if (midDropSettleTimer > 1.05 && activeTargetBox.position.y <= TOY_REST_Y + 0.005) {
+          const settledNow = (Math.abs(midDropBoxVy) < 0.05 && Math.abs(midDropBoxVx) < 0.03 && Math.abs(midDropBoxVz) < 0.03);
+          if (midDropSettleTimer > 1.05 && (activeTargetBox.position.y <= TOY_REST_Y + 0.005 || settledNow)) {
             activeTargetBox.rotation.set(0, activeTargetBox.rotation.y, 0);
             midDropPlanned = false;
             midDropTriggered = false;
@@ -7511,7 +7742,6 @@ function animate(now) {
               );
               showToast('🎉 盲盒剛好落在洞口上方，直接掉進取物口！', 2800);
             } else {
-              activeTargetBox.position.y = TOY_REST_Y;
               activeTargetBox.userData.homePos.copy(activeTargetBox.position);
               clawOpenAngle = 0.52;
               currentState = STATE.PLAYING;
@@ -7646,7 +7876,7 @@ function animate(now) {
     animTimer += dt;
     const pushT = Math.min(1, animTimer / 0.9);
     activeTargetBox.position.z = THREE.MathUtils.lerp(DROP_CHUTE.z, 0.72, pushT * pushT);
-    prizeFlapPivot.rotation.x = THREE.MathUtils.lerp(prizeFlapPivot.rotation.x, 0.58, dt * 2.8);
+    prizeFlapPivot.rotation.x = THREE.MathUtils.lerp(prizeFlapPivot.rotation.x, -0.58, dt * 2.8);
     if (animTimer > 1.45) {
       cameraLerpSpeed = 0.085;
       const wonId = activeTargetBox.userData.toyId;
